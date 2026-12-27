@@ -1,0 +1,61 @@
+# Raw downloaded data (re-fetched with scripts/download_data.py; locked by data/manifest.json and data/SHA256SUMS)
+/data/genome/
+/data/contigs/
+/data/pdb/
+/data/alphafold/
+/data/uniprot/
+/data/interpro/
+/data/proteomics/
+/source/
+/logs/
+/audit/tmp/
+/audit/dssp/
+/audit/hmm/
+
+# Raw sequence and structure files, wherever they appear
+*.fna
+*.fna.gz
+*.gbff
+*.gb
+*.gff
+*.faa
+*.fasta
+*.cif
+*.pdb
+*.dssp
+*.raw
+*.mzML
+*.mzml
+
+# Tracked provenance records
+!/data/manifest.json
+!/data/SHA256SUMS
+
+# Analysis outputs and scratch
+/results/
+/work/
+/derived/
+/md/
+*.xtc
+*.trr
+*.dcd
+.cache/
+*.tmp
+*.log
+
+# Local environments
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/
+
+# Credentials
+*.pem
+*.key
+credentials*

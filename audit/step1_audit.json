@@ -1,0 +1,4359 @@
+{
+  "notes": [],
+  "uniprot_proteome": {
+    "proteome_id": "UP000241074",
+    "n_entries": 4694,
+    "refseq_proteins": 4590,
+    "refseq_proteins_mapped_by_WP_or_identical_sequence": 3432
+  },
+  "operon": {
+    "window": "NZ_CP027860.1:538902-542286",
+    "n_CDS_fully_or_partly_inside_window": 3,
+    "inside": [
+      {
+        "locus_tag": "C7S18_RS01940",
+        "protein_id": "WP_146151713.1",
+        "start": 538902,
+        "end": 539768,
+        "strand": "+",
+        "aa_length": 288,
+        "product_refseq": "dockerin type I domain-containing protein"
+      },
+      {
+        "locus_tag": "C7S18_RS01945",
+        "protein_id": "WP_106889956.1",
+        "start": 539786,
+        "end": 540223,
+        "strand": "+",
+        "aa_length": 145,
+        "product_refseq": "hypothetical protein"
+      },
+      {
+        "locus_tag": "C7S18_RS01950",
+        "protein_id": "WP_106889957.1",
+        "start": 540241,
+        "end": 542286,
+        "strand": "+",
+        "aa_length": 681,
+        "product_refseq": "hypothetical protein"
+      }
+    ],
+    "window_boundaries_coincide_with_CDS_boundaries": {
+      "start_equals_a_CDS_start": true,
+      "end_equals_a_CDS_end": true
+    },
+    "same_strand_inside": true,
+    "intergenic_gaps_inside_bp": [
+      17,
+      17
+    ]
+  },
+  "tag_counts": {
+    "S1_strict_IF.DGFE_anywhere": {
+      "regex": "IF.DGFE",
+      "description": "strict 'IFxDGFE' literal, anywhere in protein",
+      "n_proteins": 5,
+      "n_genes_CDS": 5
+    },
+    "S2_strict_IF.DGFE_end_within_3_of_Cterm": {
+      "regex": "IF.DGFE.{0,3}$",
+      "description": "strict 'IFxDGFE', motif end <=3 residues from C terminus",
+      "n_proteins": 5,
+      "n_genes_CDS": 5
+    },
+    "R1_xF.DGFE_0to1_after": {
+      "regex": ".F.DGFE.?$",
+      "description": "C-terminal xFxDGFE with 0-1 residue after",
+      "n_proteins": 20,
+      "n_genes_CDS": 20
+    },
+    "R2_xF.[DN]GFE_0to1_after": {
+      "regex": ".F.[DN]GFE.?$",
+      "description": "allow D/N at position 4",
+      "n_proteins": 46,
+      "n_genes_CDS": 46
+    },
+    "R3_xF.[DN][GS]FE_0to1_after": {
+      "regex": ".F.[DN][GS]FE(.{0,1})$",
+      "description": "allow D/N and G/S (primary relaxed criterion)",
+      "n_proteins": 76,
+      "n_genes_CDS": 76
+    },
+    "R4_x[FY].[DN][GS]FE_0to1_after": {
+      "regex": ".[FY].[DN][GS]FE.?$",
+      "description": "R3 plus Y at the F position",
+      "n_proteins": 78,
+      "n_genes_CDS": 78
+    },
+    "R5_xF.[DN][GS]FE_0to2_after": {
+      "regex": ".F.[DN][GS]FE.{0,2}$",
+      "description": "R3 allowing up to 2 residues after",
+      "n_proteins": 78,
+      "n_genes_CDS": 78
+    },
+    "R6_x[FILMVY].[DN][GS][FY]E_0to1_after": {
+      "regex": ".[FILMVY].[DN][GS][FY]E.?$",
+      "description": "broad hydrophobic/[FY] variant",
+      "n_proteins": 96,
+      "n_genes_CDS": 96
+    },
+    "R7_xF.[DN][GS]FE_end_within_25": {
+      "regex": ".F.[DN][GS]FE",
+      "description": "R3 motif whose end is within 25 residues of the C terminus (internal-near-C-term allowed)",
+      "n_proteins": 89,
+      "n_genes_CDS": 89
+    }
+  },
+  "claimed_tagged_genes_on_page": 87,
+  "primary_tag_set": {
+    "criterion": "R3_xF.[DN][GS]FE_0to1_after",
+    "regex": ".F.[DN][GS]FE(.{0,1})$",
+    "n_proteins": 76,
+    "n_CDS": 76,
+    "residues_after_motif_distribution": {
+      "0": 62,
+      "1": 14
+    },
+    "residue_immediately_after_FE": {
+      "(none)": 62,
+      "N": 10,
+      "L": 1,
+      "D": 1,
+      "S": 2
+    },
+    "motif_position_counts": {
+      "pos2_F": {
+        "F": 76
+      },
+      "pos1": {
+        "L": 33,
+        "I": 12,
+        "V": 23,
+        "M": 5,
+        "Q": 2,
+        "E": 1
+      },
+      "pos4_D/N": {
+        "N": 43,
+        "D": 33
+      },
+      "pos5_G/S": {
+        "S": 30,
+        "G": 46
+      }
+    },
+    "with_uniprot_record": 46,
+    "with_uniprot_signal_annotation": 45,
+    "with_uniprot_TM_annotation": 0,
+    "heuristic_signal_positive_among_without_uniprot_record": 21,
+    "without_uniprot_record": 30,
+    "heuristic_signal_positive_all": 58,
+    "suffix_relationships": []
+  },
+  "background_signal": {
+    "all_refseq_proteins": 4590,
+    "mapped_to_uniprot": 3432,
+    "mapped_with_uniprot_signal": 663,
+    "heuristic_signal_positive_all_proteins": 1206,
+    "heuristic_signal_positive_among_uniprot_signal_positive": null,
+    "heuristic_recall_on_uniprot_signal_positive": "491/663",
+    "heuristic_positive_on_mapped_without_uniprot_signal": "381/2769"
+  },
+  "exosortase": {
+    "gff_cds_annotation_hits": [
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 361922,
+        "end": 363685,
+        "strand": "+",
+        "locus_tag": "C7S18_RS01285",
+        "protein_id": "WP_106889841.1",
+        "product": "peptidoglycan D,D-transpeptidase FtsI family protein",
+        "gene": "",
+        "inference": "COORDINATES: similar to AA sequence:RefSeq:WP_011098289.1"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 2566627,
+        "end": 2567133,
+        "strand": "-",
+        "locus_tag": "C7S18_RS09880",
+        "protein_id": "WP_106891407.1",
+        "product": "exosortase H",
+        "gene": "xrtH",
+        "inference": "COORDINATES: similar to AA sequence:RefSeq:WP_018971242.1"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 3023381,
+        "end": 3024118,
+        "strand": "+",
+        "locus_tag": "C7S18_RS11555",
+        "protein_id": "WP_240623887.1",
+        "product": "L,D-transpeptidase family protein",
+        "gene": "",
+        "inference": "COORDINATES: similar to AA sequence:RefSeq:WP_017908670.1"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 3095428,
+        "end": 3096246,
+        "strand": "-",
+        "locus_tag": "C7S18_RS11860",
+        "protein_id": "WP_106891765.1",
+        "product": "penicillin-binding transpeptidase domain-containing protein",
+        "gene": "",
+        "inference": "COORDINATES: protein motif:HMM:NF013100.7"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 3970220,
+        "end": 3970909,
+        "strand": "+",
+        "locus_tag": "C7S18_RS15255",
+        "protein_id": "WP_106892379.1",
+        "product": "proteobacterial dedicated sortase system response regulator",
+        "gene": "pdsR",
+        "inference": "COORDINATES: similar to AA sequence:RefSeq:WP_017463644.1"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 5588392,
+        "end": 5589096,
+        "strand": "+",
+        "locus_tag": "C7S18_RS21615",
+        "protein_id": "WP_106893529.1",
+        "product": "L,D-transpeptidase family protein",
+        "gene": "",
+        "inference": "COORDINATES: similar to AA sequence:RefSeq:WP_018974870.1"
+      },
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 5682944,
+        "end": 5683648,
+        "strand": "+",
+        "locus_tag": "C7S18_RS22075",
+        "protein_id": "WP_106893610.1",
+        "product": "exosortase H-associated membrane protein",
+        "gene": "",
+        "inference": "COORDINATES: protein motif:HMM:NF041730.1"
+      }
+    ],
+    "gff_gene_hits": [
+      {
+        "seqid": "NZ_CP027860.1",
+        "start": 2566627,
+        "end": 2567133,
+        "strand": "-",
+        "locus_tag": "C7S18_RS09880",
+        "gene": "xrtH"
+      }
+    ],
+    "uniprot_annotation_hits": [
+      {
+        "uniprot": "A0A2P1PRL1",
+        "name": "Exosortase H",
+        "gene": "xrtH C7S18_09870",
+        "refseq": "WP_106891407.1;",
+        "length": "168",
+        "c_terminal_45": "SQTWFEWFHLYLWQALIIIDALVVWLIWLRYLPRPAHLPPAAKLA"
+      },
+      {
+        "uniprot": "A0A2P1PRM2",
+        "name": "PEP-CTERM sorting domain-containing protein",
+        "gene": "C7S18_09910",
+        "refseq": "WP_106891414.1;",
+        "length": "277",
+        "c_terminal_45": "QALPPAGGGQGSGVPQEVPSLSPLGLLGLIAGVLGLTAILRRKAA"
+      },
+      {
+        "uniprot": "A0A2P1PUE2",
+        "name": "Proteobacterial dedicated sortase system response regulator",
+        "gene": "pdsR C7S18_15240",
+        "refseq": "WP_106892379.1;",
+        "length": "229",
+        "c_terminal_45": "RDAQVVVDDATITSHIKRIRKKFIAVDPSFDEIDTIHGVGYRWKT"
+      },
+      {
+        "uniprot": "A0A2P1PWQ8",
+        "name": "PEP-CTERM sorting domain-containing protein",
+        "gene": "C7S18_19795",
+        "refseq": "WP_106893190.1;",
+        "length": "248",
+        "c_terminal_45": "GNQPNLRIGINWTNNDDGVGTDPSVAINNVQVIDSPSILFADSFE"
+      },
+      {
+        "uniprot": "A0A2P1PXM6",
+        "name": "PEP-CTERM sorting domain-containing protein",
+        "gene": "C7S18_21555",
+        "refseq": "WP_106893518.1;",
+        "length": "198",
+        "c_terminal_45": "WIFLSSSPPLGFPLNIQAWCYEDSGAAITTPLPGETPLFVDSFES"
+      }
+    ],
+    "hmmsearch_E<1e-3": {
+      "TIGR04177_exosortase_H": [
+        {
+          "protein_id": "WP_106891407.1",
+          "E_value": "7.2e-59",
+          "score": "196.3"
+        }
+      ],
+      "PF07589_PEP_CTERM": [],
+      "PF09721_exosortase_EpsH": [
+        {
+          "protein_id": "WP_106891407.1",
+          "E_value": "1.3e-12",
+          "score": "45.7"
+        }
+      ]
+    },
+    "xrth_neighbourhood": [
+      {
+        "locus_tag": "C7S18_RS09855",
+        "protein_id": "WP_170113204.1",
+        "start": 2562283,
+        "end": 2562786,
+        "strand": "-",
+        "product": "Rab family GTPase",
+        "aa_length": 167,
+        "c_terminal_25": "ETSARTGDGVEAAFTRLAEDLRQGA",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09860",
+        "protein_id": "WP_106891403.1",
+        "start": 2562783,
+        "end": 2564615,
+        "strand": "-",
+        "product": "hypothetical protein",
+        "aa_length": 610,
+        "c_terminal_25": "AAASPDRATIRERTAYVRLELIDPS",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09865",
+        "protein_id": "WP_106891404.1",
+        "start": 2564655,
+        "end": 2565242,
+        "strand": "-",
+        "product": "hypothetical protein",
+        "aa_length": 195,
+        "c_terminal_25": "REDLAAMLGEVALRLRGQFDLGQLS",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09870",
+        "protein_id": "WP_170113205.1",
+        "start": 2565415,
+        "end": 2566119,
+        "strand": "-",
+        "product": "response regulator transcription factor",
+        "aa_length": 234,
+        "c_terminal_25": "LGMGGENGWVLSAVYQHGYRLEQIK",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09875",
+        "protein_id": "WP_106891406.1",
+        "start": 2566158,
+        "end": 2566367,
+        "strand": "-",
+        "product": "dodecin family protein",
+        "aa_length": 69,
+        "c_terminal_25": "MSVVTADDGKVTEWRVNMKISFVVS",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09880",
+        "protein_id": "WP_106891407.1",
+        "start": 2566627,
+        "end": 2567133,
+        "strand": "-",
+        "product": "exosortase H",
+        "aa_length": 168,
+        "c_terminal_25": "ALVVWLIWLRYLPRPAHLPPAAKLA",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09885",
+        "protein_id": "WP_106891408.1",
+        "start": 2567359,
+        "end": 2567901,
+        "strand": "+",
+        "product": "shikimate kinase",
+        "aa_length": 180,
+        "c_terminal_25": "NQIIKVMETAVQQLDARWQILGQAA",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09890",
+        "protein_id": "WP_106891409.1",
+        "start": 2567898,
+        "end": 2568968,
+        "strand": "+",
+        "product": "3-dehydroquinate synthase",
+        "aa_length": 356,
+        "c_terminal_25": "LWRGIGQADIVPGVPEADILATLSA",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09895",
+        "protein_id": "WP_106891410.1",
+        "start": 2569046,
+        "end": 2570263,
+        "strand": "-",
+        "product": "acyl-CoA dehydrogenase family protein",
+        "aa_length": 405,
+        "c_terminal_25": "RIADGPDEVHRASIAKNELARFKTR",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09900",
+        "protein_id": "WP_206208008.1",
+        "start": 2570267,
+        "end": 2571301,
+        "strand": "-",
+        "product": "phosphotransferase family protein",
+        "aa_length": 344,
+        "c_terminal_25": "SAKAAEQGALAAKVAALGWSFAERA",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09905",
+        "protein_id": "WP_106891411.1",
+        "start": 2571635,
+        "end": 2576041,
+        "strand": "+",
+        "product": "glycosyltransferase",
+        "aa_length": 1468,
+        "c_terminal_25": "NGLANIERHFSTETAKLTLRNLLPT",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09910",
+        "protein_id": "WP_106891412.1",
+        "start": 2576263,
+        "end": 2578590,
+        "strand": "+",
+        "product": "DUF1631 family protein",
+        "aa_length": 775,
+        "c_terminal_25": "KPLVERAFEAAMAKVRLFRAEAKKG",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09915",
+        "protein_id": "WP_106891413.1",
+        "start": 2578623,
+        "end": 2580089,
+        "strand": "-",
+        "product": "choice-of-anchor Q domain-containing protein",
+        "aa_length": 488,
+        "c_terminal_25": "GVERCDLGAIEFVDDALFGNSFEGP",
+        "primary_tag_R3": false
+      },
+      {
+        "locus_tag": "C7S18_RS09920",
+        "protein_id": "WP_106891414.1",
+        "start": 2580301,
+        "end": 2581134,
+        "strand": "+",
+        "product": "hypothetical protein",
+        "aa_length": 277,
+        "c_terminal_25": "LSPLGLLGLIAGVLGLTAILRRKAA",
+        "primary_tag_R3": false
+      }
+    ],
+    "distance_xrth_to_operon_bp": -2028231
+  },
+  "contigs": [
+    {
+      "contig": "JALCBJ010000087.1",
+      "length_bp": 26989,
+      "fasta_length_bp": 26989,
+      "definition": "MAG: Thermoanaerobaculia bacterium isolate IB1_shallow_metabat_bins_2.tsv.009 NODE_331_length_26989_cov_21.215712, whole genome sequence",
+      "organism_ncbi": "Thermoanaerobaculia bacterium (sponge metagenome)",
+      "taxonomy_ncbi": [
+        "Bacteria",
+        "Pseudomonadati",
+        "Acidobacteriota",
+        "Thermoanaerobaculia"
+      ],
+      "keywords": [
+        "WGS",
+        "ENV",
+        "Metagenome Assembled Genome",
+        "MAG"
+      ],
+      "n_CDS_PGAP": 20,
+      "n_ORF_prodigal_meta": 21,
+      "annotated_by_PGAP": true,
+      "orfs_with_Cterminal_motif_R3_like": [
+        {
+          "source": "PGAP",
+          "orf": "MPN21_22175|MDA8020153.1",
+          "start": 848,
+          "end": 2101,
+          "strand": "-",
+          "aa_length": 417,
+          "c_terminal_30": "RLLQITGTGPALFTDGFESGNTASWSATVD",
+          "motif_R3_like_positions": "399",
+          "motif_end_distance_to_Cterm": "12"
+        },
+        {
+          "source": "PGAP",
+          "orf": "MPN21_22200|MDA8020158.1",
+          "start": 7062,
+          "end": 8588,
+          "strand": "+",
+          "aa_length": 508,
+          "c_terminal_30": "PGCLDLVPNDSIFSDGFESGNTSAWSSTSP",
+          "motif_R3_like_positions": "490",
+          "motif_end_distance_to_Cterm": "12"
+        },
+        {
+          "source": "Prodigal_meta",
+          "orf": "JALCBJ010000087.1_2",
+          "start": 848,
+          "end": 2101,
+          "strand": "-",
+          "aa_length": 417,
+          "c_terminal_30": "RLLQITGTGPALFTDGFESGNTASWSATVD",
+          "motif_R3_like_positions": "399",
+          "motif_end_distance_to_Cterm": "12"
+        },
+        {
+          "source": "Prodigal_meta",
+          "orf": "JALCBJ010000087.1_8",
+          "start": 7062,
+          "end": 8588,
+          "strand": "+",
+          "aa_length": 508,
+          "c_terminal_30": "PGCLDLVPNDSIFSDGFESGNTSAWSSTSP",
+          "motif_R3_like_positions": "490",
+          "motif_end_distance_to_Cterm": "12"
+        }
+      ],
+      "blastp_vs_AF_models_E<1e-2": []
+    },
+    {
+      "contig": "JALCBJ010000144.1",
+      "length_bp": 12531,
+      "fasta_length_bp": 12531,
+      "definition": "MAG: Thermoanaerobaculia bacterium isolate IB1_shallow_metabat_bins_2.tsv.009 NODE_691_length_12531_cov_18.577589, whole genome sequence",
+      "organism_ncbi": "Thermoanaerobaculia bacterium (sponge metagenome)",
+      "taxonomy_ncbi": [
+        "Bacteria",
+        "Pseudomonadati",
+        "Acidobacteriota",
+        "Thermoanaerobaculia"
+      ],
+      "keywords": [
+        "WGS",
+        "ENV",
+        "Metagenome Assembled Genome",
+        "MAG"
+      ],
+      "n_CDS_PGAP": 9,
+      "n_ORF_prodigal_meta": 10,
+      "annotated_by_PGAP": true,
+      "orfs_with_Cterminal_motif_R3_like": [],
+      "blastp_vs_AF_models_E<1e-2": [
+        {
+          "qseqid": "MPN21_26335|MDA8020971.1",
+          "sseqid": "A0A357KMR9",
+          "pident": "29.167",
+          "length": "72",
+          "qstart": "130",
+          "qend": "198",
+          "sstart": "153",
+          "send": "224",
+          "evalue": "9.25e-06",
+          "bitscore": "33.9",
+          "qlen": "201",
+          "slen": "428"
+        },
+        {
+          "qseqid": "JALCBJ010000144.1_1",
+          "sseqid": "A0A357KMR9",
+          "pident": "29.167",
+          "length": "72",
+          "qstart": "130",
+          "qend": "198",
+          "sstart": "153",
+          "send": "224",
+          "evalue": "9.25e-06",
+          "bitscore": "33.9",
+          "qlen": "201",
+          "slen": "428"
+        }
+      ]
+    },
+    {
+      "contig": "JBGPBV010000002.1",
+      "length_bp": 107872,
+      "fasta_length_bp": 107872,
+      "definition": "MAG: Vicinamibacteria bacterium isolate OBJ_0618_050_8 k141_490680_length_107872_cov_63.6584, whole genome sequence",
+      "organism_ncbi": "Vicinamibacteria bacterium (sediment metagenome)",
+      "taxonomy_ncbi": [
+        "Bacteria",
+        "Pseudomonadati",
+        "Acidobacteriota",
+        "Vicinamibacteria"
+      ],
+      "keywords": [
+        "WGS",
+        "ENV",
+        "Metagenome Assembled Genome",
+        "MAG"
+      ],
+      "n_CDS_PGAP": 0,
+      "n_ORF_prodigal_meta": 92,
+      "annotated_by_PGAP": false,
+      "orfs_with_Cterminal_motif_R3_like": [],
+      "blastp_vs_AF_models_E<1e-2": [
+        {
+          "qseqid": "JBGPBV010000002.1_87",
+          "sseqid": "A0A357KMR9",
+          "pident": "28.916",
+          "length": "166",
+          "qstart": "452",
+          "qend": "605",
+          "sstart": "63",
+          "send": "223",
+          "evalue": "1.19e-10",
+          "bitscore": "51.6",
+          "qlen": "612",
+          "slen": "428"
+        },
+        {
+          "qseqid": "JBGPBV010000002.1_87",
+          "sseqid": "A0A1G6YD17",
+          "pident": "55.172",
+          "length": "29",
+          "qstart": "442",
+          "qend": "470",
+          "sstart": "61",
+          "send": "89",
+          "evalue": "1.52e-06",
+          "bitscore": "38.5",
+          "qlen": "612",
+          "slen": "281"
+        }
+      ]
+    }
+  ],
+  "pdb": [
+    {
+      "pdb": "8Q2A",
+      "title": "TtX122B - A domain of unknown function from the Teredinibacter turnerae protein TERTU_2913",
+      "method": [
+        "X-RAY DIFFRACTION"
+      ],
+      "resolution_A": [
+        2.2
+      ],
+      "polymer_entities": [
+        {
+          "entity": 1,
+          "description": "Putative lipoprotein",
+          "organism": [
+            "Teredinibacter turnerae"
+          ],
+          "auth_chains": [
+            "A",
+            "B",
+            "C"
+          ],
+          "length": 245,
+          "sequence": "GSGFFVSDDFESSSVSQQPAGWDNFVGWQSNNPNNNSGQAVYAVVDNSRAYSGSQSVHFKGGAAPAQIVKALPQGLDRVYLKAMVYMSKKLGNEANDNHEHIMGVRANASGADNEIRFGQIKGHIGTNEVPSDDIAPPQSQWYSGPEITANDWHCVVVEMLAGDLAYHQLNAYVDGELLHSIDAANDWNNGGVNGNAHWLDGKFNYAFFGWHSFSNNDADVWMDDIEMSDAPLTCDGLEHHHHHH"
+        }
+      ],
+      "nonpolymer_components": [
+        {
+          "comp_id": "CA",
+          "name": "CALCIUM ION"
+        }
+      ],
+      "n_Ca_ions_in_model": 3,
+      "Ca_sites": [
+        {
+          "chain": "A",
+          "resnum": 301,
+          "residues_within_3.2A": [
+            "A:ASP9(2.40A)",
+            "A:GLU11(2.29A)",
+            "A:SER52(2.28A)",
+            "A:GLN55(2.21A)",
+            "A:ASP224(2.38A)"
+          ]
+        },
+        {
+          "chain": "B",
+          "resnum": 301,
+          "residues_within_3.2A": [
+            "B:ASP9(2.27A)",
+            "B:GLU11(2.35A)",
+            "B:SER52(2.43A)",
+            "B:GLN55(2.11A)",
+            "B:ASP224(2.50A)"
+          ]
+        },
+        {
+          "chain": "C",
+          "resnum": 301,
+          "residues_within_3.2A": [
+            "C:ASP9(2.20A)",
+            "C:GLU11(2.34A)",
+            "C:SER52(2.33A)",
+            "C:GLN55(2.25A)",
+            "C:ASP224(2.57A)"
+          ]
+        }
+      ],
+      "modelled_chains": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "pdb": "3ZYP",
+      "title": "Cellulose induced protein, Cip1",
+      "method": [
+        "X-RAY DIFFRACTION"
+      ],
+      "resolution_A": [
+        1.5
+      ],
+      "polymer_entities": [
+        {
+          "entity": 1,
+          "description": "CIP1",
+          "organism": [
+            "HYPOCREA JECORINA"
+          ],
+          "auth_chains": [
+            "A"
+          ],
+          "length": 218,
+          "sequence": "QISDDFESGWDQTKWPISAPDCNQGGTVSLDTTVAHSGSNSMKVVGGPNGYCGHIFFGTTQVPTGDVYVRAWIRLQTALGSNHVTFIIMPDTAQGGKHLRIGGQSQVLDYNRESDDATLPDLSPNGIASTVTLPTGAFQCFEYHLGTDGTIETWLNGSLIPGMTVGPGVDNPNDAGWTRASYIPEITGVNFGWEAYSGDVNTVWFDDISIASTRVGCG"
+        }
+      ],
+      "nonpolymer_components": [
+        {
+          "comp_id": "NAG",
+          "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+        },
+        {
+          "comp_id": "CA",
+          "name": "CALCIUM ION"
+        },
+        {
+          "comp_id": "PEG",
+          "name": "DI(HYDROXYETHYL)ETHER"
+        }
+      ],
+      "n_Ca_ions_in_model": 1,
+      "Ca_sites": [
+        {
+          "chain": "A",
+          "resnum": 1220,
+          "residues_within_3.2A": [
+            "A:ASP5(2.36A)",
+            "A:GLU7(2.42A)",
+            "A:SER37(2.40A)",
+            "A:ASN40(2.38A)",
+            "A:ASP206(2.50A)"
+          ]
+        }
+      ],
+      "modelled_chains": [
+        "A"
+      ]
+    },
+    {
+      "pdb": "6SXT",
+      "title": "GH54 a-l-arabinofuranosidase soaked with aziridine inhibitor",
+      "method": [
+        "X-RAY DIFFRACTION"
+      ],
+      "resolution_A": [
+        1.466
+      ],
+      "polymer_entities": [
+        {
+          "entity": 1,
+          "description": "Alpha-L-arabinofuranosidase B",
+          "organism": [
+            "Aspergillus kawachii (strain NBRC 4308)"
+          ],
+          "auth_chains": [
+            "A"
+          ],
+          "length": 483,
+          "sequence": "SMGPCDIYEAGDTPCVAAHSTTRALYSSFSGALYQLQRGSDDTTTTISPLTAGGIADASAQDTFCANTTCLITIIYDQSGNGNHLTQAPPGGFDGPDTDGYDNLASAIGAPVTLNGQKAYGVFMSPGTGYRNNEATGTATGDEAEGMYAVLDGTHYNDACCFDYGNAETSSTDTGAGHMEAIYLGNSTTWGYGAGDGPWIMVDMENNLFSGADEGYNSGDPSISYRFVTAAVKGGADKWAIRGANAASGSLSTYYSGARPDYSGYNPMSKEGAIILGIGGDNSNGAQGTFYEGVMTSGYPSDDTENSVQENIVAAKYVVGSLVSGPSFTSGEVVSLRVTTPGYTTRYIAHTDTTVNTQVVDDDSSTTLKEEASWTVVTGLANSQCFSFESVDTPGSYIRHYNFELLLNANDGTKQFHEDATFCPQAALNGEGTSLRSWSYPTRYFRHYENVLYAASNGGVQTFDSKTSFNNDVSFEIETAFAS"
+        }
+      ],
+      "nonpolymer_components": [
+        {
+          "comp_id": "EDO",
+          "name": "1,2-ETHANEDIOL"
+        },
+        {
+          "comp_id": "PGE",
+          "name": "TRIETHYLENE GLYCOL"
+        },
+        {
+          "comp_id": "PEG",
+          "name": "DI(HYDROXYETHYL)ETHER"
+        },
+        {
+          "comp_id": "ACT",
+          "name": "ACETATE ION"
+        },
+        {
+          "comp_id": "LXE",
+          "name": "[(1~{S},2~{S},3~{S},4~{S})-2-(hydroxymethyl)-3,4-bis(oxidanyl)cyclopentyl]azanium"
+        },
+        {
+          "comp_id": "SO4",
+          "name": "SULFATE ION"
+        },
+        {
+          "comp_id": "NAG",
+          "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+        },
+        {
+          "comp_id": "ALA",
+          "name": "ALANINE"
+        }
+      ],
+      "n_Ca_ions_in_model": 0,
+      "Ca_sites": [],
+      "modelled_chains": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "pdb": "2Y3N",
+      "title": "Type II cohesin-dockerin domain from Bacteroides cellolosolvens",
+      "method": [
+        "X-RAY DIFFRACTION"
+      ],
+      "resolution_A": [
+        1.9
+      ],
+      "polymer_entities": [
+        {
+          "entity": 1,
+          "description": "CELLULOSOMAL SCAFFOLDIN",
+          "organism": [
+            "BACTEROIDES CELLULOSOLVENS"
+          ],
+          "auth_chains": [
+            "A",
+            "C"
+          ],
+          "length": 181,
+          "sequence": "MASGSVLTAIDNDKVAVGDKVTLTINVDKITNFSGYQFNIKYNTTYLQPWDTIADEAYTDSTMPDYGTLLQGRFNATDMSKHNLSQGVLNFGRLYMNLSAYRASGKPESTGAVAKVTFKVIKEIPAEGIKLATFENGSSMNNAVDGTMLFDWDGNMYSSSAYKVVQPGLIYPKLEHHHHHH"
+        },
+        {
+          "entity": 2,
+          "description": "CELLULOSOMAL FAMILY-48 PROCESSIVE GLYCOSIDE HYDROLASE",
+          "organism": [
+            "BACTEROIDES CELLULOSOLVENS"
+          ],
+          "auth_chains": [
+            "B",
+            "D"
+          ],
+          "length": 71,
+          "sequence": "MFVKLKGDLNGDGVINMADVMILAQSFGKAIGNPGVNEKADLNNDGVINSDDAIILAQYFGKTKSAEVVMF"
+        }
+      ],
+      "nonpolymer_components": [
+        {
+          "comp_id": "CA",
+          "name": "CALCIUM ION"
+        }
+      ],
+      "n_Ca_ions_in_model": 4,
+      "Ca_sites": [
+        {
+          "chain": "B",
+          "resnum": 1067,
+          "residues_within_3.2A": [
+            "B:ASP41(2.52A)",
+            "B:ASN43(2.23A)",
+            "B:ASP45(2.41A)",
+            "B:VAL47(2.21A)",
+            "B:ASP52(2.54A)"
+          ]
+        },
+        {
+          "chain": "B",
+          "resnum": 1068,
+          "residues_within_3.2A": [
+            "B:ASP8(2.43A)",
+            "B:ASN10(2.50A)",
+            "B:ASP12(2.53A)",
+            "B:VAL14(2.40A)",
+            "B:ASP19(2.39A)"
+          ]
+        },
+        {
+          "chain": "D",
+          "resnum": 1065,
+          "residues_within_3.2A": [
+            "D:ASP8(2.42A)",
+            "D:ASN10(2.41A)",
+            "D:ASP12(2.28A)",
+            "D:VAL14(2.41A)",
+            "D:ASP19(2.49A)"
+          ]
+        },
+        {
+          "chain": "D",
+          "resnum": 1066,
+          "residues_within_3.2A": [
+            "D:ASP45(2.55A)",
+            "D:VAL47(2.73A)",
+            "D:ASP52(2.50A)"
+          ]
+        }
+      ],
+      "modelled_chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "alphafold": [
+    {
+      "uniprot": "A0A7C5G353",
+      "model": "AF-A0A7C5G353-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "Chromatiales bacterium",
+      "description": "LamG domain-containing protein",
+      "gene": "ENK62_03320",
+      "length": 496,
+      "mean_plddt_computed": 68.6,
+      "api_global_metric": 68.62,
+      "plddt_first_45": [
+        50.4,
+        75.4,
+        87.1,
+        90.3,
+        91.7,
+        92.0,
+        92.6,
+        91.9,
+        93.2,
+        93.6,
+        91.4,
+        92.4,
+        91.6,
+        90.8,
+        89.7,
+        90.0,
+        88.8,
+        84.6,
+        75.7,
+        68.2,
+        71.6,
+        69.3,
+        74.4,
+        75.5,
+        74.7,
+        81.2,
+        87.4,
+        90.4,
+        92.1,
+        94.9,
+        95.4,
+        93.2,
+        89.4,
+        94.8,
+        93.8,
+        88.3,
+        89.6,
+        88.4,
+        90.9,
+        94.7,
+        95.5,
+        95.6,
+        95.1,
+        92.4,
+        90.7
+      ],
+      "n_residues_plddt_below_70_in_first_45": 3,
+      "uniprot_status": "Inactive",
+      "uniprot_inactive_reason": {
+        "inactiveReasonType": "DELETED",
+        "deletedReason": "Not part of a reference proteome"
+      },
+      "uniprot_signal": [],
+      "sequence": "MGIVKEFGFETGDLSEFDGGVVGNAARLNVTTAAAGCGTYGLAVDLFDEKNYALDTSFSVSVADWRVRFYLKLDDVVMSSGDNFRILHFNSPSGSALYAFVRNSSGVTQVRGQFYVDGGSFITMNVDVPSTGWHYVEMVVKRASSSTAADGVFEIYVDGTLAGSSTGNDIYDRGGPDEIRVGTPAADLEVGTSGTLYIDAIAIADTSATAIGPCSATVTGQAALSGAGALSTVAGVTVLGQASLAGTGALSAVAGAVTVPAQAALAGSGSAVASGSVVVLASAAMQGVGTLAGQGLLVVSGSAALNGSGSEVAAGLVVVSARGALSGVGSLVAAVTGTVAGSAALTGAGSLSATGSRGVTGQAALSGAGALSAVAGVMALGQASLAGTGTLSGSALVLVPGVAVLSGQGTLVVLAILAIRGAATASGVGSLSGVGTVTPPYITPAERTSGVGADGRTATVSGDGRSVVVAAEGRRLTVDGDSRVIVVQAESRTVDA",
+      "beta_strand_segments_DSSP": [
+        "3-7:IVKEF",
+        "20-23:GVVG",
+        "28-31:LNVT",
+        "41-46:GLAVDL",
+        "52-57:YALDTS",
+        "65-72:WRVRFYLK",
+        "83-91:NFRILHFNS",
+        "94-104:GSALYAFVRNS",
+        "107-115:VTQVRGQFY",
+        "121-127:FITMNVD",
+        "133-141:WHYVEMVVK",
+        "151-157:GVFEIYV",
+        "160-168:TLAGSSTGN",
+        "178-183:EIRVGT",
+        "194-204:GTLYIDAIAIA",
+        "216-219:ATVT",
+        "222-225:AALS",
+        "229-232:ALST",
+        "235-239:GVTVL",
+        "242-246:ASLAG",
+        "249-252:ALSA",
+        "256-259:AVTV",
+        "263-267:AALAG",
+        "270-273:SAVA",
+        "276-279:SVVV",
+        "283-285:AAM",
+        "290-293:TLAG",
+        "296-299:LLVV",
+        "304-305:AL",
+        "310-313:SEVA",
+        "316-319:LVVV",
+        "324-325:AL",
+        "330-333:SLVA",
+        "336-340:TGTVA",
+        "343-345:AAL",
+        "350-353:SLSA",
+        "356-360:SRGVT",
+        "363-365:AAL",
+        "370-373:ALSA",
+        "376-380:GVMAL",
+        "383-386:ASLA",
+        "390-393:TLSG",
+        "396-399:LVLV",
+        "403-407:AVLSG",
+        "410-413:TLVV",
+        "416-419:ILAI",
+        "423-427:ATASG",
+        "430-433:SLSG",
+        "436-438:TVT"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 3,
+          "aa": "I",
+          "ss": "E",
+          "partners": [
+            204
+          ],
+          "plddt": 87.12
+        },
+        {
+          "res": 5,
+          "aa": "K",
+          "ss": "E",
+          "partners": [
+            203
+          ],
+          "plddt": 91.69
+        },
+        {
+          "res": 6,
+          "aa": "E",
+          "ss": "E",
+          "partners": [
+            202
+          ],
+          "plddt": 92.0
+        },
+        {
+          "res": 7,
+          "aa": "F",
+          "ss": "E",
+          "partners": [
+            201
+          ],
+          "plddt": 92.56
+        },
+        {
+          "res": 20,
+          "aa": "G",
+          "ss": "E",
+          "partners": [
+            55
+          ],
+          "plddt": 68.25
+        },
+        {
+          "res": 21,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            54
+          ],
+          "plddt": 71.62
+        },
+        {
+          "res": 22,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            53
+          ],
+          "plddt": 69.31
+        },
+        {
+          "res": 23,
+          "aa": "G",
+          "ss": "E",
+          "partners": [
+            52
+          ],
+          "plddt": 74.44
+        },
+        {
+          "res": 28,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            44
+          ],
+          "plddt": 90.38
+        },
+        {
+          "res": 29,
+          "aa": "N",
+          "ss": "E",
+          "partners": [
+            43
+          ],
+          "plddt": 92.06
+        },
+        {
+          "res": 30,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            42
+          ],
+          "plddt": 94.94
+        },
+        {
+          "res": 31,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            41
+          ],
+          "plddt": 95.38
+        },
+        {
+          "res": 41,
+          "aa": "G",
+          "ss": "E",
+          "partners": [
+            31
+          ],
+          "plddt": 95.5
+        },
+        {
+          "res": 42,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            30,
+            198
+          ],
+          "plddt": 95.56
+        },
+        {
+          "res": 43,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            29,
+            197
+          ],
+          "plddt": 95.12
+        },
+        {
+          "res": 44,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            28,
+            196
+          ],
+          "plddt": 92.38
+        },
+        {
+          "res": 45,
+          "aa": "D",
+          "ss": "E",
+          "partners": [
+            195
+          ],
+          "plddt": 90.69
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 1,
+          "aa": "M",
+          "plddt": 50.41,
+          "contacts": [
+            205
+          ]
+        },
+        {
+          "res": 2,
+          "aa": "G",
+          "plddt": 75.38,
+          "contacts": [
+            205
+          ]
+        },
+        {
+          "res": 3,
+          "aa": "I",
+          "plddt": 87.12,
+          "contacts": [
+            202,
+            203,
+            204,
+            211
+          ]
+        },
+        {
+          "res": 4,
+          "aa": "V",
+          "plddt": 90.31,
+          "contacts": [
+            60,
+            203,
+            204,
+            205
+          ]
+        },
+        {
+          "res": 5,
+          "aa": "K",
+          "plddt": 91.69,
+          "contacts": [
+            58,
+            201,
+            202,
+            203
+          ]
+        },
+        {
+          "res": 6,
+          "aa": "E",
+          "plddt": 92.0,
+          "contacts": [
+            68,
+            201,
+            202
+          ]
+        },
+        {
+          "res": 7,
+          "aa": "F",
+          "plddt": 92.56,
+          "contacts": [
+            16,
+            17,
+            56,
+            58,
+            179,
+            199,
+            200,
+            201,
+            203
+          ]
+        },
+        {
+          "res": 8,
+          "aa": "G",
+          "plddt": 91.88,
+          "contacts": [
+            16,
+            40,
+            199,
+            200
+          ]
+        },
+        {
+          "res": 9,
+          "aa": "F",
+          "plddt": 93.25,
+          "contacts": [
+            16,
+            17,
+            30,
+            40,
+            41,
+            42,
+            54,
+            198,
+            199
+          ]
+        },
+        {
+          "res": 10,
+          "aa": "E",
+          "plddt": 93.56,
+          "contacts": [
+            16,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "res": 11,
+          "aa": "T",
+          "plddt": 91.38,
+          "contacts": [
+            16
+          ]
+        },
+        {
+          "res": 12,
+          "aa": "G",
+          "plddt": 92.38,
+          "contacts": [
+            30,
+            40
+          ]
+        },
+        {
+          "res": 13,
+          "aa": "D",
+          "plddt": 91.62,
+          "contacts": [
+            30
+          ]
+        },
+        {
+          "res": 14,
+          "aa": "L",
+          "plddt": 90.75,
+          "contacts": [
+            21,
+            28,
+            30,
+            42,
+            54
+          ]
+        },
+        {
+          "res": 16,
+          "aa": "E",
+          "plddt": 90.0,
+          "contacts": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            56
+          ]
+        },
+        {
+          "res": 17,
+          "aa": "F",
+          "plddt": 88.81,
+          "contacts": [
+            7,
+            9,
+            54,
+            55,
+            56,
+            179,
+            181
+          ]
+        },
+        {
+          "res": 18,
+          "aa": "D",
+          "plddt": 84.56,
+          "contacts": [
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "res": 19,
+          "aa": "G",
+          "plddt": 75.69,
+          "contacts": [
+            55,
+            56
+          ]
+        },
+        {
+          "res": 20,
+          "aa": "G",
+          "plddt": 68.25,
+          "contacts": [
+            53,
+            54,
+            55
+          ]
+        },
+        {
+          "res": 21,
+          "aa": "V",
+          "plddt": 71.62,
+          "contacts": [
+            14,
+            28,
+            53,
+            54
+          ]
+        },
+        {
+          "res": 22,
+          "aa": "V",
+          "plddt": 69.31,
+          "contacts": [
+            51,
+            52,
+            53
+          ]
+        },
+        {
+          "res": 23,
+          "aa": "G",
+          "plddt": 74.44,
+          "contacts": [
+            51
+          ]
+        },
+        {
+          "res": 24,
+          "aa": "N",
+          "plddt": 75.5,
+          "contacts": [
+            49,
+            51,
+            52
+          ]
+        },
+        {
+          "res": 26,
+          "aa": "A",
+          "plddt": 81.25,
+          "contacts": [
+            45
+          ]
+        },
+        {
+          "res": 27,
+          "aa": "R",
+          "plddt": 87.38,
+          "contacts": [
+            43,
+            44,
+            45,
+            47,
+            49,
+            52
+          ]
+        },
+        {
+          "res": 28,
+          "aa": "L",
+          "plddt": 90.38,
+          "contacts": [
+            14,
+            21,
+            42,
+            43,
+            44,
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "res": 29,
+          "aa": "N",
+          "plddt": 92.06,
+          "contacts": [
+            41,
+            42,
+            43,
+            45
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "V",
+          "plddt": 94.94,
+          "contacts": [
+            9,
+            12,
+            13,
+            14,
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "T",
+          "plddt": 95.38,
+          "contacts": [
+            39,
+            40,
+            41,
+            43
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "T",
+          "plddt": 93.19,
+          "contacts": [
+            39,
+            40
+          ]
+        },
+        {
+          "res": 33,
+          "aa": "A",
+          "plddt": 89.38,
+          "contacts": [
+            197
+          ]
+        },
+        {
+          "res": 34,
+          "aa": "A",
+          "plddt": 94.75,
+          "contacts": [
+            41,
+            42,
+            43,
+            133,
+            197,
+            198,
+            199
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "A",
+          "plddt": 93.81,
+          "contacts": [
+            40,
+            41,
+            133,
+            199
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "G",
+          "plddt": 88.31,
+          "contacts": [
+            70,
+            133,
+            199
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "C",
+          "plddt": 89.62,
+          "contacts": [
+            10,
+            70,
+            199,
+            200,
+            214
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "G",
+          "plddt": 88.44,
+          "contacts": [
+            10
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "T",
+          "plddt": 90.94,
+          "contacts": [
+            10,
+            31,
+            32
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "Y",
+          "plddt": 94.69,
+          "contacts": [
+            8,
+            9,
+            10,
+            12,
+            30,
+            31,
+            32,
+            35,
+            199
+          ]
+        },
+        {
+          "res": 41,
+          "aa": "G",
+          "plddt": 95.5,
+          "contacts": [
+            9,
+            29,
+            30,
+            31,
+            34,
+            35,
+            198,
+            199
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "L",
+          "plddt": 95.56,
+          "contacts": [
+            9,
+            14,
+            28,
+            29,
+            30,
+            34,
+            54,
+            181,
+            196,
+            197,
+            198
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "A",
+          "plddt": 95.12,
+          "contacts": [
+            27,
+            28,
+            29,
+            31,
+            34,
+            195,
+            196,
+            197
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "V",
+          "plddt": 92.38,
+          "contacts": [
+            27,
+            28,
+            52,
+            194,
+            195,
+            196,
+            198
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "D",
+          "plddt": 90.69,
+          "contacts": [
+            26,
+            27,
+            29,
+            52,
+            194,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "D9PLQ0",
+      "model": "AF-D9PLQ0-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "sediment metagenome",
+      "description": "Secreted protein",
+      "gene": "LDC_2473",
+      "length": 267,
+      "mean_plddt_computed": 69.21,
+      "api_global_metric": 69.19,
+      "plddt_first_45": [
+        39.1,
+        33.3,
+        36.2,
+        31.2,
+        38.1,
+        32.2,
+        32.5,
+        33.1,
+        35.2,
+        31.6,
+        37.1,
+        40.9,
+        41.8,
+        41.6,
+        45.0,
+        52.8,
+        47.3,
+        55.8,
+        52.7,
+        46.7,
+        45.9,
+        46.7,
+        45.5,
+        42.8,
+        51.7,
+        42.4,
+        41.8,
+        38.0,
+        43.2,
+        35.5,
+        38.1,
+        36.0,
+        39.6,
+        33.7,
+        33.9,
+        37.4,
+        38.2,
+        33.4,
+        30.1,
+        32.8,
+        38.3,
+        30.7,
+        29.8,
+        34.3,
+        35.4
+      ],
+      "n_residues_plddt_below_70_in_first_45": 45,
+      "uniprot_status": "Inactive",
+      "uniprot_inactive_reason": {
+        "inactiveReasonType": "DELETED",
+        "deletedReason": "Not part of a reference proteome"
+      },
+      "uniprot_signal": [],
+      "sequence": "MDGMPLLVVMTVTYGRMATNMKKYILIFTLILTASLFAQTIQSHHSTLLKKRGAAVSSETGEVFADDFEDGTLDAWIVYAESGNSISIATDTTHSGTYAAKLVYGGSNNRNVMSIATDNLNSIYFRCYMKFPANFVGGDGYPTTDFFSFVDGAAGVVYQRIKHDASNRPRNWDILSNGTTDQDANYTHMIHNNWFLVELAWERGTGSNGWTTFKVNGDSVVGIGSLPLALNADSIRIGTYILNENPNGYIYIDDVVIDSTTWVGAKP",
+      "beta_strand_segments_DSSP": [
+        "62-66:EVFAD",
+        "77-80:IVYA",
+        "85-89:SISIA",
+        "99-104:AAKLVY",
+        "109-120:NRNVMSIATDNL",
+        "122-130:SIYFRCYMK",
+        "144-151:TDFFSFVD",
+        "154-163:AGVVYQRIKH",
+        "169-176:PRNWDILS",
+        "179-185:TTDQDAN",
+        "194-202:WFLVELAWE",
+        "209-215:GWTTFKV",
+        "218-226:DSVVGIGSL",
+        "232-241:ADSIRIGTYI",
+        "248-258:GYIYIDDVVID"
+      ],
+      "nterm_beta_bridges_DSSP": [],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 17,
+          "aa": "M",
+          "plddt": 47.34,
+          "contacts": [
+            22,
+            25
+          ]
+        },
+        {
+          "res": 22,
+          "aa": "K",
+          "plddt": 46.66,
+          "contacts": [
+            17
+          ]
+        },
+        {
+          "res": 25,
+          "aa": "I",
+          "plddt": 51.69,
+          "contacts": [
+            17
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "H",
+          "plddt": 35.41,
+          "contacts": [
+            116,
+            118
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A0Q9L7W7",
+      "model": "AF-A0A0Q9L7W7-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "Arthrobacter sp. Soil736",
+      "description": "Uncharacterized protein",
+      "gene": "ASG92_10275",
+      "length": 463,
+      "mean_plddt_computed": 87.38,
+      "api_global_metric": 87.38,
+      "plddt_first_45": [
+        35.0,
+        35.8,
+        36.1,
+        42.3,
+        37.6,
+        39.0,
+        33.6,
+        30.1,
+        31.7,
+        37.3,
+        33.3,
+        34.4,
+        31.2,
+        35.4,
+        32.0,
+        38.8,
+        39.7,
+        51.0,
+        39.3,
+        42.7,
+        45.6,
+        41.1,
+        47.1,
+        45.6,
+        46.0,
+        49.9,
+        50.0,
+        59.5,
+        68.9,
+        85.6,
+        89.9,
+        89.9,
+        83.3,
+        77.7,
+        82.8,
+        82.7,
+        84.5,
+        89.3,
+        85.8,
+        81.9,
+        83.4,
+        87.9,
+        77.1,
+        82.6,
+        82.9
+      ],
+      "n_residues_plddt_below_70_in_first_45": 29,
+      "uniprot_status": "Inactive",
+      "uniprot_inactive_reason": {
+        "inactiveReasonType": "DELETED",
+        "deletedReason": "Not part of a reference proteome"
+      },
+      "uniprot_signal": [],
+      "sequence": "MNRLIRLGAVGALVLPLIGAFGAAPAQAATCQPGTPPPSGPYPGTAVVANNFESGTLAGFTVTTGGPGTATVDSPLAHSGSCAAHLHSTADAGSIANISAPLPAGTADVYADGWFNVTKAGAAGSNVAYLRLFSGSSRIADIYRDNGTGRPYLRTTLPSGSTVSTRLLSTSIPLNTWHQVVLHMALNGAASTVEVWIDGTKVYSSNQVSTGATALSAVQLGSESRRQVADTFIDDLVVHAPTETPPPPSETCQPGTAAPTNSQPGTTAAATNFESNTLAPLIPTTAGTGTATVSTLLSHSGGCAAYLHATTDSGSLAYLSAPLPAGSPAASADGWFNITQAGVDGNNVPYFRFFSGSTRVADIYRYNNNGQLWLRVTSPSGSFVYTKLISAAIPLSSWHHVEMRVVPNGAATTIQVWFDGTAVYSSNTVNSPATSLSRVQLGAEHTRQMGDSFIDDVIIKSGS",
+      "beta_strand_segments_DSSP": [
+        "45-50:TAVVAN",
+        "61-65:TVTTG",
+        "69-73:TATVD",
+        "83-88:AAHLHS",
+        "95-101:IANISAP",
+        "108-120:DVYADGWFNVTKA",
+        "126-134:NVAYLRLFS",
+        "137-145:SRIADIYRD",
+        "151-156:PYLRTT",
+        "162-166:TVSTR",
+        "177-185:WHQVVLHMA",
+        "191-197:STVEVWI",
+        "200-208:TKVYSSNQV",
+        "217-222:AVQLGS",
+        "229-240:ADTFIDDLVVHA",
+        "266-271:TTAAAT",
+        "282-286:IPTTA",
+        "290-294:TATVS",
+        "304-309:AAYLHA",
+        "316-327:LAYLSAPLPAGS",
+        "329-340:AASADGWFNITQ",
+        "347-355:NVPYFRFFS",
+        "358-366:TRVADIYRY",
+        "372-377:LWLRVT",
+        "383-389:FVYTKLI",
+        "398-406:WHHVEMRVV",
+        "412-418:TTIQVWF",
+        "421-429:TAVYSSNTV",
+        "436-443:LSRVQLGA",
+        "450-462:GDSFIDDVIIKSG"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 45,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            240
+          ],
+          "plddt": 82.94
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 29,
+          "aa": "A",
+          "plddt": 68.88,
+          "contacts": [
+            74,
+            75,
+            81
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "T",
+          "plddt": 85.62,
+          "contacts": [
+            81,
+            82
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "C",
+          "plddt": 89.88,
+          "contacts": [
+            52,
+            53,
+            55,
+            72,
+            81,
+            82
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "Q",
+          "plddt": 89.94,
+          "contacts": [
+            53,
+            80,
+            81
+          ]
+        },
+        {
+          "res": 33,
+          "aa": "P",
+          "plddt": 83.31,
+          "contacts": [
+            53,
+            54
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "T",
+          "plddt": 82.75,
+          "contacts": [
+            51,
+            53
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "P",
+          "plddt": 82.69,
+          "contacts": [
+            51
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "P",
+          "plddt": 84.5,
+          "contacts": [
+            49,
+            51
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "P",
+          "plddt": 89.31,
+          "contacts": [
+            49,
+            50,
+            51,
+            235,
+            236,
+            237
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "S",
+          "plddt": 85.75,
+          "contacts": [
+            237
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "G",
+          "plddt": 81.88,
+          "contacts": [
+            237,
+            239
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "Y",
+          "plddt": 87.88,
+          "contacts": [
+            110,
+            112,
+            179,
+            181,
+            239
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "P",
+          "plddt": 77.06,
+          "contacts": [
+            110,
+            239,
+            240
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "G",
+          "plddt": 82.56,
+          "contacts": [
+            239,
+            240,
+            241,
+            242
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "plddt": 82.94,
+          "contacts": [
+            238,
+            239,
+            240,
+            241,
+            242
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A0Q9L7W7",
+      "model": "AF-0000000010186121",
+      "tool": "ColabFold/AlphaFold2 Monomer v1.5.5 Pipeline",
+      "model_version": 1,
+      "organism": "Arthrobacter sp. Soil736",
+      "description": null,
+      "gene": null,
+      "length": 463,
+      "mean_plddt_computed": 90.0,
+      "api_global_metric": 90.0,
+      "plddt_first_45": [
+        37.7,
+        36.3,
+        36.6,
+        39.9,
+        43.9,
+        41.1,
+        39.8,
+        36.9,
+        46.2,
+        42.2,
+        40.5,
+        42.9,
+        34.8,
+        41.8,
+        40.6,
+        40.4,
+        38.9,
+        46.8,
+        39.0,
+        42.9,
+        44.0,
+        40.7,
+        44.1,
+        46.1,
+        46.8,
+        51.4,
+        49.7,
+        59.8,
+        72.6,
+        85.7,
+        91.5,
+        91.5,
+        88.8,
+        86.9,
+        89.4,
+        89.1,
+        90.4,
+        92.3,
+        89.0,
+        83.9,
+        84.1,
+        86.8,
+        80.7,
+        81.0,
+        84.9
+      ],
+      "n_residues_plddt_below_70_in_first_45": 28,
+      "uniprot_status": "Inactive",
+      "uniprot_inactive_reason": {
+        "inactiveReasonType": "DELETED",
+        "deletedReason": "Not part of a reference proteome"
+      },
+      "uniprot_signal": [],
+      "sequence": "MNRLIRLGAVGALVLPLIGAFGAAPAQAATCQPGTPPPSGPYPGTAVVANNFESGTLAGFTVTTGGPGTATVDSPLAHSGSCAAHLHSTADAGSIANISAPLPAGTADVYADGWFNVTKAGAAGSNVAYLRLFSGSSRIADIYRDNGTGRPYLRTTLPSGSTVSTRLLSTSIPLNTWHQVVLHMALNGAASTVEVWIDGTKVYSSNQVSTGATALSAVQLGSESRRQVADTFIDDLVVHAPTETPPPPSETCQPGTAAPTNSQPGTTAAATNFESNTLAPLIPTTAGTGTATVSTLLSHSGGCAAYLHATTDSGSLAYLSAPLPAGSPAASADGWFNITQAGVDGNNVPYFRFFSGSTRVADIYRYNNNGQLWLRVTSPSGSFVYTKLISAAIPLSSWHHVEMRVVPNGAATTIQVWFDGTAVYSSNTVNSPATSLSRVQLGAEHTRQMGDSFIDDVIIKSGS",
+      "beta_strand_segments_DSSP": [
+        "45-50:TAVVAN",
+        "61-65:TVTTG",
+        "69-73:TATVD",
+        "83-88:AAHLHS",
+        "95-101:IANISAP",
+        "108-120:DVYADGWFNVTKA",
+        "126-134:NVAYLRLFS",
+        "137-145:SRIADIYRD",
+        "151-156:PYLRTT",
+        "162-166:TVSTR",
+        "178-185:HQVVLHMA",
+        "191-197:STVEVWI",
+        "200-208:TKVYSSNQV",
+        "217-222:AVQLGS",
+        "229-240:ADTFIDDLVVHA",
+        "266-271:TTAAAT",
+        "282-286:IPTTA",
+        "290-294:TATVS",
+        "304-309:AAYLHA",
+        "316-327:LAYLSAPLPAGS",
+        "329-340:AASADGWFNITQ",
+        "347-355:NVPYFRFFS",
+        "358-366:TRVADIYRY",
+        "372-377:LWLRVT",
+        "383-389:FVYTKLI",
+        "398-406:WHHVEMRVV",
+        "412-418:TTIQVWF",
+        "421-429:TAVYSSNTV",
+        "436-443:LSRVQLGA",
+        "450-462:GDSFIDDVIIKSG"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 45,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            240
+          ],
+          "plddt": 84.88
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 29,
+          "aa": "A",
+          "plddt": 72.62,
+          "contacts": [
+            74,
+            75,
+            81
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "T",
+          "plddt": 85.69,
+          "contacts": [
+            81,
+            82
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "C",
+          "plddt": 91.5,
+          "contacts": [
+            52,
+            53,
+            55,
+            72,
+            81,
+            82
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "Q",
+          "plddt": 91.5,
+          "contacts": [
+            53,
+            81
+          ]
+        },
+        {
+          "res": 33,
+          "aa": "P",
+          "plddt": 88.75,
+          "contacts": [
+            53,
+            54
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "T",
+          "plddt": 89.38,
+          "contacts": [
+            51,
+            53,
+            80
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "P",
+          "plddt": 89.12,
+          "contacts": [
+            51
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "P",
+          "plddt": 90.38,
+          "contacts": [
+            49,
+            51
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "P",
+          "plddt": 92.31,
+          "contacts": [
+            49,
+            50,
+            51,
+            235,
+            236,
+            237
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "S",
+          "plddt": 89.0,
+          "contacts": [
+            237
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "G",
+          "plddt": 83.88,
+          "contacts": [
+            237,
+            239
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "Y",
+          "plddt": 86.75,
+          "contacts": [
+            110,
+            112,
+            181,
+            239
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "P",
+          "plddt": 80.69,
+          "contacts": [
+            110,
+            239,
+            241
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "G",
+          "plddt": 81.0,
+          "contacts": [
+            239,
+            240,
+            241,
+            242
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "plddt": 84.88,
+          "contacts": [
+            238,
+            239,
+            240,
+            242
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A357KMR9",
+      "model": "AF-A0A357KMR9-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "Gammaproteobacteria bacterium",
+      "description": "Uncharacterized protein",
+      "gene": "DD827_03190",
+      "length": 428,
+      "mean_plddt_computed": 85.29,
+      "api_global_metric": 85.31,
+      "plddt_first_45": [
+        41.6,
+        33.8,
+        39.8,
+        42.3,
+        41.4,
+        37.0,
+        31.7,
+        35.9,
+        36.0,
+        37.6,
+        35.1,
+        41.3,
+        38.1,
+        38.3,
+        36.8,
+        36.5,
+        37.9,
+        39.3,
+        45.1,
+        48.7,
+        51.6,
+        58.8,
+        73.2,
+        80.4,
+        82.4,
+        83.0,
+        79.2,
+        75.6,
+        78.8,
+        82.3,
+        88.4,
+        88.7,
+        92.4,
+        88.8,
+        81.2,
+        90.2,
+        92.4,
+        94.9,
+        93.1,
+        92.6,
+        87.4,
+        84.8,
+        79.2,
+        68.6,
+        53.2
+      ],
+      "n_residues_plddt_below_70_in_first_45": 24,
+      "uniprot_status": "Inactive",
+      "uniprot_inactive_reason": {
+        "inactiveReasonType": "DELETED",
+        "deletedReason": "Not part of a reference proteome"
+      },
+      "uniprot_signal": [],
+      "sequence": "MRQKVLFRILLPLLCLLSTPSFACSLARWTTVENASGTLQALEDPQHFQANCGLRLALDGLAYVEDKTLGRLSPAINEYSAQFNLYLDNANFSNDNSIALFAAYDADDSSVISLSISQSEGQFRTRLHATDPRGLRFDTQLNGAAITPGWHTIALTWRTATADDANDGELLLEIDGTPAACNSMITGLDNHLQTLASARLGVLSGNISSASGALDIDTFIARRTGFTTNLECDSSIARKVLPSNQWQQITLPANPGENNTVREILGDDLPAAEYGSSWALYSYDAQATAYVNPGIDGVMEMGVGYWLIQLTGTEVSIDIDQYQAVPTEFDTVLATTQATTWNMVGFPNSIRSQWNQIRVLSQSGTCQAPTGCSPVTAQTENLLHDQGWTYNGTDYVLLDGAADINPWSGFWSATLSAAQGTSLKLAAQ",
+      "beta_strand_segments_DSSP": [
+        "31-33:TVE",
+        "39-42:LQAL",
+        "53-57:GLRLA",
+        "62-66:AYVED",
+        "78-86:EYSAQFNLY",
+        "90-92:ANF",
+        "97-104:SIALFAAY",
+        "110-119:SVISLSISQS",
+        "122-130:QFRTRLHAT",
+        "136-138:RFD",
+        "144-146:AAI",
+        "150-158:WHTIALTWR",
+        "168-174:GELLLEI",
+        "177-178:TP",
+        "184-188:MITGL",
+        "197-205:SARLGVLSG",
+        "210-224:ASGALDIDTFIARRT",
+        "239-241:KVL",
+        "247-249:QQI",
+        "278-284:WALYSYD",
+        "289-291:AYV",
+        "305-309:YWLIQ",
+        "315-317:VSI",
+        "330-333:DTVL",
+        "340-345:TWNMVG",
+        "352-353:SQ",
+        "358-360:RVL",
+        "383-390:LHDQGWTY",
+        "395-398:YVLL",
+        "403-404:DI",
+        "409-414:GFWSAT",
+        "423-426:LKLA"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 31,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            65
+          ],
+          "plddt": 88.38
+        },
+        {
+          "res": 32,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            64
+          ],
+          "plddt": 88.69
+        },
+        {
+          "res": 33,
+          "aa": "E",
+          "ss": "E",
+          "partners": [
+            63
+          ],
+          "plddt": 92.38
+        },
+        {
+          "res": 39,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            56
+          ],
+          "plddt": 93.06
+        },
+        {
+          "res": 40,
+          "aa": "Q",
+          "ss": "E",
+          "partners": [
+            55
+          ],
+          "plddt": 92.56
+        },
+        {
+          "res": 41,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            54
+          ],
+          "plddt": 87.38
+        },
+        {
+          "res": 42,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            53
+          ],
+          "plddt": 84.81
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 22,
+          "aa": "F",
+          "plddt": 58.81,
+          "contacts": [
+            43,
+            52
+          ]
+        },
+        {
+          "res": 23,
+          "aa": "A",
+          "plddt": 73.25,
+          "contacts": [
+            43
+          ]
+        },
+        {
+          "res": 24,
+          "aa": "C",
+          "plddt": 80.38,
+          "contacts": [
+            41,
+            42,
+            43,
+            51,
+            52
+          ]
+        },
+        {
+          "res": 25,
+          "aa": "S",
+          "plddt": 82.44,
+          "contacts": [
+            41
+          ]
+        },
+        {
+          "res": 26,
+          "aa": "L",
+          "plddt": 83.0,
+          "contacts": [
+            32,
+            39,
+            41,
+            54,
+            64
+          ]
+        },
+        {
+          "res": 29,
+          "aa": "W",
+          "plddt": 78.75,
+          "contacts": [
+            64,
+            65,
+            66,
+            200,
+            219
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "T",
+          "plddt": 82.31,
+          "contacts": [
+            65,
+            66,
+            67,
+            68
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "T",
+          "plddt": 88.38,
+          "contacts": [
+            63,
+            64,
+            65,
+            67
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "V",
+          "plddt": 88.69,
+          "contacts": [
+            26,
+            39,
+            63,
+            64
+          ]
+        },
+        {
+          "res": 33,
+          "aa": "E",
+          "plddt": 92.38,
+          "contacts": [
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "res": 34,
+          "aa": "N",
+          "plddt": 88.81,
+          "contacts": [
+            39,
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "A",
+          "plddt": 81.19,
+          "contacts": [
+            61
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "S",
+          "plddt": 90.19,
+          "contacts": [
+            59,
+            60,
+            61
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "G",
+          "plddt": 92.38,
+          "contacts": [
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "T",
+          "plddt": 94.88,
+          "contacts": [
+            55,
+            56,
+            57,
+            59,
+            62
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "L",
+          "plddt": 93.06,
+          "contacts": [
+            26,
+            32,
+            34,
+            54,
+            55,
+            56,
+            62,
+            63,
+            64
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "Q",
+          "plddt": 92.56,
+          "contacts": [
+            53,
+            54,
+            55
+          ]
+        },
+        {
+          "res": 41,
+          "aa": "A",
+          "plddt": 87.38,
+          "contacts": [
+            24,
+            25,
+            26,
+            53
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "L",
+          "plddt": 84.81,
+          "contacts": [
+            24,
+            47,
+            51,
+            52,
+            53,
+            55
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "E",
+          "plddt": 79.25,
+          "contacts": [
+            22,
+            23,
+            24,
+            51
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "D",
+          "plddt": 68.56,
+          "contacts": [
+            50,
+            51,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A1G6YD17",
+      "model": "AF-A0A1G6YD17-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "Aquimonas voraii",
+      "description": "Dockerin domain-containing protein",
+      "gene": "SAMN04488509_10972",
+      "length": 281,
+      "mean_plddt_computed": 82.52,
+      "api_global_metric": 82.5,
+      "plddt_first_45": [
+        34.5,
+        27.2,
+        31.5,
+        41.3,
+        39.8,
+        34.1,
+        36.8,
+        37.0,
+        34.2,
+        35.1,
+        35.2,
+        34.6,
+        33.0,
+        35.8,
+        36.7,
+        36.4,
+        35.7,
+        38.9,
+        46.5,
+        50.1,
+        50.3,
+        53.3,
+        60.3,
+        59.4,
+        66.7,
+        73.8,
+        71.5,
+        70.5,
+        68.1,
+        73.7,
+        69.9,
+        72.4,
+        71.1,
+        74.4,
+        79.0,
+        81.2,
+        82.5,
+        82.1,
+        82.6,
+        86.0,
+        86.4,
+        85.2,
+        80.3,
+        78.8,
+        72.8
+      ],
+      "n_residues_plddt_below_70_in_first_45": 27,
+      "uniprot_status": "UniProtKB unreviewed (TrEMBL)",
+      "uniprot_inactive_reason": null,
+      "uniprot_signal": [
+        "1..22"
+      ],
+      "sequence": "MKALTQSVLAAAMLMALPFASAEACNKNAWLGNQAAAAGALASGPELPAGNTNKIPRYSGKCAVKTSAGQFVTDNTPSAEATYRARFYVYTSTTGKFFTATASDDSAGAEIVGVSFDGSAFNFSGPSGLSGSAPAVPNRWYSIEILHQSGGAFSASVQGANATTASTVTGTSATGSVGSAAIGFIGAGSGSFVLDEFESTRSATTAIGRKCRGNANGTDTIISLADRIQIGNEINGAVTGTGVAIGQPDFNEDGIVSLADRTLVAQIISSNQGGTFCGGVN",
+      "beta_strand_segments_DSSP": [
+        "21-22:SA",
+        "41-43:LAS",
+        "63-67:AVKTS",
+        "71-74:FVTD",
+        "82-90:TYRARFYVY",
+        "95-101:GKFFTAT",
+        "110-116:EIVGVSF",
+        "120-124:AFNFS",
+        "130-134:SGSAP",
+        "140-148:WYSIEILHQ",
+        "152-159:AFSASVQG",
+        "166-171:STVTGT",
+        "179-185:SAAIGFI",
+        "191-200:SFVLDEFEST"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 21,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            198
+          ],
+          "plddt": 50.34
+        },
+        {
+          "res": 22,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            197
+          ],
+          "plddt": 53.28
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            65
+          ],
+          "plddt": 86.38
+        },
+        {
+          "res": 42,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            64
+          ],
+          "plddt": 85.25
+        },
+        {
+          "res": 43,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            63
+          ],
+          "plddt": 80.31
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 19,
+          "aa": "F",
+          "plddt": 46.47,
+          "contacts": [
+            199,
+            201
+          ]
+        },
+        {
+          "res": 20,
+          "aa": "A",
+          "plddt": 50.12,
+          "contacts": [
+            74,
+            76,
+            197,
+            198,
+            199
+          ]
+        },
+        {
+          "res": 21,
+          "aa": "S",
+          "plddt": 50.34,
+          "contacts": [
+            197
+          ]
+        },
+        {
+          "res": 22,
+          "aa": "A",
+          "plddt": 53.28,
+          "contacts": [
+            29,
+            30,
+            196,
+            197
+          ]
+        },
+        {
+          "res": 24,
+          "aa": "A",
+          "plddt": 59.41,
+          "contacts": [
+            42,
+            62,
+            63,
+            64,
+            194,
+            195,
+            196
+          ]
+        },
+        {
+          "res": 25,
+          "aa": "C",
+          "plddt": 66.69,
+          "contacts": [
+            42,
+            62
+          ]
+        },
+        {
+          "res": 27,
+          "aa": "K",
+          "plddt": 71.5,
+          "contacts": [
+            34,
+            37,
+            38,
+            40,
+            72
+          ]
+        },
+        {
+          "res": 28,
+          "aa": "N",
+          "plddt": 70.5,
+          "contacts": [
+            34
+          ]
+        },
+        {
+          "res": 29,
+          "aa": "A",
+          "plddt": 68.12,
+          "contacts": [
+            22
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "W",
+          "plddt": 73.69,
+          "contacts": [
+            22,
+            72,
+            73,
+            74,
+            182,
+            197
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "L",
+          "plddt": 69.88,
+          "contacts": [
+            73,
+            75,
+            76
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "G",
+          "plddt": 72.38,
+          "contacts": [
+            73,
+            75
+          ]
+        },
+        {
+          "res": 33,
+          "aa": "N",
+          "plddt": 71.12,
+          "contacts": [
+            71,
+            72,
+            73,
+            75
+          ]
+        },
+        {
+          "res": 34,
+          "aa": "Q",
+          "plddt": 74.38,
+          "contacts": [
+            27,
+            28
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "A",
+          "plddt": 81.25,
+          "contacts": [
+            69,
+            70,
+            71
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "A",
+          "plddt": 82.5,
+          "contacts": [
+            27,
+            71,
+            72
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "A",
+          "plddt": 82.06,
+          "contacts": [
+            27
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "G",
+          "plddt": 82.56,
+          "contacts": [
+            70
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "A",
+          "plddt": 86.0,
+          "contacts": [
+            27,
+            64,
+            65,
+            66,
+            70
+          ]
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "plddt": 86.38,
+          "contacts": [
+            55,
+            63,
+            64,
+            65
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "A",
+          "plddt": 85.25,
+          "contacts": [
+            24,
+            25,
+            55,
+            63,
+            64
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "S",
+          "plddt": 80.31,
+          "contacts": [
+            53,
+            55,
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "G",
+          "plddt": 78.81,
+          "contacts": [
+            53,
+            54,
+            55,
+            61,
+            62
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "P",
+          "plddt": 72.81,
+          "contacts": [
+            54,
+            55,
+            57,
+            61,
+            233,
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A7W8FZL3",
+      "model": "AF-A0A7W8FZL3-F1",
+      "tool": "AlphaFold Monomer v2.0 pipeline",
+      "model_version": 6,
+      "organism": "Chiayiivirga flava",
+      "description": "Uncharacterized protein",
+      "gene": "HNQ52_000840",
+      "length": 160,
+      "mean_plddt_computed": 83.24,
+      "api_global_metric": 83.25,
+      "plddt_first_45": [
+        48.5,
+        36.0,
+        45.6,
+        45.9,
+        46.3,
+        45.8,
+        47.7,
+        52.8,
+        50.4,
+        53.3,
+        52.5,
+        55.2,
+        54.9,
+        52.4,
+        53.3,
+        55.4,
+        56.6,
+        52.2,
+        52.9,
+        52.5,
+        58.5,
+        64.4,
+        80.7,
+        93.6,
+        96.5,
+        97.1,
+        95.6,
+        94.8,
+        92.5,
+        90.5,
+        86.8,
+        82.7,
+        79.1,
+        79.4,
+        79.8,
+        85.3,
+        90.2,
+        91.8,
+        93.9,
+        95.9,
+        97.8,
+        97.7,
+        97.9,
+        96.8,
+        96.3
+      ],
+      "n_residues_plddt_below_70_in_first_45": 22,
+      "uniprot_status": "UniProtKB unreviewed (TrEMBL)",
+      "uniprot_inactive_reason": null,
+      "uniprot_signal": [
+        "1..23"
+      ],
+      "sequence": "MSKLILAIGAGAVLAMVSTSAFSDELLVTSGSAKGRSSHALDFSTNGEAVGFQFNIRLPEGISPEQVNVKSCVAELPKSHSGQCRVNKNEIVGLVFSDSNEKLPAGLVSVGRISFDGNVQKGLEISQFLVSDANANPIRATTKVVGNGSDLAKPGQERVK",
+      "beta_strand_segments_DSSP": [
+        "24-33:DELLVTSGSA",
+        "36-45:RSSHALDFST",
+        "51-57:GFQFNIR",
+        "67-71:VNVKS",
+        "81-87:SGQCRVN",
+        "90-96:EIVGLVF",
+        "106-115:GLVSVGRISF",
+        "124-131:EISQFLVS",
+        "137-138:PI",
+        "140-146:ATTKVVG"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 24,
+          "aa": "D",
+          "ss": "E",
+          "partners": [
+            140
+          ],
+          "plddt": 93.56
+        },
+        {
+          "res": 25,
+          "aa": "E",
+          "ss": "E",
+          "partners": [
+            141,
+            44
+          ],
+          "plddt": 96.5
+        },
+        {
+          "res": 26,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            142,
+            43
+          ],
+          "plddt": 97.12
+        },
+        {
+          "res": 27,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            143,
+            42
+          ],
+          "plddt": 95.56
+        },
+        {
+          "res": 28,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            144,
+            41
+          ],
+          "plddt": 94.81
+        },
+        {
+          "res": 29,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            145,
+            40
+          ],
+          "plddt": 92.5
+        },
+        {
+          "res": 30,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            146,
+            39
+          ],
+          "plddt": 90.5
+        },
+        {
+          "res": 31,
+          "aa": "G",
+          "ss": "E",
+          "partners": [
+            38
+          ],
+          "plddt": 86.75
+        },
+        {
+          "res": 32,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            37
+          ],
+          "plddt": 82.69
+        },
+        {
+          "res": 33,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            36
+          ],
+          "plddt": 79.06
+        },
+        {
+          "res": 36,
+          "aa": "R",
+          "ss": "E",
+          "partners": [
+            33
+          ],
+          "plddt": 85.31
+        },
+        {
+          "res": 37,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            32,
+            115
+          ],
+          "plddt": 90.19
+        },
+        {
+          "res": 38,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            31,
+            114
+          ],
+          "plddt": 91.75
+        },
+        {
+          "res": 39,
+          "aa": "H",
+          "ss": "E",
+          "partners": [
+            30,
+            113
+          ],
+          "plddt": 93.88
+        },
+        {
+          "res": 40,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            29,
+            112
+          ],
+          "plddt": 95.88
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            28,
+            111
+          ],
+          "plddt": 97.81
+        },
+        {
+          "res": 42,
+          "aa": "D",
+          "ss": "E",
+          "partners": [
+            27,
+            109
+          ],
+          "plddt": 97.69
+        },
+        {
+          "res": 43,
+          "aa": "F",
+          "ss": "E",
+          "partners": [
+            26,
+            108
+          ],
+          "plddt": 97.94
+        },
+        {
+          "res": 44,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            25,
+            107
+          ],
+          "plddt": 96.75
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            106
+          ],
+          "plddt": 96.31
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 22,
+          "aa": "F",
+          "plddt": 64.44,
+          "contacts": [
+            46
+          ]
+        },
+        {
+          "res": 23,
+          "aa": "S",
+          "plddt": 80.69,
+          "contacts": [
+            44,
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "res": 24,
+          "aa": "D",
+          "plddt": 93.56,
+          "contacts": [
+            43,
+            44,
+            45,
+            46,
+            49,
+            128,
+            130,
+            138,
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "res": 25,
+          "aa": "E",
+          "plddt": 96.5,
+          "contacts": [
+            42,
+            43,
+            44,
+            128,
+            141,
+            142,
+            143
+          ]
+        },
+        {
+          "res": 26,
+          "aa": "L",
+          "plddt": 97.12,
+          "contacts": [
+            42,
+            43,
+            54,
+            125,
+            128,
+            141,
+            142,
+            143
+          ]
+        },
+        {
+          "res": 27,
+          "aa": "L",
+          "plddt": 95.56,
+          "contacts": [
+            40,
+            41,
+            42,
+            44,
+            107,
+            143
+          ]
+        },
+        {
+          "res": 28,
+          "aa": "V",
+          "plddt": 94.81,
+          "contacts": [
+            39,
+            40,
+            41,
+            123,
+            125,
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "res": 29,
+          "aa": "T",
+          "plddt": 92.5,
+          "contacts": [
+            38,
+            39,
+            40,
+            42,
+            145
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "S",
+          "plddt": 90.5,
+          "contacts": [
+            38,
+            39,
+            144,
+            145,
+            146,
+            147
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "G",
+          "plddt": 86.75,
+          "contacts": [
+            36,
+            37,
+            38
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "S",
+          "plddt": 82.69,
+          "contacts": [
+            37,
+            118
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "G",
+          "plddt": 79.75,
+          "contacts": [
+            117,
+            118
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "R",
+          "plddt": 85.31,
+          "contacts": [
+            31,
+            115,
+            116,
+            117
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "S",
+          "plddt": 90.19,
+          "contacts": [
+            31,
+            32,
+            113,
+            114,
+            115,
+            117,
+            118,
+            119
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "S",
+          "plddt": 91.75,
+          "contacts": [
+            29,
+            30,
+            31,
+            112,
+            113,
+            114
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "H",
+          "plddt": 93.88,
+          "contacts": [
+            28,
+            29,
+            30,
+            111,
+            112,
+            113,
+            115,
+            119,
+            123
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "A",
+          "plddt": 95.88,
+          "contacts": [
+            27,
+            28,
+            29,
+            111,
+            112
+          ]
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "plddt": 97.81,
+          "contacts": [
+            27,
+            28,
+            54,
+            56,
+            72,
+            108,
+            109,
+            110,
+            111,
+            113
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "D",
+          "plddt": 97.69,
+          "contacts": [
+            25,
+            26,
+            27,
+            29,
+            107,
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "F",
+          "plddt": 97.94,
+          "contacts": [
+            24,
+            25,
+            26,
+            49,
+            52,
+            103,
+            106,
+            107,
+            108,
+            110,
+            128,
+            130
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "S",
+          "plddt": 96.75,
+          "contacts": [
+            23,
+            24,
+            25,
+            27,
+            106,
+            107
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "plddt": 96.31,
+          "contacts": [
+            24,
+            103,
+            104,
+            105,
+            106,
+            108
+          ]
+        }
+      ]
+    },
+    {
+      "uniprot": "A0A7W8FZL3",
+      "model": "AF-0000000004093187",
+      "tool": "ColabFold/AlphaFold2 Monomer v1.5.5 Pipeline",
+      "model_version": 1,
+      "organism": "Chiayiivirga flava",
+      "description": "Uncharacterized protein",
+      "gene": null,
+      "length": 160,
+      "mean_plddt_computed": 82.78,
+      "api_global_metric": 82.78,
+      "plddt_first_45": [
+        36.7,
+        36.3,
+        48.6,
+        55.4,
+        60.2,
+        50.6,
+        46.2,
+        54.2,
+        40.7,
+        45.5,
+        40.6,
+        40.4,
+        47.4,
+        46.6,
+        47.8,
+        47.9,
+        49.4,
+        42.5,
+        46.1,
+        51.7,
+        59.0,
+        71.3,
+        84.4,
+        94.2,
+        96.4,
+        97.2,
+        95.6,
+        95.1,
+        92.3,
+        90.0,
+        86.0,
+        82.2,
+        75.9,
+        77.5,
+        77.6,
+        85.5,
+        90.6,
+        92.8,
+        94.4,
+        95.9,
+        97.9,
+        97.6,
+        97.7,
+        96.3,
+        96.0
+      ],
+      "n_residues_plddt_below_70_in_first_45": 21,
+      "uniprot_status": "UniProtKB unreviewed (TrEMBL)",
+      "uniprot_inactive_reason": null,
+      "uniprot_signal": [
+        "1..23"
+      ],
+      "sequence": "MSKLILAIGAGAVLAMVSTSAFSDELLVTSGSAKGRSSHALDFSTNGEAVGFQFNIRLPEGISPEQVNVKSCVAELPKSHSGQCRVNKNEIVGLVFSDSNEKLPAGLVSVGRISFDGNVQKGLEISQFLVSDANANPIRATTKVVGNGSDLAKPGQERVK",
+      "beta_strand_segments_DSSP": [
+        "24-33:DELLVTSGSA",
+        "36-45:RSSHALDFST",
+        "51-57:GFQFNIR",
+        "67-68:VN",
+        "81-87:SGQCRVN",
+        "90-96:EIVGLVF",
+        "106-115:GLVSVGRISF",
+        "124-131:EISQFLVS",
+        "137-138:PI",
+        "140-145:ATTKVV"
+      ],
+      "nterm_beta_bridges_DSSP": [
+        {
+          "res": 24,
+          "aa": "D",
+          "ss": "E",
+          "partners": [
+            140
+          ],
+          "plddt": 94.19
+        },
+        {
+          "res": 25,
+          "aa": "E",
+          "ss": "E",
+          "partners": [
+            141,
+            44
+          ],
+          "plddt": 96.44
+        },
+        {
+          "res": 26,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            142,
+            43
+          ],
+          "plddt": 97.25
+        },
+        {
+          "res": 27,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            143,
+            42
+          ],
+          "plddt": 95.62
+        },
+        {
+          "res": 28,
+          "aa": "V",
+          "ss": "E",
+          "partners": [
+            144,
+            41
+          ],
+          "plddt": 95.06
+        },
+        {
+          "res": 29,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            145,
+            40
+          ],
+          "plddt": 92.31
+        },
+        {
+          "res": 30,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            39
+          ],
+          "plddt": 90.0
+        },
+        {
+          "res": 31,
+          "aa": "G",
+          "ss": "E",
+          "partners": [
+            38
+          ],
+          "plddt": 86.0
+        },
+        {
+          "res": 32,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            37
+          ],
+          "plddt": 82.25
+        },
+        {
+          "res": 33,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            36
+          ],
+          "plddt": 75.88
+        },
+        {
+          "res": 36,
+          "aa": "R",
+          "ss": "E",
+          "partners": [
+            33
+          ],
+          "plddt": 85.5
+        },
+        {
+          "res": 37,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            32,
+            115
+          ],
+          "plddt": 90.62
+        },
+        {
+          "res": 38,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            31,
+            114
+          ],
+          "plddt": 92.75
+        },
+        {
+          "res": 39,
+          "aa": "H",
+          "ss": "E",
+          "partners": [
+            30,
+            113
+          ],
+          "plddt": 94.38
+        },
+        {
+          "res": 40,
+          "aa": "A",
+          "ss": "E",
+          "partners": [
+            29,
+            112
+          ],
+          "plddt": 95.94
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "ss": "E",
+          "partners": [
+            28,
+            111
+          ],
+          "plddt": 97.88
+        },
+        {
+          "res": 42,
+          "aa": "D",
+          "ss": "E",
+          "partners": [
+            27,
+            109
+          ],
+          "plddt": 97.56
+        },
+        {
+          "res": 43,
+          "aa": "F",
+          "ss": "E",
+          "partners": [
+            26,
+            108
+          ],
+          "plddt": 97.69
+        },
+        {
+          "res": 44,
+          "aa": "S",
+          "ss": "E",
+          "partners": [
+            25,
+            107
+          ],
+          "plddt": 96.31
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "ss": "E",
+          "partners": [
+            106
+          ],
+          "plddt": 96.0
+        }
+      ],
+      "nterm_contacts_4.5A": [
+        {
+          "res": 21,
+          "aa": "A",
+          "plddt": 58.97,
+          "contacts": [
+            139
+          ]
+        },
+        {
+          "res": 22,
+          "aa": "F",
+          "plddt": 71.31,
+          "contacts": [
+            46
+          ]
+        },
+        {
+          "res": 23,
+          "aa": "S",
+          "plddt": 84.38,
+          "contacts": [
+            44,
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "res": 24,
+          "aa": "D",
+          "plddt": 94.19,
+          "contacts": [
+            43,
+            44,
+            45,
+            46,
+            128,
+            130,
+            138,
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "res": 25,
+          "aa": "E",
+          "plddt": 96.44,
+          "contacts": [
+            42,
+            43,
+            44,
+            128,
+            141,
+            142,
+            143
+          ]
+        },
+        {
+          "res": 26,
+          "aa": "L",
+          "plddt": 97.25,
+          "contacts": [
+            42,
+            43,
+            54,
+            125,
+            128,
+            141,
+            142,
+            143
+          ]
+        },
+        {
+          "res": 27,
+          "aa": "L",
+          "plddt": 95.62,
+          "contacts": [
+            40,
+            41,
+            42,
+            44,
+            107,
+            143
+          ]
+        },
+        {
+          "res": 28,
+          "aa": "V",
+          "plddt": 95.06,
+          "contacts": [
+            39,
+            40,
+            41,
+            56,
+            123,
+            125,
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "res": 29,
+          "aa": "T",
+          "plddt": 92.31,
+          "contacts": [
+            38,
+            39,
+            40,
+            42,
+            145
+          ]
+        },
+        {
+          "res": 30,
+          "aa": "S",
+          "plddt": 90.0,
+          "contacts": [
+            38,
+            39,
+            120,
+            123,
+            145,
+            146,
+            147
+          ]
+        },
+        {
+          "res": 31,
+          "aa": "G",
+          "plddt": 86.0,
+          "contacts": [
+            36,
+            37,
+            38,
+            120,
+            147
+          ]
+        },
+        {
+          "res": 32,
+          "aa": "S",
+          "plddt": 82.25,
+          "contacts": [
+            37,
+            118,
+            120,
+            147
+          ]
+        },
+        {
+          "res": 35,
+          "aa": "G",
+          "plddt": 77.56,
+          "contacts": [
+            117,
+            118
+          ]
+        },
+        {
+          "res": 36,
+          "aa": "R",
+          "plddt": 85.5,
+          "contacts": [
+            31,
+            115,
+            117
+          ]
+        },
+        {
+          "res": 37,
+          "aa": "S",
+          "plddt": 90.62,
+          "contacts": [
+            31,
+            32,
+            113,
+            114,
+            115,
+            117,
+            118,
+            119,
+            120
+          ]
+        },
+        {
+          "res": 38,
+          "aa": "S",
+          "plddt": 92.75,
+          "contacts": [
+            29,
+            30,
+            31,
+            112,
+            113,
+            114
+          ]
+        },
+        {
+          "res": 39,
+          "aa": "H",
+          "plddt": 94.38,
+          "contacts": [
+            28,
+            29,
+            30,
+            111,
+            112,
+            113,
+            115,
+            119,
+            120,
+            123
+          ]
+        },
+        {
+          "res": 40,
+          "aa": "A",
+          "plddt": 95.94,
+          "contacts": [
+            27,
+            28,
+            29,
+            111,
+            112
+          ]
+        },
+        {
+          "res": 41,
+          "aa": "L",
+          "plddt": 97.88,
+          "contacts": [
+            27,
+            28,
+            54,
+            56,
+            72,
+            108,
+            109,
+            110,
+            111,
+            113
+          ]
+        },
+        {
+          "res": 42,
+          "aa": "D",
+          "plddt": 97.56,
+          "contacts": [
+            25,
+            26,
+            27,
+            29,
+            107,
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "res": 43,
+          "aa": "F",
+          "plddt": 97.69,
+          "contacts": [
+            24,
+            25,
+            26,
+            49,
+            52,
+            103,
+            106,
+            107,
+            108,
+            110,
+            128,
+            130
+          ]
+        },
+        {
+          "res": 44,
+          "aa": "S",
+          "plddt": 96.31,
+          "contacts": [
+            23,
+            24,
+            25,
+            27,
+            106,
+            107
+          ]
+        },
+        {
+          "res": 45,
+          "aa": "T",
+          "plddt": 96.0,
+          "contacts": [
+            24,
+            103,
+            104,
+            105,
+            106,
+            108
+          ]
+        }
+      ]
+    }
+  ],
+  "pdb_8Q2A_chainA_Nterminal_DSSP": [
+    {
+      "res": 2,
+      "aa": "S",
+      "ss": "C",
+      "partners": []
+    },
+    {
+      "res": 3,
+      "aa": "G",
+      "ss": "C",
+      "partners": []
+    },
+    {
+      "res": 4,
+      "aa": "F",
+      "ss": "C",
+      "partners": []
+    },
+    {
+      "res": 5,
+      "aa": "F",
+      "ss": "E",
+      "partners": [
+        229
+      ]
+    },
+    {
+      "res": 6,
+      "aa": "V",
+      "ss": "E",
+      "partners": [
+        228
+      ]
+    },
+    {
+      "res": 7,
+      "aa": "S",
+      "ss": "E",
+      "partners": [
+        227
+      ]
+    },
+    {
+      "res": 8,
+      "aa": "D",
+      "ss": "E",
+      "partners": [
+        226
+      ]
+    },
+    {
+      "res": 9,
+      "aa": "D",
+      "ss": "C",
+      "partners": []
+    },
+    {
+      "res": 10,
+      "aa": "F",
+      "ss": "S",
+      "partners": []
+    },
+    {
+      "res": 11,
+      "aa": "E",
+      "ss": "C",
+      "partners": []
+    },
+    {
+      "res": 12,
+      "aa": "S",
+      "ss": "S",
+      "partners": []
+    },
+    {
+      "res": 13,
+      "aa": "S",
+      "ss": "S",
+      "partners": []
+    }
+  ]
+}
