@@ -59,3 +59,5 @@ __pycache__/
 *.pem
 *.key
 credentials*
+# Track verified Step 3 construct FASTA
+!protocol/constructs.fasta
