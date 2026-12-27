@@ -2,6 +2,8 @@
 
 **Hypothesis:** A naturally split bacterial jelly-roll domain ("socket") missing its first β-strand binds exported proteins carrying a C-terminal `IFxDGFE`-type motif ("tag") via intermolecular β-strand complementation, potentially coordinated by a structural Ca²⁺ ion analogous to intact jelly-roll domains `3ZYP` and `8Q2A`.
 
+**Project status:** This is a **non-profit, open-science research project**. Non-commercial license restrictions therefore do not limit tool choice, and the protocol uses the best available predictors, including **AlphaFold 3** (local weights or AlphaFold Server) as a first-class primary co-folding engine. License terms are still recorded factually in Section 7.
+
 **Construct manifest:** All 45 verified protein and peptide sequences, residue boundaries, Trp statuses, and source SHA-256 hashes are generated reproducibly by [`scripts/step3_select_constructs.py`](../scripts/step3_select_constructs.py) and stored in [`protocol/constructs.fasta`](constructs.fasta), [`protocol/constructs.json`](constructs.json), and [`protocol/constructs_summary.md`](constructs_summary.md).
 
 ---
@@ -11,7 +13,7 @@
 Standard computational triage of a protein–peptide interaction begins with multimer co-folding and only later runs molecular dynamics (MD). For Conjecture #170, we **deliberately invert this order** and make **apo-socket MD the mandatory Stop-Gate 1** prior to interpreting any tag co-folding results:
 
 1. **Coevolution hallucination risk (UCSF structural-biology review):** Structure predictors (AlphaFold2/3, ESMFold2, Boltz, Chai-1) trained on homologous intact jelly-roll folds can use evolutionary couplings to "hallucinate" a rigid, open cleft where the first β-strand is missing without dropping pLDDT/pTM scores. In physical solvent, however, an uncomplemented jelly-roll edge strand may immediately collapse inward, slide out of register, or be self-plugged by the socket's own N-terminal leader.
-2. **Known co-folding false-positive rate:** The Conjecture #170 report documents that ESMFold2 docks cross-genus long tags into sockets 33/33 times and tolerates most single-point mutations. High co-folding confidence in isolation is therefore **non-diagnostic**; specificity must be established by pre-registered margins over scrambled, reversed, Trp-mismatched, and point-mutant controls across ≥2 independent predictors.
+2. **Known co-folding false-positive rate:** The Conjecture #170 report documents that ESMFold2 docks cross-genus long tags into sockets 33/33 times and tolerates most single-point mutations. High co-folding confidence in isolation is therefore **non-diagnostic**; specificity must be established by pre-registered margins over scrambled, reversed, Trp-mismatched, and point-mutant controls, with cross-predictor agreement that includes AlphaFold 3 plus at least one of Boltz-2 or Chai-1.
 3. **Proteomics context (Step 2, `PXD021036`):** In *Wenzhouxiangella* sp. AB-CW3, the socket (`WP_190974567.1`, 1,110 PSM) and its most abundant tagged cargo (`WP_190975311.1`, 1,413 PSM) are co-expressed with the C-terminal `IFHDAFEADQ` tag preserved intact (39 PSM, `q <= 0.05`), while the co-occurring exosortase H (`xrtH`) is explained by the socket's adjacent `IPTL-CTERM` operon partner (`WP_190974566.1`, 247 PSM). Thus sorting/cleavage is weakened as a confound, leaving **biophysical fold stability and binding specificity** as the decisive open questions.
 
 All thresholds below are **pre-registered before running simulations**. Thresholds and controls will not be adjusted post hoc.
@@ -78,11 +80,13 @@ Computed over the final 200 ns of each replica (discarding equilibration):
 
 Designed specifically to defeat the **ESMFold2 33/33 cross-genus false-positive artifact**.
 
-### 4.1 Predictors & License Discipline
-Run **at least two independent permissive-license co-folding models** on the full control matrix:
-- **Primary Model 1:** **Boltz-2** (MIT License — code and weights; supports protein + Ca²⁺ ion co-folding).
-- **Primary Model 2:** **Chai-1** (Apache-2.0 License — code and weights; supports multimer + ion co-folding).
-- **Optional Academic Cross-Check ONLY:** **AlphaFold 3** (weights strictly non-commercial for non-commercial organizations) or **AlphaFold Server** (non-commercial research only). Any AF3/AF Server outputs must be tagged `NON_COMMERCIAL_ACADEMIC_ONLY` and kept strictly separate from any commercializable engineering pipeline.
+### 4.1 Predictors
+Because this is a non-profit open-science project, run **all three primary co-folding engines** on the full control matrix, each with explicit Ca²⁺ ion modeling:
+- **Primary Model 1:** **AlphaFold 3** — local inference with released weights (`google-deepmind/alphafold3`) or **AlphaFold Server**, with one `CA` ligand (CCD `CA`) per complex in the +Ca²⁺ condition. Weights are under non-commercial terms, which this project's non-profit status satisfies.
+- **Primary Model 2:** **Boltz-2** (MIT License — code and weights; supports protein + Ca²⁺ ion co-folding).
+- **Primary Model 3:** **Chai-1** (Apache-2.0 License — code and weights; supports multimer + ion co-folding).
+
+Record the exact model/weights version, seed, and Ca²⁺ specification used for each engine. If AlphaFold Server is used, note its job limits and any ligand options available at run time rather than assuming them.
 
 For each socket–tag pair, generate **≥5 diffusion seeds × 5 samples** per model, both **with 1× Ca²⁺** and **without Ca²⁺**.
 
@@ -101,7 +105,7 @@ For every prediction, compute:
 - **Inter-chain β-sheet H-bonds** (via `mkdssp` on the predicted complex): count of backbone H-bonds directly pairing the tag `IFxDGFE` segment with the socket's missing-strand edge β-strands.
 - **Correct strand register & orientation** (parallel/antiparallel polarity matching `3ZYP`/`8Q2A` strand 1) and **buried surface area (BSA, Å²)**.
 
-| Outcome | Pre-Registered Criteria (must hold in ≥2 independent predictors) | Action |
+| Outcome | Pre-Registered Criteria (must hold in **AlphaFold 3 and at least one of Boltz-2 or Chai-1**) | Action |
 |---|---|---|
 | **GO (Specific β-complementation)** | In ≥2 of the 3 model pairs (including MS-backed Pair 2 or long-tag Pair 3): (i) native WT achieves ipTM ≥ 0.70, mean interface PAE ≤ 6.0 Å, and ≥4 inter-chain β-sheet H-bonds in the `3ZYP`/`8Q2A` strand-1 register; **(ii) Specificity margin:** native WT beats the **best** of `SCR1–SCR3` and `REV` by **ΔipTM ≥ +0.15** (and ΔPAE ≤ −3.0 Å); **(iii) Mechanistic sensitivity:** `IF→AA` and `DE→KK` drop ipTM by ≥ 0.15 (or lose ≥50% of β-sheet H-bonds); and **(iv) Trp complementarity:** native pairs outperform Trp-incompatible `CROSS_MISMATCH` pairs by ΔipTM ≥ +0.10. | Advance top native complexes + negative controls to **Stop-Gate 3 (Holo MD & ΔΔG)**. |
 | **NO-GO (Non-specific docking artifact)** | Native tags fail to beat `SCR1–SCR3` / `REV` by ΔipTM ≥ +0.10, **or** `IF→AA` / `DE→KK` / `CROSS_MISMATCH` dock with indistinguishable ipTM and β-sheet H-bond counts (reproducing the ESMFold2 false-positive behavior). | **STOP.** Co-folding does not discriminate true sequence-specific binding from generic β-edge stickiness. Do not proceed to wet lab on these pairs. |
@@ -148,17 +152,17 @@ No crystallography or cryo-EM is required for initial proof-of-concept:
 
 ---
 
-## 7. Verified Tool & License Compliance Table
+## 7. Tool & License Documentation
 
-All licenses below were verified against upstream repositories and terms of use on 2026-12-27:
+All licenses below were verified against upstream repositories and terms of use on 2026-12-27. They are recorded as factual documentation. This project is non-profit open-science research, so the non-commercial terms of the AlphaFold 3 weights and AlphaFold Server are satisfied and do not restrict their use as primary engines.
 
 | Tool / Model | Role in Protocol | Verified License / Terms | Commercial / Downstream Constraints |
 |---|---|---|---|
-| **Boltz-1 / Boltz-2** (`jwohlwend/boltz`) | Primary co-folding (Stop-Gate 2) | **MIT License** (code & model weights) | Permissive; allowed for academic & commercial use. |
-| **Chai-1** (`chaidiscovery/chai-lab`) | Secondary independent co-folding (Stop-Gate 2) | **Apache-2.0 License** (code & model weights) | Permissive; allowed for academic & commercial use (incl. drug discovery). |
+| **Boltz-1 / Boltz-2** (`jwohlwend/boltz`) | Primary co-folding engine (Stop-Gate 2) | **MIT License** (code & model weights) | Permissive; allowed for academic & commercial use. |
+| **Chai-1** (`chaidiscovery/chai-lab`) | Primary co-folding engine (Stop-Gate 2) | **Apache-2.0 License** (code & model weights) | Permissive; allowed for academic & commercial use (incl. drug discovery). |
 | **ESMFold / ESM-2** (`facebookresearch/esm`) | Historical baseline reference only | **MIT License** (code & weights) | Permissive; **not** used as primary specificity gate due to 33/33 false positives. |
-| **AlphaFold 3** (`google-deepmind/alphafold3`) | Optional academic cross-check ONLY | **Code: Apache-2.0**; **Weights & outputs: Non-Commercial Terms of Use** (non-commercial organizations only) | **RESTRICTED:** Cannot be used for commercial purposes or by commercial entities; outputs must be segregated if used. |
-| **AlphaFold Server** | Optional academic cross-check ONLY | **Non-commercial research Terms of Service** | **RESTRICTED:** Non-commercial only; do not use for commercializable engineering. |
+| **AlphaFold 3** (`google-deepmind/alphafold3`) | Primary co-folding engine (Stop-Gate 2), with explicit Ca²⁺ | **Code: Apache-2.0**; **Weights & outputs: Non-Commercial Terms of Use** (non-commercial organizations only) | Non-commercial use only; **satisfied** by this project's non-profit status. |
+| **AlphaFold Server** | Primary co-folding engine (Stop-Gate 2) if local AF3 weights are not used, with explicit Ca²⁺ | **Non-commercial research Terms of Service** | Non-commercial research only; **satisfied** by this project's non-profit status. |
 | **GROMACS** | All-atom MD & FEP/TI (Stop-Gates 1 & 3) | **LGPL-2.1** | Permissive for running simulations and publishing/commercializing outputs. |
 | **OpenMM** | All-atom MD & alchemical FEP (Stop-Gates 1 & 3) | **MIT / LGPL** | Permissive; widely used for academic & commercial MD/FEP. |
 | **MKDSSP (DSSP)** | Secondary structure & β-sheet H-bond analysis | **BSD-2-Clause** | Permissive. |
