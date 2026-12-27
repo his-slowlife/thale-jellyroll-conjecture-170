@@ -1,0 +1,2 @@
+abcw3_id	refseq_wp	locus_tag	in_W2_primary	protein_len	motif	tail	peptide	start	end	dist_to_cterm	reaches_cterm	covers_full_motif	psms_05	psms_01	best_q	best_pep	max_xcorr	unique	conditions	runs	product
+abcw3|04772	WP_190975311.1	IC757_RS16210	True	1086	IFHDAFE	ADQ	SAFCVLSNDPERPVTLMPVQLNVAPDIFHDAFEADQ	1051	1086	0	True	True	39	38	0.0	3.655e-13	8.3626	True	Casein,Peptone,Staphylococcus	Run2_Case1_400ng,Run2_Case2_400ng,Run2_Case3_400ng,Run2_Pept1_400ng,Run2_Pept2_400ng,Run2_Pept3_400ng,Run2_Staph1_400ng,Run2_Staph2_400ng,Run2_Staph3_400ng	S8 family serine peptidase

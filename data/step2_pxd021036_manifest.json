@@ -1,0 +1,150 @@
+{
+  "dataset": "PXD021036",
+  "genome": "GCF_014725735.1",
+  "files": [
+    {
+      "path": "data/genomes/GCF_014725735.1/GCF_014725735.1_ASM1472573v1_assembly_report.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/725/735/GCF_014725735.1_ASM1472573v1/GCF_014725735.1_ASM1472573v1_assembly_report.txt",
+      "size": 1384,
+      "sha256": "fc3c539fdf01eb2cbdff71dc248240cbfcbf86b83ac663acdc85428e81683cf8",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/genomes/GCF_014725735.1/GCF_014725735.1_ASM1472573v1_feature_table.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/725/735/GCF_014725735.1_ASM1472573v1/GCF_014725735.1_ASM1472573v1_feature_table.txt.gz",
+      "size": 152066,
+      "sha256": "c44d55725ed8bb98a6c3d67bbc73f3dd5d6349335da270977e26ded002cab13f",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/genomes/GCF_014725735.1/GCF_014725735.1_ASM1472573v1_genomic.gff.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/725/735/GCF_014725735.1_ASM1472573v1/GCF_014725735.1_ASM1472573v1_genomic.gff.gz",
+      "size": 283533,
+      "sha256": "d1687a0ed3a5f08f4f152dff89d4e7fca5869c535ff82c82f708d0ea9761f302",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/genomes/GCF_014725735.1/GCF_014725735.1_ASM1472573v1_protein.faa.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/725/735/GCF_014725735.1_ASM1472573v1/GCF_014725735.1_ASM1472573v1_protein.faa.gz",
+      "size": 740615,
+      "sha256": "8d3dff01ebda58d910ce8b8f8e0825c47884c7c35d4e1a23430bffe75c65d865",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/PXD021036_community_annotated.sdrf.tsv",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/PXD021036_community_annotated.sdrf.tsv",
+      "size": 3593,
+      "sha256": "8f62ca8e1afef3dcf06f560f6ab8b3a6c4b91c5ed5414182d0d5089c3b1de568",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Case1_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Case1_400ng.pep.xml",
+      "size": 45498023,
+      "sha256": "f81821891da385d63e60e97f02ace6cd728c6e9518d6ab4f4352714e74fa78dc",
+      "sha1": "7d137a4d0fd3fb640a5b000f9015bc176be609d0",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Case2_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Case2_400ng.pep.xml",
+      "size": 45550007,
+      "sha256": "bbb9c1bf75a5b432766ce030d505740c3e76021777f339a3af74cf7a281ca7e5",
+      "sha1": "37f01b55cd8337d01462f960909c37ca6c53f375",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Case3_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Case3_400ng.pep.xml",
+      "size": 31825607,
+      "sha256": "06f3da716187d39944c81037e5a3c46d616d243b5d8d48a027c906af13ae6a4f",
+      "sha1": "a70004b2d64ae1f1d0a26868f3b4c5457a7b48d7",
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Pept1_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Pept1_400ng.pep.xml",
+      "size": 42949024,
+      "sha256": "444a051096d45b25050762039c6ceae483d64baa15d397f8e032ff6209304204",
+      "sha1": "30f2e2fb1152e528f3add7b2cdf00c8217aec73f",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Pept2_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Pept2_400ng.pep.xml",
+      "size": 40733313,
+      "sha256": "5756e3aee93bbacef0e07c442f365bf51659cb85ea76b752c5f6f57c5ada808d",
+      "sha1": "9dc86a31f68fa839c5598cf0a8bea2c09e12cdd9",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Pept3_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Pept3_400ng.pep.xml",
+      "size": 42748495,
+      "sha256": "853fe53b026f6d359119a46688eecf441d71e67863cc8d1c33724d4884c31dcf",
+      "sha1": "196313025cc8cfbc6f19e152beebbb5ada7286f4",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Staph1_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Staph1_400ng.pep.xml",
+      "size": 34816485,
+      "sha256": "456cd95b5397e53620261e853a16149ccfa6933913e7150b6cda00278a5f9deb",
+      "sha1": "4a481418e91d24a97bd4fb5bd9674f94c43251c9",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Staph2_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Staph2_400ng.pep.xml",
+      "size": 32514978,
+      "sha256": "88c862e8d43a737ca41bf7a8ce0888ee8190f3c0fd2c3686b43dcd541f7a957f",
+      "sha1": "ee7563cb3479c13d72046b3992d2ab7f058b3aad",
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Run2_Staph3_400ng.pep.xml",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Run2_Staph3_400ng.pep.xml",
+      "size": 9401109,
+      "sha256": "f36a1742ee03f7fe5e8fed8aad1167fb75f4862c3def65f003240c1af5976c41",
+      "sha1": "3695105d013a5506457b439e04893021c375aec8",
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/Wenz_cds_CRAP_BH.faa",
+      "url": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021036/Wenz_cds_CRAP_BH.faa",
+      "size": 1694202,
+      "sha256": "b9831e21d7816a5b1b944fd4d8c0e7dd31df7fbb609b857cbdcde7b6adc45b06",
+      "sha1": "20b1de0e169e294ad24921ef3d8fb017e11a1449",
+      "status": "downloaded"
+    },
+    {
+      "path": "data/proteomics/PXD021036/pride_files.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021036/files?pageSize=200",
+      "size": 33269,
+      "sha256": "3a63476db5f0fb5f218caa726b2d19b707c1fc6b17354985fdb084784dad0d96",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/pride_project.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021036",
+      "size": 5819,
+      "sha256": "829c0ae492bc38346884d32ecd6ccb470a483c9c494a635e8bb3c4ce10052cbf",
+      "sha1": null,
+      "status": "cached"
+    },
+    {
+      "path": "data/proteomics/PXD021036/proteomexchange.json",
+      "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD021036&outputMode=JSON",
+      "size": 10995,
+      "sha256": "261f857e9b4d4109d0899ea37a416db170921973c5cbe6491b3981e43b20b4a4",
+      "sha1": null,
+      "status": "cached"
+    }
+  ]
+}

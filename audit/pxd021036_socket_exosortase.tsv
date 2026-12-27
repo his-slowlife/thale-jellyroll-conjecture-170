@@ -1,0 +1,4 @@
+role	abcw3_id	refseq_wp	locus_tag	length	putative_sp	product	best_hit_query	best_hit_evalue	best_hit_pident	det_05	psms_05	peps_05	uniq_peps_05	cov_05	det_01	psms_01	peps_01	cov_01	conditions_05
+socket_blastp	abcw3|03504	WP_190974567.1	IC757_RS12120	307	True	hypothetical protein	WP_146151713.1	4.85e-08	28.866	True	1110	16	16	57.98	True	1065	16	57.98	Casein,Peptone,Staphylococcus
+exosortase_TIGR04177	abcw3|04601	WP_190975214.1	IC757_RS15675	176	True	exosortase H	exosort_XrtH	1.5e-60		False	0	0	0	0.0	False	0	0	0.0	
+exosortase_PF09721	abcw3|04601	WP_190975214.1	IC757_RS15675	176	True	exosortase H	exosort_XrtH	1.5e-60		False	0	0	0	0.0	False	0	0	0.0	

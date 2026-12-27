@@ -1,0 +1,771 @@
+{
+  "dataset": "PXD021036",
+  "organism": "Wenzhouxiangella sp. AB-CW3 (TaxID 2448046)",
+  "refseq_assembly": "GCF_014725735.1",
+  "publication": {
+    "pmid": 33281797,
+    "pmcid": "PMC7691419",
+    "doi": "10.3389/fmicb.2020.597686"
+  },
+  "search_parameters": {
+    "engine": "Sequest HT + Percolator (Proteome Discoverer v2.2)",
+    "enzyme": "Trypsin (KR, not before P), SpecificAtBothEnds (full tryptic)",
+    "max_missed_cleavages": 2,
+    "min_peptide_length": 6,
+    "study_fdr_threshold": 0.05
+  },
+  "proteome_counts": {
+    "fasta_total": 3387,
+    "abcw3_proteins": 3271,
+    "contaminants": 116,
+    "refseq_mapped": 3011,
+    "detected_abcw3_q05": 2808,
+    "detected_abcw3_q01": 2266
+  },
+  "run_stats": {
+    "Run2_Case1_400ng": {
+      "condition": "Casein",
+      "spectrum_queries": 37400,
+      "rank1_hits": 37160,
+      "psms_q05": 37160,
+      "psms_q01": 34473
+    },
+    "Run2_Case2_400ng": {
+      "condition": "Casein",
+      "spectrum_queries": 37584,
+      "rank1_hits": 37349,
+      "psms_q05": 37349,
+      "psms_q01": 34467
+    },
+    "Run2_Case3_400ng": {
+      "condition": "Casein",
+      "spectrum_queries": 26609,
+      "rank1_hits": 26464,
+      "psms_q05": 26464,
+      "psms_q01": 23017
+    },
+    "Run2_Pept1_400ng": {
+      "condition": "Peptone",
+      "spectrum_queries": 35277,
+      "rank1_hits": 35088,
+      "psms_q05": 35088,
+      "psms_q01": 32798
+    },
+    "Run2_Pept2_400ng": {
+      "condition": "Peptone",
+      "spectrum_queries": 33562,
+      "rank1_hits": 33345,
+      "psms_q05": 33345,
+      "psms_q01": 30928
+    },
+    "Run2_Pept3_400ng": {
+      "condition": "Peptone",
+      "spectrum_queries": 35159,
+      "rank1_hits": 34935,
+      "psms_q05": 34935,
+      "psms_q01": 32482
+    },
+    "Run2_Staph1_400ng": {
+      "condition": "Staphylococcus",
+      "spectrum_queries": 28581,
+      "rank1_hits": 28435,
+      "psms_q05": 28435,
+      "psms_q01": 26228
+    },
+    "Run2_Staph2_400ng": {
+      "condition": "Staphylococcus",
+      "spectrum_queries": 26636,
+      "rank1_hits": 26485,
+      "psms_q05": 26485,
+      "psms_q01": 24409
+    },
+    "Run2_Staph3_400ng": {
+      "condition": "Staphylococcus",
+      "spectrum_queries": 7722,
+      "rank1_hits": 7638,
+      "psms_q05": 7638,
+      "psms_q01": 6873
+    }
+  },
+  "tag_criteria_counts": {
+    "S1_strict_IF.DGFE_anywhere": {
+      "regex": "IF.DGFE",
+      "description": "Step 1 strict IFxDGFE anywhere",
+      "n_proteins": 0
+    },
+    "S2_strict_IF.DGFE_end_within_3": {
+      "regex": "IF.DGFE.{0,3}$",
+      "description": "Step 1 strict IFxDGFE <=3 aa from C-term",
+      "n_proteins": 0
+    },
+    "R3_xF.[DN][GS]FE_0to1_after": {
+      "regex": ".F.[DN][GS]FE.?$",
+      "description": "Step 1 primary relaxed criterion (pos5=G/S)",
+      "n_proteins": 0
+    },
+    "R7_xF.[DN][GS]FE_within_25": {
+      "regex": ".F.[DN][GS]FE.{0,25}$",
+      "description": "Step 1 R3 within 25 aa of C-term",
+      "n_proteins": 0
+    },
+    "W1_strict_DRFE_0to8": {
+      "regex": "[ILVM]F.DRFE.{0,8}$",
+      "description": "Wenzhouxiangella strict [ILVM]FxDRFE + 0-8 aa tail",
+      "n_proteins": 22
+    },
+    "W2_primary_DS_RQA_FE_0to8": {
+      "regex": "([ILVM]F.[DNS][RQA]FE)(.{0,8})$",
+      "description": "Wenzhouxiangella primary [ILVM]Fx[DNS][RQA]FE + 0-8 aa tail",
+      "n_proteins": 29
+    },
+    "W3_broad_0to10": {
+      "regex": "([ILVMF][FYW].[DNS][RQAGSKT][FYW][EDQ])(.{0,10})$",
+      "description": "Wenzhouxiangella broad variant + 0-10 aa tail",
+      "n_proteins": 34
+    }
+  },
+  "wenz_primary_motif_profile": {
+    "n": 29,
+    "pos5_is_R": 25,
+    "position_counts": [
+      {
+        "I": 13,
+        "L": 10,
+        "V": 5,
+        "M": 1
+      },
+      {
+        "F": 29
+      },
+      {
+        "H": 8,
+        "R": 7,
+        "Q": 5,
+        "D": 2,
+        "S": 2,
+        "M": 2,
+        "N": 1,
+        "T": 1,
+        "I": 1
+      },
+      {
+        "D": 25,
+        "S": 4
+      },
+      {
+        "R": 25,
+        "Q": 2,
+        "A": 2
+      },
+      {
+        "F": 29
+      },
+      {
+        "E": 29
+      }
+    ],
+    "tail_lengths_after_FE": {
+      "0": 3,
+      "1": 4,
+      "2": 6,
+      "3": 3,
+      "4": 5,
+      "5": 2,
+      "6": 3,
+      "7": 3
+    }
+  },
+  "primary_W2_classes_q05": {
+    "c_unobservable_0mc_lt6_or_gt35": 10,
+    "not_detected": 7,
+    "b_observable_6_30_missing": 11,
+    "a1_exact_cterm_tag_detected": 1
+  },
+  "primary_W2_classes_q01": {
+    "c_unobservable_0mc_lt6_or_gt35": 6,
+    "not_detected": 18,
+    "b_observable_6_30_missing": 4,
+    "a1_exact_cterm_tag_detected": 1
+  },
+  "tag_peptides": [
+    {
+      "abcw3_id": "abcw3|04772",
+      "refseq_wp": "WP_190975311.1",
+      "locus_tag": "IC757_RS16210",
+      "in_W2_primary": true,
+      "protein_len": 1086,
+      "motif": "IFHDAFE",
+      "tail": "ADQ",
+      "peptide": "SAFCVLSNDPERPVTLMPVQLNVAPDIFHDAFEADQ",
+      "start": 1051,
+      "end": 1086,
+      "dist_to_cterm": 0,
+      "reaches_cterm": true,
+      "covers_full_motif": true,
+      "psms_05": 39,
+      "psms_01": 38,
+      "best_q": 0.0,
+      "best_pep": 3.655e-13,
+      "max_xcorr": 8.3626,
+      "unique": true,
+      "conditions": "Casein,Peptone,Staphylococcus",
+      "runs": "Run2_Case1_400ng,Run2_Case2_400ng,Run2_Case3_400ng,Run2_Pept1_400ng,Run2_Pept2_400ng,Run2_Pept3_400ng,Run2_Staph1_400ng,Run2_Staph2_400ng,Run2_Staph3_400ng",
+      "product": "S8 family serine peptidase"
+    }
+  ],
+  "control_comparisons": {
+    "fdr05_obs_6_30": {
+      "fdr": "05",
+      "window_0mc": "6-30",
+      "tagged": {
+        "n": 11,
+        "cterm_detected": 0,
+        "cterm_missing": 11,
+        "rate_pct": 0.0,
+        "median_psms": 2
+      },
+      "all_nontagged": {
+        "n": 1272,
+        "cterm_detected": 347,
+        "cterm_missing": 925,
+        "rate_pct": 27.28,
+        "fisher_p": 0.042307
+      },
+      "sp_nontagged": {
+        "n": 546,
+        "cterm_detected": 154,
+        "cterm_missing": 392,
+        "rate_pct": 28.21,
+        "fisher_p": 0.040152
+      },
+      "matched_3to1_all_nontagged": {
+        "n": 33,
+        "cterm_detected": 0,
+        "cterm_missing": 33,
+        "rate_pct": 0.0,
+        "median_psms": 3,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_sp_nontagged": {
+        "n": 33,
+        "cterm_detected": 2,
+        "cterm_missing": 31,
+        "rate_pct": 6.06,
+        "median_psms": 3,
+        "fisher_p": 1.0
+      }
+    },
+    "fdr01_obs_6_30": {
+      "fdr": "01",
+      "window_0mc": "6-30",
+      "tagged": {
+        "n": 4,
+        "cterm_detected": 0,
+        "cterm_missing": 4,
+        "rate_pct": 0.0,
+        "median_psms": 27
+      },
+      "all_nontagged": {
+        "n": 1023,
+        "cterm_detected": 277,
+        "cterm_missing": 746,
+        "rate_pct": 27.08,
+        "fisher_p": 0.579038
+      },
+      "sp_nontagged": {
+        "n": 452,
+        "cterm_detected": 122,
+        "cterm_missing": 330,
+        "rate_pct": 26.99,
+        "fisher_p": 0.577703
+      },
+      "matched_3to1_all_nontagged": {
+        "n": 12,
+        "cterm_detected": 1,
+        "cterm_missing": 11,
+        "rate_pct": 8.33,
+        "median_psms": 28,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_sp_nontagged": {
+        "n": 12,
+        "cterm_detected": 1,
+        "cterm_missing": 11,
+        "rate_pct": 8.33,
+        "median_psms": 28,
+        "fisher_p": 1.0
+      }
+    },
+    "fdr05_short_1_5": {
+      "fdr": "05",
+      "window_0mc": "1-5",
+      "tagged": {
+        "n": 10,
+        "cterm_detected": 0,
+        "cterm_missing": 10,
+        "rate_pct": 0.0,
+        "median_psms": 4
+      },
+      "all_nontagged": {
+        "n": 1415,
+        "cterm_detected": 112,
+        "cterm_missing": 1303,
+        "rate_pct": 7.92,
+        "fisher_p": 1.0
+      },
+      "sp_nontagged": {
+        "n": 556,
+        "cterm_detected": 46,
+        "cterm_missing": 510,
+        "rate_pct": 8.27,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_all_nontagged": {
+        "n": 30,
+        "cterm_detected": 2,
+        "cterm_missing": 28,
+        "rate_pct": 6.67,
+        "median_psms": 4,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_sp_nontagged": {
+        "n": 30,
+        "cterm_detected": 2,
+        "cterm_missing": 28,
+        "rate_pct": 6.67,
+        "median_psms": 4,
+        "fisher_p": 1.0
+      }
+    },
+    "fdr01_short_1_5": {
+      "fdr": "01",
+      "window_0mc": "1-5",
+      "tagged": {
+        "n": 6,
+        "cterm_detected": 0,
+        "cterm_missing": 6,
+        "rate_pct": 0.0,
+        "median_psms": 6
+      },
+      "all_nontagged": {
+        "n": 1160,
+        "cterm_detected": 91,
+        "cterm_missing": 1069,
+        "rate_pct": 7.84,
+        "fisher_p": 1.0
+      },
+      "sp_nontagged": {
+        "n": 457,
+        "cterm_detected": 37,
+        "cterm_missing": 420,
+        "rate_pct": 8.1,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_all_nontagged": {
+        "n": 18,
+        "cterm_detected": 0,
+        "cterm_missing": 18,
+        "rate_pct": 0.0,
+        "median_psms": 7,
+        "fisher_p": 1.0
+      },
+      "matched_3to1_sp_nontagged": {
+        "n": 18,
+        "cterm_detected": 0,
+        "cterm_missing": 18,
+        "rate_pct": 0.0,
+        "median_psms": 5,
+        "fisher_p": 1.0
+      }
+    }
+  },
+  "key_genes_socket_exosortase": [
+    {
+      "role": "socket_blastp",
+      "abcw3_id": "abcw3|03504",
+      "refseq_wp": "WP_190974567.1",
+      "locus_tag": "IC757_RS12120",
+      "length": 307,
+      "putative_sp": true,
+      "product": "hypothetical protein",
+      "best_hit_query": "WP_146151713.1",
+      "best_hit_evalue": 4.85e-08,
+      "best_hit_pident": 28.866,
+      "det_05": true,
+      "psms_05": 1110,
+      "peps_05": 16,
+      "uniq_peps_05": 16,
+      "cov_05": 57.98,
+      "det_01": true,
+      "psms_01": 1065,
+      "peps_01": 16,
+      "cov_01": 57.98,
+      "conditions_05": "Casein,Peptone,Staphylococcus",
+      "neighbors": [
+        {
+          "offset": -3,
+          "locus_tag": "IC757_RS12105",
+          "wp": "WP_190974564.1",
+          "abcw3_id": "abcw3|03498",
+          "start": 2781481,
+          "end": 2782122,
+          "strand": "-",
+          "name": "response regulator",
+          "psms_05": 28,
+          "peps_05": 8,
+          "cov_05": 53.52,
+          "psms_01": 21,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": -2,
+          "locus_tag": "IC757_RS12110",
+          "wp": "WP_190974565.1",
+          "abcw3_id": "abcw3|03499",
+          "start": 2782119,
+          "end": 2783312,
+          "strand": "-",
+          "name": "sensor histidine kinase",
+          "psms_05": 36,
+          "peps_05": 6,
+          "cov_05": 21.91,
+          "psms_01": 15,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": -1,
+          "locus_tag": "IC757_RS12115",
+          "wp": "WP_190974566.1",
+          "abcw3_id": "abcw3|03501",
+          "start": 2783443,
+          "end": 2785095,
+          "strand": "-",
+          "name": "IPTL-CTERM sorting domain-containing protein",
+          "psms_05": 247,
+          "peps_05": 1,
+          "cov_05": 2.76,
+          "psms_01": 235,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 0,
+          "locus_tag": "IC757_RS12120",
+          "wp": "WP_190974567.1",
+          "abcw3_id": "abcw3|03504",
+          "start": 2785127,
+          "end": 2786038,
+          "strand": "-",
+          "name": "hypothetical protein",
+          "psms_05": 1110,
+          "peps_05": 16,
+          "cov_05": 57.98,
+          "psms_01": 1065,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 1,
+          "locus_tag": "IC757_RS12130",
+          "wp": "WP_190974568.1",
+          "abcw3_id": "abcw3|03508",
+          "start": 2786931,
+          "end": 2787323,
+          "strand": "-",
+          "name": "30S ribosomal protein S9",
+          "psms_05": 45,
+          "peps_05": 6,
+          "cov_05": 48.46,
+          "psms_01": 42,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 2,
+          "locus_tag": "IC757_RS12135",
+          "wp": "WP_190974569.1",
+          "abcw3_id": "abcw3|03509",
+          "start": 2787347,
+          "end": 2787775,
+          "strand": "-",
+          "name": "50S ribosomal protein L13",
+          "psms_05": 141,
+          "peps_05": 6,
+          "cov_05": 55.63,
+          "psms_01": 130,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 3,
+          "locus_tag": "IC757_RS12140",
+          "wp": "WP_190974570.1",
+          "abcw3_id": "abcw3|03510",
+          "start": 2787870,
+          "end": 2788214,
+          "strand": "-",
+          "name": "(2Fe-2S) ferredoxin domain-containing protein",
+          "psms_05": 3,
+          "peps_05": 3,
+          "cov_05": 27.19,
+          "psms_01": 2,
+          "conditions_05": "Casein,Staphylococcus"
+        }
+      ]
+    },
+    {
+      "role": "exosortase_TIGR04177",
+      "abcw3_id": "abcw3|04601",
+      "refseq_wp": "WP_190975214.1",
+      "locus_tag": "IC757_RS15675",
+      "length": 176,
+      "putative_sp": true,
+      "product": "exosortase H",
+      "best_hit_query": "exosort_XrtH",
+      "best_hit_evalue": 1.5e-60,
+      "best_hit_pident": null,
+      "det_05": false,
+      "psms_05": 0,
+      "peps_05": 0,
+      "uniq_peps_05": 0,
+      "cov_05": 0.0,
+      "det_01": false,
+      "psms_01": 0,
+      "peps_01": 0,
+      "cov_01": 0.0,
+      "conditions_05": "",
+      "neighbors": [
+        {
+          "offset": -3,
+          "locus_tag": "IC757_RS15660",
+          "wp": "WP_190975211.1",
+          "abcw3_id": "abcw3|04597",
+          "start": 3631696,
+          "end": 3633141,
+          "strand": "-",
+          "name": "rhomboid family intramembrane serine protease",
+          "psms_05": 13,
+          "peps_05": 8,
+          "cov_05": 21.0,
+          "psms_01": 11,
+          "conditions_05": "Casein,Peptone"
+        },
+        {
+          "offset": -2,
+          "locus_tag": "IC757_RS15665",
+          "wp": "WP_190975212.1",
+          "abcw3_id": "abcw3|04599",
+          "start": 3633214,
+          "end": 3633810,
+          "strand": "-",
+          "name": "pyridoxamine 5'-phosphate oxidase",
+          "psms_05": 76,
+          "peps_05": 10,
+          "cov_05": 73.23,
+          "psms_01": 72,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": -1,
+          "locus_tag": "IC757_RS15670",
+          "wp": "WP_190975213.1",
+          "abcw3_id": "abcw3|04600",
+          "start": 3633807,
+          "end": 3634625,
+          "strand": "-",
+          "name": "NAD-dependent epimerase/dehydratase family protein",
+          "psms_05": 11,
+          "peps_05": 6,
+          "cov_05": 31.99,
+          "psms_01": 8,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 0,
+          "locus_tag": "IC757_RS15675",
+          "wp": "WP_190975214.1",
+          "abcw3_id": "abcw3|04601",
+          "start": 3634633,
+          "end": 3635163,
+          "strand": "-",
+          "name": "exosortase H",
+          "psms_05": 0,
+          "peps_05": 0,
+          "cov_05": 0.0,
+          "psms_01": 0,
+          "conditions_05": ""
+        },
+        {
+          "offset": 1,
+          "locus_tag": "IC757_RS15680",
+          "wp": "WP_190975215.1",
+          "abcw3_id": "abcw3|04604",
+          "start": 3635324,
+          "end": 3635797,
+          "strand": "+",
+          "name": "c-type cytochrome",
+          "psms_05": 210,
+          "peps_05": 9,
+          "cov_05": 71.34,
+          "psms_01": 203,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 2,
+          "locus_tag": "IC757_RS15685",
+          "wp": "WP_190975216.1",
+          "abcw3_id": "abcw3|04607",
+          "start": 3635854,
+          "end": 3636546,
+          "strand": "-",
+          "name": "cytochrome b/b6 domain-containing protein",
+          "psms_05": 0,
+          "peps_05": 0,
+          "cov_05": 0.0,
+          "psms_01": 0,
+          "conditions_05": ""
+        },
+        {
+          "offset": 3,
+          "locus_tag": "IC757_RS15690",
+          "wp": "WP_190975217.1",
+          "abcw3_id": "abcw3|04609",
+          "start": 3636566,
+          "end": 3638020,
+          "strand": "-",
+          "name": "sodium/proline symporter PutP",
+          "psms_05": 12,
+          "peps_05": 4,
+          "cov_05": 9.3,
+          "psms_01": 11,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        }
+      ]
+    },
+    {
+      "role": "exosortase_PF09721",
+      "abcw3_id": "abcw3|04601",
+      "refseq_wp": "WP_190975214.1",
+      "locus_tag": "IC757_RS15675",
+      "length": 176,
+      "putative_sp": true,
+      "product": "exosortase H",
+      "best_hit_query": "exosort_XrtH",
+      "best_hit_evalue": 1.5e-60,
+      "best_hit_pident": null,
+      "det_05": false,
+      "psms_05": 0,
+      "peps_05": 0,
+      "uniq_peps_05": 0,
+      "cov_05": 0.0,
+      "det_01": false,
+      "psms_01": 0,
+      "peps_01": 0,
+      "cov_01": 0.0,
+      "conditions_05": "",
+      "neighbors": [
+        {
+          "offset": -3,
+          "locus_tag": "IC757_RS15660",
+          "wp": "WP_190975211.1",
+          "abcw3_id": "abcw3|04597",
+          "start": 3631696,
+          "end": 3633141,
+          "strand": "-",
+          "name": "rhomboid family intramembrane serine protease",
+          "psms_05": 13,
+          "peps_05": 8,
+          "cov_05": 21.0,
+          "psms_01": 11,
+          "conditions_05": "Casein,Peptone"
+        },
+        {
+          "offset": -2,
+          "locus_tag": "IC757_RS15665",
+          "wp": "WP_190975212.1",
+          "abcw3_id": "abcw3|04599",
+          "start": 3633214,
+          "end": 3633810,
+          "strand": "-",
+          "name": "pyridoxamine 5'-phosphate oxidase",
+          "psms_05": 76,
+          "peps_05": 10,
+          "cov_05": 73.23,
+          "psms_01": 72,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": -1,
+          "locus_tag": "IC757_RS15670",
+          "wp": "WP_190975213.1",
+          "abcw3_id": "abcw3|04600",
+          "start": 3633807,
+          "end": 3634625,
+          "strand": "-",
+          "name": "NAD-dependent epimerase/dehydratase family protein",
+          "psms_05": 11,
+          "peps_05": 6,
+          "cov_05": 31.99,
+          "psms_01": 8,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 0,
+          "locus_tag": "IC757_RS15675",
+          "wp": "WP_190975214.1",
+          "abcw3_id": "abcw3|04601",
+          "start": 3634633,
+          "end": 3635163,
+          "strand": "-",
+          "name": "exosortase H",
+          "psms_05": 0,
+          "peps_05": 0,
+          "cov_05": 0.0,
+          "psms_01": 0,
+          "conditions_05": ""
+        },
+        {
+          "offset": 1,
+          "locus_tag": "IC757_RS15680",
+          "wp": "WP_190975215.1",
+          "abcw3_id": "abcw3|04604",
+          "start": 3635324,
+          "end": 3635797,
+          "strand": "+",
+          "name": "c-type cytochrome",
+          "psms_05": 210,
+          "peps_05": 9,
+          "cov_05": 71.34,
+          "psms_01": 203,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        },
+        {
+          "offset": 2,
+          "locus_tag": "IC757_RS15685",
+          "wp": "WP_190975216.1",
+          "abcw3_id": "abcw3|04607",
+          "start": 3635854,
+          "end": 3636546,
+          "strand": "-",
+          "name": "cytochrome b/b6 domain-containing protein",
+          "psms_05": 0,
+          "peps_05": 0,
+          "cov_05": 0.0,
+          "psms_01": 0,
+          "conditions_05": ""
+        },
+        {
+          "offset": 3,
+          "locus_tag": "IC757_RS15690",
+          "wp": "WP_190975217.1",
+          "abcw3_id": "abcw3|04609",
+          "start": 3636566,
+          "end": 3638020,
+          "strand": "-",
+          "name": "sodium/proline symporter PutP",
+          "psms_05": 12,
+          "peps_05": 4,
+          "cov_05": 9.3,
+          "psms_01": 11,
+          "conditions_05": "Casein,Peptone,Staphylococcus"
+        }
+      ]
+    }
+  ]
+}
