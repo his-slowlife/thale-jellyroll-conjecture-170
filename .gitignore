@@ -61,3 +61,6 @@ __pycache__/
 credentials*
 # Track verified Step 3 construct FASTA
 !protocol/constructs.fasta
+
+# Per-job FASTA inputs for AlphaFold Server (manual paste fallback)
+!protocol/alphafold_server/fasta_per_job/*.fasta

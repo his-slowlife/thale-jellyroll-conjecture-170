@@ -1,0 +1,1158 @@
+[
+  {
+    "name": "C170_NAT_P1_WT20_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P1_WT20_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P2_WT20_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P2_WT20_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P2_MAT_MS36_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "ALPTCTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SAFCVLSNDPERPVTLMPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P2_MAT_MS36_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "ALPTCTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SAFCVLSNDPERPVTLMPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P3_WT25_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P3_WT25_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P3_MAT_WT25_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VSLDVIGAAAFTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_NAT_P3_MAT_WT25_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VSLDVIGAAAFTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM1_P3sock_P1tag_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM1_P3sock_P1tag_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM2_P1sock_P3tag_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM2_P1sock_P3tag_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM3_P2sock_P3tag_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XM3_P2sock_P3tag_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XS1_P1sock_P2tag_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XS1_P1sock_P2tag_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDIFHDAFEADQ",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XS2_P2sock_P1tag_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_XS2_P2sock_P1tag_mCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIDGFE",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_IF2AA_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRAAIDGFE",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_DE2KK_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "AQGSGTILDDDNRIFIKGFK",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_REV_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "EFGDIFIRNDDDLITGSGQA",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_SCR1_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "DDGLGQNRFIDAITEDGISF",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_SCR2_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "RDDSFDTNDIEQFGAGILGI",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P1_SCR3_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "DTDDFEFGINQSGDILGAIR",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_IF2AA_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDAAHDAFEADQ",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_DE2KK_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MPVQLNVAPDIFHKAFKADQ",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_REV_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "QDAEFADHFIDPAVNLQVPM",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_SCR1_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "APLPFVFEIDNQVAHAMQDD",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_SCR2_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LQADPQIAPMVFADNVFHED",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P2_SCR3_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "NIMQPFQDPFDDLAAHAVVE",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_IF2AA_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSAASDGFESGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_DE2KK_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVPNDSIFSKGFKSGNTSAWSSTSP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_REV_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "PSTSSWASTNGSEFGDSFISDNPVL",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_SCR1_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "ADPISTDSEVSFGSTNWPSLSNSFG",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_SCR2_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LNPWTFSSGSAVSFGTIDENDSSPS",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  },
+  {
+    "name": "C170_P3_SCR3_pCa",
+    "modelSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SGNITSSFSSPLAPNWSTSDGEFVD",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 1
+        }
+      }
+    ],
+    "dialect": "alphafoldserver",
+    "version": 1
+  }
+]
