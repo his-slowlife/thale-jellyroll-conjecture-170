@@ -1,0 +1,877 @@
+{
+  "schema_version": "1.0",
+  "project": "Claude Conjectures #170 (Step 3 Constructs)",
+  "source_files_sha256": {
+    "A_affigens_protein_faa": "9571ce4d2ead0c643ee6e8251813ed4c73c93f0dd15196521d5f9d447c83c6d6",
+    "A0A2P1PMF9_uniprot_json": "ea9c1e2aa29e894082d8dd037f552fd7b282258ea820d54025f37741975434f6",
+    "Wenzhouxiangella_refseq_protein_faa_gz": "8d3dff01ebda58d910ce8b8f8e0825c47884c7c35d4e1a23430bffe75c65d865",
+    "Wenzhouxiangella_PXD021036_faa": "b9831e21d7816a5b1b944fd4d8c0e7dd31df7fbb609b857cbdcde7b6adc45b06",
+    "JALCBJ010000087_1_gb": "363fc46b6779e0b531224cc16b030075452577a68d66b4d05ea0edfec261118e",
+    "JALCBJ010000144_1_gb": "a7f9fb736e69923bb0571a79429a75a0e6a6ac56abc0aefb533f2326851ca17c",
+    "PDB_3ZYP": "85edfcda6dd0ae0f469840d00fd8574573842c6bc7d01ddf0f3ab8fa20b41440",
+    "PDB_8Q2A": "4254297c11ed6cb7311c55a2ca53c08d57aa864f70a4004cdcd251cfbee7a3ed",
+    "AFDB_A0A357KMR9": "47120f41dedfb2203022d371f3467727e1b6f107a4e7609d31d8d8b22dcf61d1"
+  },
+  "pdb_structural_checks": {
+    "3ZYP_A": {
+      "ca_sites": [
+        {
+          "ca_resseq": 1220,
+          "ligands_lt_3A": [
+            {
+              "residue": "D5",
+              "atom": "O",
+              "distance_A": 2.36
+            },
+            {
+              "residue": "N40",
+              "atom": "O",
+              "distance_A": 2.38
+            },
+            {
+              "residue": "S37",
+              "atom": "OG",
+              "distance_A": 2.4
+            },
+            {
+              "residue": "E7",
+              "atom": "OE2",
+              "distance_A": 2.42
+            },
+            {
+              "residue": "S37",
+              "atom": "O",
+              "distance_A": 2.43
+            },
+            {
+              "residue": "D206",
+              "atom": "OD1",
+              "distance_A": 2.5
+            },
+            {
+              "residue": "D206",
+              "atom": "OD2",
+              "distance_A": 2.52
+            }
+          ]
+        }
+      ],
+      "disulfides": []
+    },
+    "8Q2A_A": {
+      "ca_sites": [
+        {
+          "ca_resseq": 301,
+          "ligands_lt_3A": [
+            {
+              "residue": "Q55",
+              "atom": "O",
+              "distance_A": 2.21
+            },
+            {
+              "residue": "S52",
+              "atom": "O",
+              "distance_A": 2.28
+            },
+            {
+              "residue": "E11",
+              "atom": "OE2",
+              "distance_A": 2.29
+            },
+            {
+              "residue": "D224",
+              "atom": "OD1",
+              "distance_A": 2.38
+            },
+            {
+              "residue": "D9",
+              "atom": "O",
+              "distance_A": 2.4
+            },
+            {
+              "residue": "S52",
+              "atom": "OG",
+              "distance_A": 2.4
+            },
+            {
+              "residue": "D224",
+              "atom": "OD2",
+              "distance_A": 2.44
+            }
+          ]
+        }
+      ],
+      "disulfides": [
+        {
+          "cys1": 155,
+          "cys2": 235,
+          "sg_sg_A": 2.08
+        }
+      ]
+    },
+    "A0A357KMR9_AFDB": {
+      "disulfides": [
+        {
+          "cys1": 24,
+          "cys2": 52,
+          "sg_sg_A": 2.02
+        },
+        {
+          "cys1": 366,
+          "cys2": 372,
+          "sg_sg_A": 2.02
+        }
+      ]
+    }
+  },
+  "construct_count": 45,
+  "constructs": [
+    {
+      "id": "CTRL_3ZYP_A",
+      "group": "positive_structural_control",
+      "role": "whole_jellyroll_control",
+      "organism": "Hypocrea jecorina (Trichoderma reesei)",
+      "accession": "PDB:3ZYP_A",
+      "parent_range_1based": "2..218",
+      "length": 217,
+      "sequence": "ISDDFESGWDQTKWPISAPDCNQGGTVSLDTTVAHSGSNSMKVVGGPNGYCGHIFFGTTQVPTGDVYVRAWIRLQTALGSNHVTFIIMPDTAQGGKHLRIGGQSQVLDYNRESDDATLPDLSPNGIASTVTLPTGAFQCFEYHLGTDGTIETWLNGSLIPGMTVGPGVDNPNDAGWTRASYIPEITGVNFGWEAYSGDVNTVWFDDISIASTRVGCG",
+      "sha256": "e6dd8433c6794f00a8ce26f4db94d046e641531cb49a379f85201bf0074a1bce",
+      "evidence_basis": "Experimental X-ray structure (1.50 A, bound structural Ca2+)",
+      "trp_status": "Whole domain (first strand ISDDFES...W10 intact)",
+      "ca_site_notes": "Experimental (<3.0 A): D5:O (2.36 A), E7:OE2 (2.42 A) on strand 1; S37:OG/O (2.40/2.43 A), N40:O (2.38 A) on loop; D206:OD1/OD2 (2.50/2.52 A) on C-terminal strand",
+      "rationale": "Positive MD stability benchmark for intact Ca2+-bound jelly-roll fold"
+    },
+    {
+      "id": "CTRL_8Q2A_A",
+      "group": "positive_structural_control",
+      "role": "whole_jellyroll_control",
+      "organism": "Teredinibacter turnerae (TtX122B)",
+      "accession": "PDB:8Q2A_A",
+      "parent_range_1based": "2..235",
+      "length": 234,
+      "sequence": "SGFFVSDDFESSSVSQQPAGWDNFVGWQSNNPNNNSGQAVYAVVDNSRAYSGSQSVHFKGGAAPAQIVKALPQGLDRVYLKAMVYMSKKLGNEANDNHEHIMGVRANASGADNEIRFGQIKGHIGTNEVPSDDIAPPQSQWYSGPEITANDWHCVVVEMLAGDLAYHQLNAYVDGELLHSIDAANDWNNGGVNGNAHWLDGKFNYAFFGWHSFSNNDADVWMDDIEMSDAPLTC",
+      "sha256": "127f976ab5d0432ec6f1019c76172fac103b06f44bbd282a680c8868eef0bc73",
+      "evidence_basis": "Experimental X-ray structure (2.20 A, bound structural Ca2+)",
+      "trp_status": "Whole domain (first strand FVSDDFES...W21 intact)",
+      "ca_site_notes": "Experimental (<3.0 A): D9:O (2.40 A), E11:OE2 (2.29 A) on strand 1; S52:O/OG (2.28/2.40 A), Q55:O (2.21 A) on loop; D224:OD1/OD2 (2.38/2.44 A) on C-terminal strand",
+      "rationale": "Positive MD stability benchmark for bacterial Ca2+-bound jelly-roll homolog"
+    },
+    {
+      "id": "BENCH_A0A357KMR9_JR",
+      "group": "afdb_benchmark",
+      "role": "apo_socket_benchmark",
+      "organism": "Acidobacteria bacterium (AFDB benchmark)",
+      "accession": "AFDB:A0A357KMR9 (UniParc UPI000E896395)",
+      "parent_range_1based": "24..234",
+      "length": 211,
+      "sequence": "CSLARWTTVENASGTLQALEDPQHFQANCGLRLALDGLAYVEDKTLGRLSPAINEYSAQFNLYLDNANFSNDNSIALFAAYDADDSSVISLSISQSEGQFRTRLHATDPRGLRFDTQLNGAAITPGWHTIALTWRTATADDANDGELLLEIDGTPAACNSMITGLDNHLQTLASARLGVLSGNISSASGALDIDTFIARRTGFTTNLECDS",
+      "sha256": "d8243b58cbdf7f74873ab7d399e87c32a75a2f0f7d06deadd4a72f8c4e1adb02",
+      "evidence_basis": "In silico AFDB model (open strand-1 cleft verified by DSSP; C24-C52 disulfide 2.02 A)",
+      "trp_status": "Socket Trp+ (W29 in full / W6 in construct; 5.5 A from edge-strand F219 in AFDB model)",
+      "ca_site_notes": "In silico alignment: C-terminal D215/D217 (construct D192/D194) align to 3ZYP D206 / 8Q2A D224; S37/N40 loop equivalent to be finalized from 3D superposition",
+      "rationale": "Cleanest AFDB open-slot socket for Stop-Gate 1 apo-socket MD (+/- Ca2+)"
+    },
+    {
+      "id": "P1_SOCK_WP146151713_JR",
+      "group": "pair1_A_affigens",
+      "role": "socket_mature_core",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_146151713.1 (C7S18_RS01940; UniProt A0A2P1PMF9 +10aa N-ext)",
+      "parent_range_1based": "26..226",
+      "length": 201,
+      "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+      "sha256": "2aef2374f56e60156d25da3fd76355836cb8bc4055beb03493f1c9ac65975cc4",
+      "evidence_basis": "In silico: SignalP cleavage 1..25 (via A0A2P1PMF9 1..15); C-terminal Type I dockerin repeats 227..288 excluded",
+      "trp_status": "Socket Trp+ (W31 in WP_146151713.1 / W6 in construct; conserved C26-C56 disulfide motif)",
+      "ca_site_notes": "In silico alignment: C-terminal D211 (construct D186, DAFESR) aligns to A0A357KMR9 D215 & 3ZYP D206; S37/N40 loop equivalent to be finalized from 3D superposition prior to MD",
+      "rationale": "Primary short-tag Trp+ socket from reference A. affigens operon (NZ_CP027860.1)"
+    },
+    {
+      "id": "P1_SOCK_WP146151713_NTRIM",
+      "group": "pair1_A_affigens",
+      "role": "socket_nterm_deleted_control",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_146151713.1",
+      "parent_range_1based": "36..226",
+      "length": 191,
+      "sequence": "QNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+      "sha256": "aaa841f9368b187bb381cddc852d3afa18fa3e0014286938924f99de6d39ba84",
+      "evidence_basis": "In silico N-terminal cap deletion (removes 26..35 CSVAAWTGGA)",
+      "trp_status": "Socket Trp-cap deleted (removes C26 and W31)",
+      "ca_site_notes": "Retains C-terminal D211 (construct D176)",
+      "rationale": "Tests whether N-terminal C26..W31 cap self-plugs or stabilizes the open cleft in apo MD and tag co-folding"
+    },
+    {
+      "id": "P1_SOCK_WP146151713_W31A",
+      "group": "pair1_A_affigens",
+      "role": "socket_point_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_146151713.1",
+      "parent_range_1based": "26..226 (W31A)",
+      "length": 201,
+      "sequence": "CSVAAATGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVDAFESRRATAIARICR",
+      "sha256": "ad14f3f03df602ce80a6951e2c2f05c7af1097f3ecc981eba09a63baeb016b5c",
+      "evidence_basis": "In silico point mutant (W31A in full / W6A in construct)",
+      "trp_status": "Socket Trp->Ala knockout",
+      "ca_site_notes": "C-terminal D211 intact",
+      "rationale": "Tests role of conserved socket Trp31 in cleft stability and short-tag recognition"
+    },
+    {
+      "id": "P1_SOCK_WP146151713_D211A",
+      "group": "pair1_A_affigens",
+      "role": "socket_ca_site_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_146151713.1",
+      "parent_range_1based": "26..226 (D211A)",
+      "length": 201,
+      "sequence": "CSVAAWTGGAQNSPTAGGPPTAQHSRFQGGCSLKSTAVGQTVTDNTPAGASEGAYRVQFYVKANVTGAEVDVFNAKATGGTNVIRVTYDGTNFRFYANTAASPVSVAATNNRWYQVQLNWARGSGTGKMGILVRGNCGTSATCNPVFNDLDSATPAITGLSNNSDGIDTAVLGWIAGAATGDITVAAFESRRATAIARICR",
+      "sha256": "9964c080a8adfd427a2ab80dc2b8cc1b690f2b7f0a308af6e8fda3ca8f312b98",
+      "evidence_basis": "In silico alignment-verified C-terminal Ca2+ candidate mutant (D211A in full / D186A in construct)",
+      "trp_status": "Socket Trp+ intact",
+      "ca_site_notes": "Mutates alignment-verified D211 (homologous to 3ZYP D206 / 8Q2A D224); loop Ca2+ ligands to be finalized from 3D superposition",
+      "rationale": "Tests requirement for C-terminal acidic Ca2+-coordinating anchor"
+    },
+    {
+      "id": "P1_TAG_WP106889764_WT20",
+      "group": "pair1_A_affigens",
+      "role": "native_short_tag",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1 (C7S18_RS00850; UniProt A0A2P1PLW5)",
+      "parent_range_1based": "660..679",
+      "length": 20,
+      "sequence": "AQGSGTILDDDNRIFIDGFE",
+      "sha256": "aa0cba9788b2f23aabb8493704c1d3d05c1a6515efcfc33412ebacf1eeae507a",
+      "evidence_basis": "In silico: strict IF.DGFE motif with 0 trailing residues (modal class 62/76), UniProt SignalP 1..21, no TM, not PEP-CTERM",
+      "trp_status": "Short tag Trp- (IFIDGFE)",
+      "ca_site_notes": "Tag D17 (D676) and E20 (E679) align to 3ZYP D5/E7 and 8Q2A D9/E11 Ca2+ ligands",
+      "rationale": "Primary 20-aa native short-tag peptide for Pair 1"
+    },
+    {
+      "id": "P1_TAG_WP106889764_WT30",
+      "group": "pair1_A_affigens",
+      "role": "native_short_tag_extended",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "650..679",
+      "length": 30,
+      "sequence": "TSPVNATISDAQGSGTILDDDNRIFIDGFE",
+      "sha256": "5922cfc5c83a339509480bbd8c0b499e84118f8e3cfc03485dd00a8643c21934",
+      "evidence_basis": "In silico extended 30-aa C-terminal fragment",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Same motif as WT20 with 10-aa native upstream context",
+      "rationale": "Controls for peptide-length / N-flank context effects in co-folding"
+    },
+    {
+      "id": "P1_TAG_WP106889764_IF2AA",
+      "group": "pair1_A_affigens",
+      "role": "tag_point_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (I673A/F674A)",
+      "length": 20,
+      "sequence": "AQGSGTILDDDNRAAIDGFE",
+      "sha256": "b0b9bb6fcf5be68dcb49f51bff7ec0c0a5c8f06f79e6430717ebe63e988f53fd",
+      "evidence_basis": "In silico hydrophobic anchor mutant (IF->AA)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "D17/E20 intact",
+      "rationale": "Disrupts conserved hydrophobic IF anchor of beta-strand complementation"
+    },
+    {
+      "id": "P1_TAG_WP106889764_D17A",
+      "group": "pair1_A_affigens",
+      "role": "tag_point_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (D676A)",
+      "length": 20,
+      "sequence": "AQGSGTILDDDNRIFIAGFE",
+      "sha256": "e67d5627ea1de2c000dd9a175a2ae165b31e630bba2b655acefb47dc0bdaede8",
+      "evidence_basis": "In silico motif acidic mutant (D->A)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Mutates conserved D of IFIDGFE (homologous to 3ZYP D5 backbone O site)",
+      "rationale": "Tests role of conserved Asp in IFxDGFE motif"
+    },
+    {
+      "id": "P1_TAG_WP106889764_E20A",
+      "group": "pair1_A_affigens",
+      "role": "tag_point_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (E679A)",
+      "length": 20,
+      "sequence": "AQGSGTILDDDNRIFIDGFA",
+      "sha256": "669de3d5abd35116638976209d823197ae2f26b965434f9f6b539a6632485795",
+      "evidence_basis": "In silico Ca2+-ligand candidate mutant (E->A)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Mutates C-terminal E of IFIDGFE (homologous to 3ZYP E7:OE2 / 8Q2A E11:OE2 Ca2+ ligand)",
+      "rationale": "Tests Ca2+-bridging glutamate requirement on the tag"
+    },
+    {
+      "id": "P1_TAG_WP106889764_DE2KK",
+      "group": "pair1_A_affigens",
+      "role": "tag_charge_reversal_mutant",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (D676K/E679K)",
+      "length": 20,
+      "sequence": "AQGSGTILDDDNRIFIKGFK",
+      "sha256": "ea2294fade68d618ce2063917c0056efd142898cc2f49199e70f97d2c897d587",
+      "evidence_basis": "In silico charge-reversal negative control (DE->KK)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Electrostatic repulsion of Ca2+ site",
+      "rationale": "Severe electrostatic disruption control for Ca2+-mediated binding"
+    },
+    {
+      "id": "P1_TAG_WP106889764_REV",
+      "group": "pair1_A_affigens",
+      "role": "tag_reversed_control",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (reversed)",
+      "length": 20,
+      "sequence": "EFGDIFIRNDDDLITGSGQA",
+      "sha256": "d6ffe2f463c1fcbb8701412aeeb684f4d4a6f46cb75e39963572ea6f6af0a657",
+      "evidence_basis": "In silico sequence-reversed negative control",
+      "trp_status": "Short tag Trp- (reversed)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-identical polarity-reversed negative control"
+    },
+    {
+      "id": "P1_TAG_WP106889764_SCR1",
+      "group": "pair1_A_affigens",
+      "role": "tag_scrambled_control",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (scramble seed=17011)",
+      "length": 20,
+      "sequence": "DDGLGQNRFIDAITEDGISF",
+      "sha256": "39e44b4e30c34f6270d19c82b42176629e70de9fb8279f7c535a94890e3ca3d3",
+      "evidence_basis": "In silico composition-matched scramble (seed=17011)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Tests co-folding specificity against composition-matched decoy"
+    },
+    {
+      "id": "P1_TAG_WP106889764_SCR2",
+      "group": "pair1_A_affigens",
+      "role": "tag_scrambled_control",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (scramble seed=17012)",
+      "length": 20,
+      "sequence": "RDDSFDTNDIEQFGAGILGI",
+      "sha256": "166f29f134bce3350db131dbf2d782179a8e0ebe176ca0249742b0cdcb78b8eb",
+      "evidence_basis": "In silico composition-matched scramble (seed=17012)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Tests co-folding specificity against composition-matched decoy"
+    },
+    {
+      "id": "P1_TAG_WP106889764_SCR3",
+      "group": "pair1_A_affigens",
+      "role": "tag_scrambled_control",
+      "organism": "Ahniella affigens (GCF_003015185.1)",
+      "accession": "RefSeq:WP_106889764.1",
+      "parent_range_1based": "660..679 (scramble seed=17013)",
+      "length": 20,
+      "sequence": "DTDDFEFGINQSGDILGAIR",
+      "sha256": "10595c669573e6f442465033e3c4721dcb57fca068e27fa43c2f906506eb461c",
+      "evidence_basis": "In silico composition-matched scramble (seed=17013)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Tests co-folding specificity against composition-matched decoy"
+    },
+    {
+      "id": "P2_SOCK_WP190974567_JR_MAT",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "socket_mature_core",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190974567.1 (abcw3|03504, 1,110 PSM in PXD021036)",
+      "parent_range_1based": "29..234",
+      "length": 206,
+      "sequence": "ALPTCTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+      "sha256": "7c70708df39704a903d95db94c6fedf12bd60841f96269e81b492ea65d164903",
+      "evidence_basis": "Proteomics-detected protein (1,110 PSM, 57.98% cov); in silico putative SP 1..28 cleaved, dockerin repeats 235..303 excluded",
+      "trp_status": "Socket Trp+ (W38 in WP_190974567.1 / W10 in construct; conserved C33-C64 disulfide motif)",
+      "ca_site_notes": "In silico alignment: C-terminal D214/D216/D217 (construct D189/D191/D192, DFDDFDSRR) align to 3ZYP D206 / 8Q2A D224; loop Ca2+ ligands to be finalized from 3D superposition",
+      "rationale": "Proteomics-backed mature socket retaining 4-aa native leader (ALPT) for N-terminal competition check"
+    },
+    {
+      "id": "P2_SOCK_WP190974567_JR_NTRIM",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "socket_ntrimmed_core",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190974567.1",
+      "parent_range_1based": "33..234",
+      "length": 202,
+      "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+      "sha256": "1b72453bc118edde26d0c8d4144e18d89592dd99d61e41169ed2ae796f000bbb",
+      "evidence_basis": "In silico N-trimmed jelly-roll core starting at conserved Cys33",
+      "trp_status": "Socket Trp+ (W38 in full / W6 in construct)",
+      "ca_site_notes": "C-terminal D214/D216/D217 intact",
+      "rationale": "Clean core domain without 4-aa N-terminal leader for apo/holo MD comparison"
+    },
+    {
+      "id": "P2_SOCK_WP190974567_W38A",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "socket_point_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190974567.1",
+      "parent_range_1based": "33..234 (W38A)",
+      "length": 202,
+      "sequence": "CTVERATNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT",
+      "sha256": "03976c7fb472f0c33e55e5c273ce5e22e027123df1ab5734ec894a35397528aa",
+      "evidence_basis": "In silico point mutant (W38A in full / W6A in N-trimmed construct)",
+      "trp_status": "Socket Trp->Ala knockout",
+      "ca_site_notes": "C-terminal D214/D216/D217 intact",
+      "rationale": "Tests conserved socket Trp38 contribution in proteomics-backed pair"
+    },
+    {
+      "id": "P2_SOCK_WP190974567_D216A_D217A",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "socket_ca_site_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190974567.1",
+      "parent_range_1based": "33..234 (D216A/D217A)",
+      "length": 202,
+      "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFAAFDSRRDTRPGRLCRGLT",
+      "sha256": "4869d392edb07cb74e96637493cdace695bf4b8595775cda080a61f8a3a69f1c",
+      "evidence_basis": "In silico alignment-verified C-terminal DD->AA Ca2+-site mutant",
+      "trp_status": "Socket Trp+ intact",
+      "ca_site_notes": "Mutates DD pair (D216/D217 in full, homologous to 3ZYP D205/D206 & 8Q2A D223/D224)",
+      "rationale": "Tests C-terminal Ca2+-anchor requirement in Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_MS36",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "native_tag_ms_verified",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190975311.1 (abcw3|04772, 1,413 PSM)",
+      "parent_range_1based": "1051..1086",
+      "length": 36,
+      "sequence": "SAFCVLSNDPERPVTLMPVQLNVAPDIFHDAFEADQ",
+      "sha256": "9b27cc631b7759a6c7d12e9b6e24cd3294111fefb3c4c0636f505483db787cea",
+      "evidence_basis": "Experimental MS/MS (PXD021036): intact C-terminal tryptic peptide detected at 39 PSM (q<=0.05, max XCorr 8.36) in mature Sec-processed protein",
+      "trp_status": "Short tag Trp- (IFHDAFEADQ)",
+      "ca_site_notes": "Tag D1080 and E1083 align to 3ZYP D5/E7 & 8Q2A D9/E11 Ca2+ ligands",
+      "rationale": "Exact experimentally detected intact C-terminal peptide from PXD021036"
+    },
+    {
+      "id": "P2_TAG_WP190975311_WT20",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "native_short_tag",
+      "organism": "Wenzhouxiangella sp. AB-CW3 (GCF_014725735.1 / PXD021036)",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086",
+      "length": 20,
+      "sequence": "MPVQLNVAPDIFHDAFEADQ",
+      "sha256": "5334cb20f4558ca931a9a949575a44fe8ca6c196877c7043c6365638a5f93de1",
+      "evidence_basis": "Trimmed 20-aa window of MS-verified intact C-terminus (IFHDAFEADQ)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Tag D14 (D1080) and E17 (E1083) are Ca2+-site candidates",
+      "rationale": "Length-matched 20-aa native tag for co-folding, mutagenesis, and MD"
+    },
+    {
+      "id": "P2_TAG_WP190975311_IF2AA",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_point_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (I1077A/F1078A)",
+      "length": 20,
+      "sequence": "MPVQLNVAPDAAHDAFEADQ",
+      "sha256": "bda37cd6c325be1a3c4e2045db6ef5bec8ac640fc705cebd72bdb97b549a0a18",
+      "evidence_basis": "In silico hydrophobic anchor mutant (IF->AA)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "D14/E17 intact",
+      "rationale": "Hydrophobic anchor knockout control for Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_D14A",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_point_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (D1080A)",
+      "length": 20,
+      "sequence": "MPVQLNVAPDIFHAAFEADQ",
+      "sha256": "707dbf46977fd1ed7102a7b17977726f093edb4c44a1e9b9a40705545558144d",
+      "evidence_basis": "In silico motif acidic mutant (D->A)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Mutates conserved D of IFHDAFE",
+      "rationale": "Tests conserved Asp in Pair 2 tag"
+    },
+    {
+      "id": "P2_TAG_WP190975311_E17A",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_point_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (E1083A)",
+      "length": 20,
+      "sequence": "MPVQLNVAPDIFHDAFAADQ",
+      "sha256": "38c4840715e58d6db3f747e253a8562305fe8398360d70da2fd2669f176cfde5",
+      "evidence_basis": "In silico Ca2+-ligand candidate mutant (E->A)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Mutates conserved E of IFHDAFE (homologous to 3ZYP E7:OE2)",
+      "rationale": "Tests Ca2+-bridging glutamate requirement on Pair 2 tag"
+    },
+    {
+      "id": "P2_TAG_WP190975311_DE2KK",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_charge_reversal_mutant",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (D1080K/E1083K)",
+      "length": 20,
+      "sequence": "MPVQLNVAPDIFHKAFKADQ",
+      "sha256": "488794bcdf2e9ca90284c89b50c88049dd07dad7c4c737a57171f23ffd8ca2f3",
+      "evidence_basis": "In silico charge-reversal control (DE->KK)",
+      "trp_status": "Short tag Trp-",
+      "ca_site_notes": "Electrostatic repulsion of Ca2+ site",
+      "rationale": "Severe electrostatic disruption control for Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_REV",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_reversed_control",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (reversed)",
+      "length": 20,
+      "sequence": "QDAEFADHFIDPAVNLQVPM",
+      "sha256": "849f64eff8e2be5a5aef7fdb9bdc0950bc307af1e954f91f01f7490c2662411c",
+      "evidence_basis": "In silico sequence-reversed control",
+      "trp_status": "Short tag Trp- (reversed)",
+      "ca_site_notes": "N/A",
+      "rationale": "Polarity-reversed decoy for Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_SCR1",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_scrambled_control",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (scramble seed=17021)",
+      "length": 20,
+      "sequence": "APLPFVFEIDNQVAHAMQDD",
+      "sha256": "05e59ecf3e1af7652158bbf25a9ff8f2e8bdb182f688ad46ae2cc6af28d448b1",
+      "evidence_basis": "In silico composition-matched scramble (seed=17021)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_SCR2",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_scrambled_control",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (scramble seed=17022)",
+      "length": 20,
+      "sequence": "LQADPQIAPMVFADNVFHED",
+      "sha256": "487f52b73be5fb8b1a523f6b2b33eac1f6e737fd9ad4644c9630317566a3c975",
+      "evidence_basis": "In silico composition-matched scramble (seed=17022)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 2"
+    },
+    {
+      "id": "P2_TAG_WP190975311_SCR3",
+      "group": "pair2_Wenzhouxiangella",
+      "role": "tag_scrambled_control",
+      "organism": "Wenzhouxiangella sp. AB-CW3",
+      "accession": "RefSeq:WP_190975311.1",
+      "parent_range_1based": "1067..1086 (scramble seed=17023)",
+      "length": 20,
+      "sequence": "NIMQPFQDPFDDLAAHAVVE",
+      "sha256": "ef0eb544da2c26b3ba30688c5b1c982c8376dc8b534519f609e299025bd390c8",
+      "evidence_basis": "In silico composition-matched scramble (seed=17023)",
+      "trp_status": "Short tag Trp- (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 2"
+    },
+    {
+      "id": "P3_SOCK_MDA8020971_MAT",
+      "group": "pair3_Multivoradales",
+      "role": "socket_mature_core",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales (GCA_028066595.1)",
+      "accession": "GenBank:MDA8020971.1 (contig JALCBJ010000144.1)",
+      "parent_range_1based": "21..201",
+      "length": 181,
+      "sequence": "VSLDVIGAAAFTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+      "sha256": "03561856f8ec7f0453a577e9d6d3ea0e725c38c0f3c6c39977dc3dccd70d26b6",
+      "evidence_basis": "In silico: putative SP 1..20 (..AAPAWS|) cleaved; retains 10-aa native leader VSLDVIGAAA; no C-terminal dockerin",
+      "trp_status": "Socket Trp- at N-terminal pocket (lacks CxxxxWT motif; retains internal core W134)",
+      "ca_site_notes": "In silico alignment: C-terminal D189/D191/D192 (construct D169/D171/D172, DFDDFESFR) align to 3ZYP D206 / 8Q2A D224; loop Ca2+ ligands to be finalized from 3D superposition",
+      "rationale": "Long-tag Trp-minus socket with native 10-aa N-terminal leader for self-plugging test"
+    },
+    {
+      "id": "P3_SOCK_MDA8020971_NTRIM",
+      "group": "pair3_Multivoradales",
+      "role": "socket_ntrimmed_core",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales (GCA_028066595.1)",
+      "accession": "GenBank:MDA8020971.1",
+      "parent_range_1based": "31..201",
+      "length": 171,
+      "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP",
+      "sha256": "8c63e1498a39b83eba0d1e51401f12f1e69cc166b666d9b982813d2bb7db2f6d",
+      "evidence_basis": "In silico N-trimmed jelly-roll core removing 10-aa VSLDVIGAAA leader",
+      "trp_status": "Socket Trp- at N-terminal pocket",
+      "ca_site_notes": "C-terminal D189/D191/D192 intact",
+      "rationale": "N-trimmed core for apo-socket MD and clean long-tag co-folding comparison"
+    },
+    {
+      "id": "P3_SOCK_MDA8020971_D191A_D192A",
+      "group": "pair3_Multivoradales",
+      "role": "socket_ca_site_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales (GCA_028066595.1)",
+      "accession": "GenBank:MDA8020971.1",
+      "parent_range_1based": "31..201 (D191A/D192A)",
+      "length": 171,
+      "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFAAFESFRTMLP",
+      "sha256": "2f426731cd12088fe0b811c253f840bd0d0afae8d18b2173f88fe2449f855cff",
+      "evidence_basis": "In silico alignment-verified C-terminal DD->AA Ca2+-site mutant",
+      "trp_status": "Socket Trp- at N-terminal pocket",
+      "ca_site_notes": "Mutates DD pair (D191/D192 in full, homologous to 3ZYP D205/D206 & 8Q2A D223/D224)",
+      "rationale": "Tests C-terminal Ca2+-anchor requirement in Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_WT25",
+      "group": "pair3_Multivoradales",
+      "role": "native_long_trp_tag",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales (GCA_028066595.1)",
+      "accession": "GenBank:MDA8020158.1 (contig JALCBJ010000087.1, zinc-dependent metalloprotease)",
+      "parent_range_1based": "484..508",
+      "length": 25,
+      "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP",
+      "sha256": "4b73419de347836438056778133d6201731a86837a6e2575663c2c9ca1bf467f",
+      "evidence_basis": "In silico long-tag C-terminus (IFSDGFESGNTSAWSSTSP + 6-aa N-flank)",
+      "trp_status": "Long tag Trp+ (W503 in full / W20 in 25-mer, +7 downstream of FE)",
+      "ca_site_notes": "Tag D10 (D493) and E13 (E496) align to 3ZYP D5/E7 & 8Q2A D9/E11 Ca2+ ligands",
+      "rationale": "Primary native long Trp-tag for Pair 3 and Trp-complementarity cross-testing"
+    },
+    {
+      "id": "P3_TAG_MDA8020153_WT25",
+      "group": "pair3_Multivoradales",
+      "role": "native_long_trp_tag_secondary",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales (GCA_028066595.1)",
+      "accession": "GenBank:MDA8020153.1 (contig JALCBJ010000087.1, PQQ-dependent sugar dehydrogenase)",
+      "parent_range_1based": "393..417",
+      "length": 25,
+      "sequence": "TGTGPALFTDGFESGNTASWSATVD",
+      "sha256": "350a3532941df2ad4d119d3595b1be582031e2709d9775db2d51ba3d2d80e07d",
+      "evidence_basis": "In silico secondary long-tag C-terminus on same contig (FTDGFESGNTASWSATVD)",
+      "trp_status": "Long tag Trp+ (W412 in full / W20 in 25-mer, +7 downstream of FE)",
+      "ca_site_notes": "Tag D10 (D402) and E13 (E405) align to 3ZYP D5/E7 Ca2+ ligands",
+      "rationale": "Second independent native long Trp-tag from JALCBJ010000087.1"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_IF2AA",
+      "group": "pair3_Multivoradales",
+      "role": "tag_point_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (I490A/F491A)",
+      "length": 25,
+      "sequence": "LVPNDSAASDGFESGNTSAWSSTSP",
+      "sha256": "8a88976a869dca7c53811f9728567f08c479657db760846a9a295047c158dfc8",
+      "evidence_basis": "In silico hydrophobic anchor mutant (IF->AA)",
+      "trp_status": "Long tag Trp+ intact",
+      "ca_site_notes": "D10/E13 intact",
+      "rationale": "Hydrophobic anchor knockout control for Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_D10A",
+      "group": "pair3_Multivoradales",
+      "role": "tag_point_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (D493A)",
+      "length": 25,
+      "sequence": "LVPNDSIFSAGFESGNTSAWSSTSP",
+      "sha256": "3cb141e7c86ff913e7cdfd31103ea7571ad735a110147ede4e9d1e2a1b77a8b0",
+      "evidence_basis": "In silico motif acidic mutant (D->A)",
+      "trp_status": "Long tag Trp+ intact",
+      "ca_site_notes": "Mutates conserved D of IFSDGFE",
+      "rationale": "Tests conserved Asp in Pair 3 long tag"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_E13A",
+      "group": "pair3_Multivoradales",
+      "role": "tag_point_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (E496A)",
+      "length": 25,
+      "sequence": "LVPNDSIFSDGFASGNTSAWSSTSP",
+      "sha256": "2c91336b89dc7685788fc81e9acb8caf91111ff566295593e114e9c89e2914d7",
+      "evidence_basis": "In silico Ca2+-ligand candidate mutant (E->A)",
+      "trp_status": "Long tag Trp+ intact",
+      "ca_site_notes": "Mutates conserved E of IFSDGFE (homologous to 3ZYP E7:OE2)",
+      "rationale": "Tests Ca2+-bridging glutamate requirement on Pair 3 tag"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_DE2KK",
+      "group": "pair3_Multivoradales",
+      "role": "tag_charge_reversal_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (D493K/E496K)",
+      "length": 25,
+      "sequence": "LVPNDSIFSKGFKSGNTSAWSSTSP",
+      "sha256": "96ab5a61885e6668b9a3f826a6149ca135a525621113892752fb38a76f551e7a",
+      "evidence_basis": "In silico charge-reversal control (DE->KK)",
+      "trp_status": "Long tag Trp+ intact",
+      "ca_site_notes": "Electrostatic repulsion of Ca2+ site",
+      "rationale": "Severe electrostatic disruption control for Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_W20A",
+      "group": "pair3_Multivoradales",
+      "role": "tag_trp_mutant",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (W503A)",
+      "length": 25,
+      "sequence": "LVPNDSIFSDGFESGNTSAASSTSP",
+      "sha256": "75164b04251be1e6ce1bea7187646d290ed244a43d993b7d7def453255d25feb",
+      "evidence_basis": "In silico conserved long-tag Trp knockout (W503A / W20A)",
+      "trp_status": "Long tag Trp->Ala knockout",
+      "ca_site_notes": "IFSDGFE motif intact",
+      "rationale": "Directly tests whether conserved Trp in long tag is required for Trp-minus socket binding"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_REV",
+      "group": "pair3_Multivoradales",
+      "role": "tag_reversed_control",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (reversed)",
+      "length": 25,
+      "sequence": "PSTSSWASTNGSEFGDSFISDNPVL",
+      "sha256": "f6957383b171780d99758bf0b5f6eb68f1fe481985dde99a70732aa26c9e3560",
+      "evidence_basis": "In silico sequence-reversed control",
+      "trp_status": "Long tag Trp+ (reversed)",
+      "ca_site_notes": "N/A",
+      "rationale": "Polarity-reversed decoy for Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_SCR1",
+      "group": "pair3_Multivoradales",
+      "role": "tag_scrambled_control",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (scramble seed=17031)",
+      "length": 25,
+      "sequence": "ADPISTDSEVSFGSTNWPSLSNSFG",
+      "sha256": "eb053badce4704b0d56d896b72aa6239341f8a0d179fc6dc7c8e480c9cd79486",
+      "evidence_basis": "In silico composition-matched scramble (seed=17031)",
+      "trp_status": "Long tag Trp+ (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_SCR2",
+      "group": "pair3_Multivoradales",
+      "role": "tag_scrambled_control",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (scramble seed=17032)",
+      "length": 25,
+      "sequence": "LNPWTFSSGSAVSFGTIDENDSSPS",
+      "sha256": "e8a176ffcd1103acb1671f9430dd6f3642810c024389af0dae13b71613e7e07b",
+      "evidence_basis": "In silico composition-matched scramble (seed=17032)",
+      "trp_status": "Long tag Trp+ (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 3"
+    },
+    {
+      "id": "P3_TAG_MDA8020158_SCR3",
+      "group": "pair3_Multivoradales",
+      "role": "tag_scrambled_control",
+      "organism": "Thermoanaerobaculia bacterium / GTDB Multivoradales",
+      "accession": "GenBank:MDA8020158.1",
+      "parent_range_1based": "484..508 (scramble seed=17033)",
+      "length": 25,
+      "sequence": "SGNITSSFSSPLAPNWSTSDGEFVD",
+      "sha256": "7297fcd981a10c82e9613a8fdfab5bb1d7ef828d8fe780f9a125d6694887e953",
+      "evidence_basis": "In silico composition-matched scramble (seed=17033)",
+      "trp_status": "Long tag Trp+ (scrambled)",
+      "ca_site_notes": "N/A",
+      "rationale": "Composition-matched decoy for Pair 3"
+    }
+  ],
+  "pair_matrix": [
+    {
+      "pair_id": "NAT_P1",
+      "class": "native_short_TrpPlus",
+      "socket": "P1_SOCK_WP146151713_JR",
+      "tag": "P1_TAG_WP106889764_WT20",
+      "expected": "BIND (short tag + Trp+ socket)"
+    },
+    {
+      "pair_id": "NAT_P2",
+      "class": "native_short_TrpPlus_MS",
+      "socket": "P2_SOCK_WP190974567_JR_NTRIM",
+      "tag": "P2_TAG_WP190975311_WT20",
+      "expected": "BIND (MS-backed short tag + Trp+ socket)"
+    },
+    {
+      "pair_id": "NAT_P2_MAT",
+      "class": "native_nterm_competition",
+      "socket": "P2_SOCK_WP190974567_JR_MAT",
+      "tag": "P2_TAG_WP190975311_MS36",
+      "expected": "BIND (full mature N-term + MS-detected 36-aa tag)"
+    },
+    {
+      "pair_id": "NAT_P3",
+      "class": "native_long_TrpMinus",
+      "socket": "P3_SOCK_MDA8020971_NTRIM",
+      "tag": "P3_TAG_MDA8020158_WT25",
+      "expected": "BIND (long Trp+ tag + Trp- socket)"
+    },
+    {
+      "pair_id": "NAT_P3_MAT",
+      "class": "native_nterm_competition",
+      "socket": "P3_SOCK_MDA8020971_MAT",
+      "tag": "P3_TAG_MDA8020158_WT25",
+      "expected": "Test 10-aa native N-term competition vs long Trp+ tag"
+    },
+    {
+      "pair_id": "CROSS_MISMATCH_1",
+      "class": "trp_incompatible_double_minus",
+      "socket": "P3_SOCK_MDA8020971_NTRIM",
+      "tag": "P1_TAG_WP106889764_WT20",
+      "expected": "WEAK/NO BIND (neither socket nor tag supplies Trp)"
+    },
+    {
+      "pair_id": "CROSS_MISMATCH_2",
+      "class": "trp_incompatible_steric_clash",
+      "socket": "P1_SOCK_WP146151713_JR",
+      "tag": "P3_TAG_MDA8020158_WT25",
+      "expected": "WEAK/NO BIND (Trp-Trp steric clash)"
+    },
+    {
+      "pair_id": "CROSS_MISMATCH_3",
+      "class": "trp_incompatible_steric_clash",
+      "socket": "P2_SOCK_WP190974567_JR_NTRIM",
+      "tag": "P3_TAG_MDA8020158_WT25",
+      "expected": "WEAK/NO BIND (Trp-Trp steric clash)"
+    },
+    {
+      "pair_id": "CROSS_SAMECLASS_1",
+      "class": "same_class_cross_genus",
+      "socket": "P1_SOCK_WP146151713_JR",
+      "tag": "P2_TAG_WP190975311_WT20",
+      "expected": "Cross-genus specificity probe (short tag <-> Trp+ socket)"
+    },
+    {
+      "pair_id": "CROSS_SAMECLASS_2",
+      "class": "same_class_cross_genus",
+      "socket": "P2_SOCK_WP190974567_JR_NTRIM",
+      "tag": "P1_TAG_WP106889764_WT20",
+      "expected": "Cross-genus specificity probe (short tag <-> Trp+ socket)"
+    }
+  ]
+}

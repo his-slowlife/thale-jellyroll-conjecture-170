@@ -1,23 +1,18 @@
-# In silico / MD protocol — Claude Conjecture 170 (placeholder)
+# Protocol — Claude Conjectures #170
 
-Status: placeholder for Step 3. No MD or co-folding has been run yet; no thresholds below have been evaluated.
+This directory contains the verified construct library and the pre-registered in silico / molecular dynamics (MD) protocol for testing Conjecture #170 (*"A naturally split jelly-roll domain may enable one protein to bind dozens of exported bacterial proteins"*).
 
-## Stop-gate structure (draft)
+## Files
 
-### Stop-Gate 0/1 — apo-socket MD stability (first gate, per structural-biology feedback)
-Question: does an empty socket keep an open cleft for the missing first β-strand, or do the strands slide / collapse, or does the socket's own N-terminus plug the cleft?
+- [`in_silico_md_protocol.md`](in_silico_md_protocol.md) — Full pre-registered protocol with **Stop-Gate 1** (apo-socket MD ±Ca²⁺ and N-terminal self-plugging, incorporating UCSF structural-biology review), **Stop-Gate 2** (multi-model co-folding specificity benchmark across Boltz-2 and Chai-1), **Stop-Gate 3** (holo-complex MD, two-tier ΔΔG, and Ca²⁺ dependence), minimal wet-lab validation gate, and verified license compliance table.
+- [`constructs_summary.md`](constructs_summary.md) — Human-readable verification notes and table of all 45 constructs and the 10-pair native/cross-species interaction matrix.
+- [`constructs.fasta`](constructs.fasta) — Exact FASTA sequences for all 45 verified constructs (sockets, native tags, structural controls, point mutants, reversed tags, and deterministic scrambles).
+- [`constructs.json`](constructs.json) — Machine-readable construct manifest with source file SHA-256 hashes, per-sequence SHA-256 hashes, PDB Ca²⁺ coordination shells, and disulfide verifications.
 
-- Systems: apo-socket models for 2–3 clean model sockets (e.g. the Trp-containing socket from *A. affigens* `WP_146151713.1` and the Trp-lacking socket candidate from the *Multivoradales* contig `JALCBJ010000144.1`, `MDA8020971.1`), each **with Ca²⁺ and without Ca²⁺**, with and without the native N-terminal segment where relevant.
-- Observables (to be fixed before running): cleft width / strand–strand distances at the first-strand slot, β-sheet hydrogen-bond occupancy of the jelly-roll, backbone RMSD of the β-core, contacts between the N-terminal segment and the slot, Ca²⁺ coordination.
-- Reference: intact jelly-roll domains (`8Q2A`, `3ZYP`) as positive controls for a stable sheet.
-- Go: open cleft maintained in a pre-registered fraction of replicas/time. No-Go: cleft collapse or N-terminal self-plugging. Exact numeric thresholds will be fixed in the full protocol before any simulation is run.
+## Reproducibility
 
-Only if Stop-Gate 0/1 is passed are tag co-folding results interpreted.
+Regenerate all construct files from downloaded Step 1 and Step 2 data:
 
-### Later gates (outline)
-1. Co-folding and β-sheet complementation with controls: native tag, Trp-incompatible cross pairs (short ↔ long), reversed/scrambled tags, point mutations in `IFxDGFE` and in Ca²⁺-binding residues.
-2. Competition between the tag and the socket's own N-terminus.
-3. Complex MD: stability of the hybrid jelly-roll sheet, β-sheet RMSD / hydrogen bonds, ΔΔG, role of Ca²⁺ by analogy with `3ZYP` / `8Q2A`.
-4. Pre-registered Go / No-Go criteria before minimal wet validation (*E. coli* expression, pull-down / BLI / ITC).
-
-Tool and model licences (including non-commercial restrictions of AlphaFold Server) will be recorded in the full protocol.
+```bash
+python3 scripts/step3_select_constructs.py --data-dir /workspace/conjecture170/data
+```
