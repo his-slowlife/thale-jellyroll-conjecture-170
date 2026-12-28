@@ -100,3 +100,36 @@ Validation checks: every JSON loads and is a top-level array; each job has `name
 `dialect: "alphafoldserver"`, `version: 1`; every protein sequence equals the `constructs.json` sequence of the
 construct ID recorded in the manifest; only the 20 standard amino acids; ion is only `CA` with count 1 and only in `pCa` jobs;
 token estimate matches and is < 5,000; the three batches partition `jobs_all.json`; per-job FASTA files match.
+
+## Run of 28 Dec 2026 (day 1) / Прогон 28.12.2026 (день 1)
+
+29 of 30 jobs were submitted on AlphaFold Server before the daily quota ran out
+(`C170_NAT_P1_WT20_pCa` was left over; `C170_P2_REV_pCa` was submitted twice, which
+gave a free estimate of seed-to-seed spread). The day-1 batch actually run is
+[`day1_batch02_plus_negatives.json`](day1_batch02_plus_negatives.json): all 20 jobs of
+`jobs_batch02_natives_cross.json` plus the ten pair-1 and pair-2 negatives (REV, SCR1–3,
+IF→AA) taken from `jobs_batch03_mutants_pCa.json`, so that natives and their controls are
+computed in one quota and the specificity comparison is possible on day 1.
+
+Results:
+
+- [`results/af3_day1_scores.tsv`](results/af3_day1_scores.tsv) — ipTM between socket and
+  tag chains, interface PAE, pTM, per-sample spread for all 29 jobs.
+- [`results/af3_day1_report.md`](results/af3_day1_report.md) — scores against the
+  pre-registered Stop-Gate 2 criteria.
+- [`results/af3_day1_hbonds.md`](results/af3_day1_hbonds.md) — backbone inter-chain
+  hydrogen bonds and binding register from the mmCIF models, computed with
+  [`scripts/analyse_interchain_hbonds.py`](../../scripts/analyse_interchain_hbonds.py).
+
+What the run shows about the mechanism: every peptide — native, reversed, scrambled and
+foreign — docks on the same edge of the pair-2 socket (residues 186–190 plus residue 2),
+and the foreign tags hold it with more backbone hydrogen bonds (9 and 7) than the socket's
+own MS-verified tag (4). ipTM does not track the interface on peptides this short: a
+scramble scores 0.79 with four loose bonds in three places while the native scores 0.57
+with four in one register. This reads as a single sticky β-edge rather than recognition of
+the `IFxDGFE` motif, and it argues against the predicted binding mechanism as AlphaFold 3
+renders it — not against the genomic co-occurrence, the Trp landmark reciprocity, or the
+intact tag observed in `PXD021036`.
+
+The remaining sharp checks are in [`day2_sharp_checks.json`](day2_sharp_checks.json):
+the leftover native, `DE→KK` for all three pairs, and the full pair-3 negative set.
