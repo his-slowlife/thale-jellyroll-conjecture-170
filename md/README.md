@@ -15,6 +15,7 @@ Everything below was built and smoke-tested on 2026-12-28. **No production MD ha
 | `analyze_md.py` | Trajectory metrics (RMSD/RMSF, cleft, Ca²⁺ ligands, disulphide, holo H-bonds, W20 burial) |
 | `smoke/*.pdb|xtc|json|csv` | Smoke-test outputs (4 systems) |
 | `requirements.txt` | Python dependencies |
+| `colab_openmm_100ns.ipynb` | Google Colab notebook: 100 ns on a Colab GPU for the six systems, with Drive backup, resume and analysis |
 
 ## Starting structures
 
@@ -97,6 +98,25 @@ Observations from the smoke runs. These come from 5 ps after minimisation and ar
 
 The apo P3 Ca²⁺ rearrangement should be checked in the production runs. If it persists, the empty P3 socket does not hold the AF3 Ca²⁺ geometry on its own, and the tag may be needed to complete the site. It could also be a minimisation or force-field effect. 5 ps cannot tell these apart.
 
+## Run in Google Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/his-slowlife/thale-jellyroll-conjecture-170/blob/main/md/colab_openmm_100ns.ipynb)
+
+Direct link: <https://colab.research.google.com/github/his-slowlife/thale-jellyroll-conjecture-170/blob/main/md/colab_openmm_100ns.ipynb>
+
+1. Open the link, choose **Runtime → Change runtime type → GPU**, then **Runtime → Run all**.
+2. The notebook mounts Google Drive (results go to `MyDrive/thale_c170_md/`), installs OpenMM with its CUDA plugin (`openmm[cuda13]`, falling back to `openmm[cuda12]`) and checks that the CUDA platform loads, then clones this repository and checks the six input PDBs.
+3. The form fields in the configuration cell set which systems to run (`all`, `apo_first`, or a comma-separated list), the production length (default 100 ns), the platform, checkpoint and report intervals, optional HMR (4 fs), and how often the run folder is copied to Drive.
+4. The systems run one after another. Each run folder is copied to Drive every few minutes and at the end of each system. When the runs finish, the notebook writes `analysis/summary_metrics.tsv` and `analysis/md_diagnostics.png`, and can zip the summaries, figures and logs (trajectories and checkpoints are left out of the zip).
+
+**Checkpoints and resume.** `run_openmm_md.py` writes `production.chk` atomically every `--checkpoint-ps` (default 1000 ps = 1 ns) and keeps the previous checkpoint as `production.chk.prev`, each with a `.sha256` sidecar, plus a portable `production_state.xml`. `production_meta.json` records where production started, and `DONE` is written when production reaches its target length. On SIGTERM the runner saves a checkpoint before exiting.
+
+If a Colab session disconnects, reconnect to a GPU runtime and choose **Runtime → Run all** again. The notebook restores each run folder from Drive. Systems with `DONE` are skipped, and interrupted systems continue with `--resume` from their last valid checkpoint (falling back to `production.chk.prev` or `production_state.xml` if the newest checkpoint is damaged). Frames written after that checkpoint are trimmed from `production.xtc` and `production_state.csv`. `--ns` is always the total production length. A system interrupted during equilibration has no production checkpoint and starts again from the beginning. On the command line the same resume is:
+
+```bash
+python run_openmm_md.py --system p3_apo_pCa --outdir runs/p3_apo_pCa --ns 100 --resume
+```
+
 ## Running on a GPU machine (Colab / RunPod / Vast.ai)
 
 ```bash
@@ -115,7 +135,7 @@ done
 python analyze_md.py runs/*
 ```
 
-If `md/` is not yet committed, copy the folder to the GPU machine instead of cloning. With HMR, add `--hmr` (4 fs). Resume an interrupted run with `--resume`.
+With HMR, add `--hmr` (4 fs). Resume an interrupted run with `--resume` (see "Run in Google Colab" above).
 
 Wall-time estimates:
 

@@ -12,12 +12,27 @@ Protocol (explicit solvent):
   stages       minimize -> NVT (--nvt-ps, heavy-atom restraints 500 kJ/mol/nm^2)
                -> NPT (--npt-eq-ps, same restraints) -> unrestrained NPT (--ns)
 
+Checkpointing / resume
+  During production, checkpoints are written atomically every --checkpoint-ps
+  (production.chk, previous one kept as production.chk.prev) together with a
+  portable serialized state (production_state.xml). production_meta.json records
+  the step at which production started and the protocol, and DONE is written
+  when production reaches its target length.
+  --resume continues an interrupted run WITHOUT rebuilding the solvent (the
+  solvent placement is not seeded, so a rebuilt box would not match the
+  checkpoint): topology and System are read back from solvated_start.pdb and
+  system.xml, the checkpoint is loaded, trajectory/CSV frames written after the
+  checkpoint are trimmed, and only the remaining production steps are run.
+  --ns is always the TOTAL production length. If the run was interrupted during
+  equilibration, --resume restarts that system from the beginning.
+
 Examples
   python run_openmm_md.py --system p3_apo_pCa --outdir runs/p3_apo_pCa --ns 100
+  python run_openmm_md.py --system p3_apo_pCa --outdir runs/p3_apo_pCa --ns 100 --resume
   python run_openmm_md.py --system p2_apo_pCa --outdir runs/p2_apo_pCa --smoke
   python run_openmm_md.py --system xs2_holo_pCa --outdir runs/xs2 --ns 100 --hmr
 """
-import argparse, json, os, sys, time, platform as pyplatform
+import argparse, csv, json, os, shutil, signal, sys, time, platform as pyplatform
 import numpy as np
 
 import openmm as mm
@@ -25,6 +40,8 @@ from openmm import app, unit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SYSTEMS = ["p2_apo_pCa", "p2_apo_mCa", "p3_apo_pCa", "p3_apo_mCa", "p3_holo_pCa", "xs2_holo_pCa"]
+
+EXIT_RESTART_FROM_SCRATCH = 3  # --resume found no usable production checkpoint
 
 
 def pick_platform(name, cpu_threads=None):
@@ -48,13 +65,196 @@ def ps_to_steps(ps, dt_fs):
     return int(round(ps * 1000.0 / dt_fs))
 
 
+def write_json_atomic(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(obj, fh, indent=2, default=str)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
+class AtomicCheckpointReporter:
+    """Like app.CheckpointReporter, but writes to a temp file and renames it into
+    place, keeping the previous checkpoint as <file>.prev. Optionally also writes a
+    portable serialized State (<state_file>) the same way."""
+
+    def __init__(self, file, reportInterval, state_file=None):
+        self._file = file
+        self._reportInterval = int(reportInterval)
+        self._state_file = state_file
+
+    def describeNextReport(self, simulation):
+        steps = self._reportInterval - simulation.currentStep % self._reportInterval
+        return {"steps": steps, "periodic": None, "include": []}
+
+    def report(self, simulation, state):
+        save_checkpoint_atomic(simulation, self._file, self._state_file)
+
+
+def _atomic_save(path, saver, prev=None):
+    tmp = path + ".tmp"
+    saver(tmp)
+    if prev and os.path.exists(path):
+        try:
+            os.replace(path, prev)
+        except OSError:
+            pass
+    os.replace(tmp, path)
+
+
+def _sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _write_sha(path):
+    tmp = path + ".sha256.tmp"
+    with open(tmp, "w") as fh:
+        fh.write(_sha256(path) + "\n")
+    os.replace(tmp, path + ".sha256")
+
+
+def csv_energy_at_step(path, step):
+    if not os.path.exists(path):
+        return None
+    val = None
+    with open(path) as fh:
+        for line in fh:
+            parts = line.strip().split(",")
+            if len(parts) < 3 or not line.endswith("\n"):
+                continue
+            try:
+                if int(parts[0].strip('"')) == int(step):
+                    val = float(parts[2])
+            except ValueError:
+                continue
+    return val
+
+
+def checkpoint_intact(path):
+    """False if a sha256 sidecar exists and does not match (torn/corrupt checkpoint)."""
+    side = path + ".sha256"
+    if not os.path.exists(side):
+        return True
+    try:
+        return open(side).read().strip() == _sha256(path)
+    except OSError:
+        return False
+
+
+def finite_state(sim):
+    e = sim.context.getState(getEnergy=True, getPositions=True)
+    epot = e.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+    xyz = np.asarray(e.getPositions(asNumpy=True).value_in_unit(unit.nanometer))
+    return bool(np.isfinite(epot) and np.isfinite(xyz).all())
+
+
+def save_checkpoint_atomic(simulation, chk_path, state_path=None):
+    def _chk(p):
+        with open(p, "wb") as fh:
+            simulation.saveCheckpoint(fh)
+            fh.flush()
+            os.fsync(fh.fileno())
+    _atomic_save(chk_path, _chk, prev=chk_path + ".prev")
+    # sha256 sidecars let --resume detect a checkpoint torn by a crash / partial copy.
+    if os.path.exists(chk_path + ".sha256") and os.path.exists(chk_path + ".prev"):
+        shutil.copyfile(chk_path + ".sha256", chk_path + ".prev.sha256")
+    _write_sha(chk_path)
+    if state_path:
+        def _st(p):
+            simulation.saveState(p)
+        _atomic_save(state_path, _st, prev=state_path + ".prev")
+
+
+def read_csv_steps(path):
+    """Step numbers recorded in a StateDataReporter CSV (robust to a truncated last line)."""
+    steps = []
+    if not os.path.exists(path):
+        return steps
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            first = line.split(",")[0].strip('"')
+            try:
+                steps.append(int(first))
+            except ValueError:
+                continue
+    return steps
+
+
+def trim_csv(path, max_step):
+    """Drop rows with Step > max_step (and any truncated/duplicate rows)."""
+    if not os.path.exists(path):
+        return 0
+    with open(path) as fh:
+        lines = fh.readlines()
+    keep, seen, dropped = [], set(), 0
+    for line in lines:
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            keep.append(line if line.endswith("\n") else line + "\n")
+            continue
+        if not line.endswith("\n"):
+            dropped += 1  # truncated last line
+            continue
+        try:
+            step = int(s.split(",")[0].strip('"'))
+        except ValueError:
+            dropped += 1
+            continue
+        if step > max_step or step in seen:
+            dropped += 1
+            continue
+        seen.add(step)
+        keep.append(line)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        fh.writelines(keep)
+    os.replace(tmp, path)
+    return dropped
+
+
+def trim_xtc(path, n_keep):
+    """Keep only the first n_keep frames of an XTC file."""
+    if not os.path.exists(path):
+        return 0
+    import mdtraj as md
+    with md.formats.XTCTrajectoryFile(path) as f:
+        xyz, times, steps, boxes = f.read()
+    n = len(xyz)
+    if n <= n_keep:
+        return 0
+    if n_keep <= 0:
+        os.remove(path)  # nothing to keep; production will start a fresh XTC
+        return n
+    tmp = path + ".tmp"
+    with md.formats.XTCTrajectoryFile(tmp, "w") as f:
+        f.write(xyz[:n_keep], time=times[:n_keep], step=steps[:n_keep], box=boxes[:n_keep])
+    os.replace(tmp, path)
+    return n - n_keep
+
+
+def expected_frames(step, start_step, report_steps):
+    """Frames a reporter with interval report_steps writes between start_step and step."""
+    return max(0, step // report_steps - start_step // report_steps)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--system", choices=SYSTEMS, help="named input in md/inputs/")
     src.add_argument("--pdb", help="path to a prepared PDB")
     ap.add_argument("--outdir", required=True)
-    ap.add_argument("--ns", type=float, default=100.0, help="unrestrained NPT production length, ns")
+    ap.add_argument("--ns", type=float, default=100.0, help="TOTAL unrestrained NPT production length, ns")
     ap.add_argument("--nvt-ps", type=float, default=100.0)
     ap.add_argument("--npt-eq-ps", type=float, default=200.0)
     ap.add_argument("--restraint-k", type=float, default=500.0, help="kJ/mol/nm^2 on solute heavy atoms")
@@ -71,7 +271,8 @@ def main():
     ap.add_argument("--checkpoint-ps", type=float, default=1000.0)
     ap.add_argument("--smoke", action="store_true",
                     help="short pipeline check: minimize + 2 ps NVT + 5 ps restrained NPT + 5 ps free NPT")
-    ap.add_argument("--resume", action="store_true", help="resume production from outdir/production.chk")
+    ap.add_argument("--resume", action="store_true",
+                    help="resume production from outdir checkpoint (exit code 3 if production never started)")
     ap.add_argument("--setup-only", action="store_true", help="build solvated system and exit")
     args = ap.parse_args()
 
@@ -89,118 +290,229 @@ def main():
     else:
         nvt_ps, npt_eq_ps, prod_ps = args.nvt_ps, args.npt_eq_ps, args.ns * 1000.0
 
+    out = lambda fn: os.path.join(args.outdir, fn)
+    meta_path = out("production_meta.json")
+    done_path = out("DONE")
+
     log = {"system": name, "input_pdb": os.path.abspath(pdb_path), "args": vars(args),
            "openmm_version": mm.__version__, "host": pyplatform.node(),
            "timestep_fs": dt_fs, "stages": {}}
     t_start = time.time()
 
-    # ---------------- topology ----------------
-    pdb = app.PDBFile(pdb_path)
-    ff = app.ForceField("amber14-all.xml", "amber14/tip3pfb.xml")
-    modeller = app.Modeller(pdb.topology, pdb.positions)
-    ss_in = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
-             for a, b in modeller.topology.bonds() if a.name == "SG" and b.name == "SG"]
-    modeller.addHydrogens(ff, pH=7.0)
-    n_solute_atoms = modeller.topology.getNumAtoms()
-    modeller.addSolvent(ff, model="tip3p", padding=args.padding_nm * unit.nanometer,
-                        boxShape=args.box_shape, positiveIon="Na+", negativeIon="Cl-",
-                        ionicStrength=args.salt_molar * unit.molar, neutralize=True)
-    top = modeller.topology
-
-    counts = {}
-    for r in top.residues():
-        counts[r.name] = counts.get(r.name, 0) + 1
-    ss_bonds = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
-                for a, b in top.bonds() if a.name == "SG" and b.name == "SG"]
-    cys_hg = {r.id: any(a.name == "HG" for a in r.atoms()) for r in top.residues() if r.name == "CYS"}
-    ca_atoms = [a.index for a in top.atoms() if a.element is not None and a.element.symbol == "Ca"]
-    log["topology"] = {
-        "disulfide_bonds_in_input": ss_in, "disulfide_bonds_after_prep": ss_bonds,
-        "cys_has_HG": cys_hg, "calcium_atom_indices": ca_atoms,
-        "solute_atoms_with_H": n_solute_atoms, "total_atoms": top.getNumAtoms(),
-        "residue_counts": counts,
-        "box_vectors_nm": [list(v.value_in_unit(unit.nanometer)) for v in top.getPeriodicBoxVectors()],
-    }
-    if ss_in and not ss_bonds:
-        raise SystemExit("Disulfide present in input but lost during preparation")
-
-    with open(os.path.join(args.outdir, "solvated_start.pdb"), "w") as fh:
-        app.PDBFile.writeFile(top, modeller.positions, fh, keepIds=True)
-
-    # ---------------- system ----------------
-    hmass = 3.0 * unit.amu if args.hmr else None
-    kw = dict(nonbondedMethod=app.PME, nonbondedCutoff=1.0 * unit.nanometer,
-              constraints=app.HBonds, rigidWater=True, ewaldErrorTolerance=0.0005)
-    if hmass is not None:
-        kw["hydrogenMass"] = hmass
-    system = ff.createSystem(top, **kw)
-
-    # heavy-atom positional restraints on solute (protein + Ca), relative to start coords
-    restraint = mm.CustomExternalForce("0.5*k_rest*((x-x0)^2+(y-y0)^2+(z-z0)^2)")
-    restraint.addGlobalParameter("k_rest", args.restraint_k * unit.kilojoule_per_mole / unit.nanometer**2)
-    for p in ("x0", "y0", "z0"):
-        restraint.addPerParticleParameter(p)
-    solvent = {"HOH", "WAT", "NA", "CL", "Na+", "Cl-", "NA+", "CL-"}
-    pos0 = modeller.positions
-    n_rest = 0
-    for a in top.atoms():
-        if a.index >= n_solute_atoms:
-            break
-        if a.residue.name in solvent:
-            continue
-        if a.element is None or a.element.symbol == "H":
-            continue
-        xyz = pos0[a.index].value_in_unit(unit.nanometer)
-        restraint.addParticle(a.index, list(xyz))
-        n_rest += 1
-    system.addForce(restraint)
-    log["topology"]["restrained_heavy_atoms"] = n_rest
-
-    nb = [f for f in system.getForces() if isinstance(f, mm.NonbondedForce)][0]
-    q = sum(nb.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge)
-            for i in range(system.getNumParticles()))
-    log["topology"]["total_charge_e"] = round(q, 4)
-
-    T = args.temperature * unit.kelvin
-    system.addForce(mm.MonteCarloBarostat(1.0 * unit.bar, T, 25))
-    barostat = [f for f in system.getForces() if isinstance(f, mm.MonteCarloBarostat)][0]
-
-    integrator = mm.LangevinMiddleIntegrator(T, 1.0 / unit.picosecond, dt_fs * unit.femtosecond)
-    integrator.setRandomNumberSeed(args.seed)
     plat, props, avail = pick_platform(args.platform, args.cpu_threads)
-    sim = app.Simulation(top, system, integrator, plat, props)
-    sim.context.setPositions(modeller.positions)
-    sim.context.setVelocitiesToTemperature(T, args.seed)
-    log["platform"] = {"requested": args.platform, "used": plat.getName(), "available": avail,
-                       "properties": props}
-    print(f"[{name}] platform={plat.getName()} atoms={top.getNumAtoms()} charge={q:.3f} "
-          f"disulfides={ss_bonds} Ca={len(ca_atoms)} dt={dt_fs} fs", flush=True)
+    T = args.temperature * unit.kelvin
 
-    with open(os.path.join(args.outdir, "system.xml"), "w") as fh:
-        fh.write(mm.XmlSerializer.serialize(system))
+    # ======================= resume path =======================
+    resume_info = None
+    if args.resume:
+        if os.path.exists(done_path):
+            print(f"[{name}] {done_path} exists: production already complete, nothing to do", flush=True)
+            return
+        meta = None
+        if os.path.exists(meta_path):
+            meta = json.load(open(meta_path))
+        chk_candidates = [out("production.chk"), out("production.chk.prev")]
+        state_candidates = [out("production_state.xml"), out("production_state.xml.prev")]
+        have_chk = any(os.path.exists(p) for p in chk_candidates + state_candidates)
+        if not have_chk or not os.path.exists(out("system.xml")) or not os.path.exists(out("solvated_start.pdb")):
+            print(f"[{name}] --resume: no production checkpoint in {args.outdir} "
+                  f"(interrupted during setup/equilibration). Restart this system from scratch.",
+                  flush=True)
+            sys.exit(EXIT_RESTART_FROM_SCRATCH)
+        if meta is None:
+            # run produced by the pre-checkpoint version: infer production start from equilibration logs
+            npt_steps = read_csv_steps(out("npt_restrained_state.csv"))
+            if not npt_steps:
+                print(f"[{name}] --resume: production_meta.json missing and cannot infer production start",
+                      flush=True)
+                sys.exit(EXIT_RESTART_FROM_SCRATCH)
+            meta = {"production_start_step": npt_steps[-1], "dt_fs": dt_fs,
+                    "report_steps": max(1, ps_to_steps(args.report_ps if not args.smoke else 1.0, dt_fs)),
+                    "inferred": True}
+            print(f"[{name}] production_meta.json missing; inferred production start step "
+                  f"{meta['production_start_step']} from npt_restrained_state.csv", flush=True)
+        if abs(float(meta["dt_fs"]) - dt_fs) > 1e-9:
+            raise SystemExit(f"timestep mismatch: run used {meta['dt_fs']} fs, requested {dt_fs} fs")
 
-    if args.setup_only:
-        with open(os.path.join(args.outdir, "setup_log.json"), "w") as fh:
-            json.dump(log, fh, indent=2, default=str)
-        print("setup-only: wrote solvated_start.pdb and system.xml")
-        return
+        pdb = app.PDBFile(out("solvated_start.pdb"))
+        top = pdb.topology
+        with open(out("system.xml")) as fh:
+            system = mm.XmlSerializer.deserialize(fh.read())
+        if system.getNumParticles() != top.getNumAtoms():
+            raise SystemExit("system.xml and solvated_start.pdb disagree on atom count")
+        integrator = mm.LangevinMiddleIntegrator(T, 1.0 / unit.picosecond, dt_fs * unit.femtosecond)
+        integrator.setRandomNumberSeed(args.seed)
+        sim = app.Simulation(top, system, integrator, plat, props)
+        barostat = [f for f in system.getForces() if isinstance(f, mm.MonteCarloBarostat)][0]
 
-    def state_info():
-        st = sim.context.getState(getEnergy=True)
-        return st.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+        loaded = None
+        errors = []
+        for p in chk_candidates + state_candidates:
+            if not os.path.exists(p):
+                continue
+            is_state = "state" in os.path.basename(p)
+            if not is_state and not checkpoint_intact(p):
+                errors.append(f"{os.path.basename(p)}: sha256 mismatch (corrupt/incomplete checkpoint)")
+                continue
+            try:
+                if is_state:
+                    sim.loadState(p)
+                else:
+                    with open(p, "rb") as fh:
+                        sim.loadCheckpoint(fh)
+            except Exception as e:  # corrupt file or different GPU/driver
+                errors.append(f"{os.path.basename(p)}: {e}")
+                continue
+            if not finite_state(sim):
+                errors.append(f"{os.path.basename(p)}: non-finite energy/positions after load")
+                continue
+            # cross-check against the state log: a checkpoint torn in its tail can load
+            # without error but hold garbage velocities (NaN a few steps later)
+            e_csv = csv_energy_at_step(out("production_state.csv"), sim.currentStep)
+            if e_csv is not None:
+                e_now = sim.context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+                if abs(e_now - e_csv) > 0.01 * abs(e_csv) + 100.0:
+                    errors.append(f"{os.path.basename(p)}: energy {e_now:.1f} differs from state log {e_csv:.1f} "
+                                  f"at step {sim.currentStep} (corrupt checkpoint)")
+                    continue
+            loaded = ("state" if is_state else "checkpoint", p)
+            break
+        if loaded is None:
+            raise SystemExit(f"[{name}] could not load any checkpoint/state: {errors}")
+        if errors:
+            print(f"[{name}] note: skipped unloadable files: {errors}", flush=True)
+        if loaded[0] == "state":
+            print(f"[{name}] WARNING: resumed from portable state {loaded[1]} (checkpoint not loadable, "
+                  f"e.g. different GPU type); continuation is statistically valid but not bitwise identical",
+                  flush=True)
+        start_step = int(meta["production_start_step"])
+        report_steps = int(meta["report_steps"])
+        cur = sim.currentStep
+        done_steps = cur - start_step
+        # trim frames written after the checkpoint
+        n_keep = expected_frames(cur, start_step, report_steps)
+        dropped_x = trim_xtc(out("production.xtc"), n_keep)
+        dropped_c = trim_csv(out("production_state.csv"), cur)
+        resume_info = {"loaded_from": loaded[1], "loaded_kind": loaded[0], "checkpoint_step": cur,
+                       "production_steps_done_at_resume": done_steps,
+                       "trimmed_xtc_frames": dropped_x, "trimmed_csv_rows": dropped_c,
+                       "platform": plat.getName(), "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+        prev_log = None
+        if os.path.exists(out("run_log.json")):
+            try:
+                prev_log = json.load(open(out("run_log.json")))
+            except Exception:
+                prev_log = None
+        if prev_log:
+            log = prev_log
+        log.setdefault("resumes", []).append(resume_info)
+        print(f"[{name}] platform={plat.getName()} atoms={top.getNumAtoms()} dt={dt_fs} fs", flush=True)
+        print(f"[{name}] resumed from {loaded[1]}: production {done_steps * dt_fs / 1e6:.4f} ns done "
+              f"(trimmed {dropped_x} xtc frames, {dropped_c} csv rows written after the checkpoint)", flush=True)
+    else:
+        # ======================= fresh setup =======================
+        pdb = app.PDBFile(pdb_path)
+        ff = app.ForceField("amber14-all.xml", "amber14/tip3pfb.xml")
+        modeller = app.Modeller(pdb.topology, pdb.positions)
+        ss_in = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
+                 for a, b in modeller.topology.bonds() if a.name == "SG" and b.name == "SG"]
+        modeller.addHydrogens(ff, pH=7.0)
+        n_solute_atoms = modeller.topology.getNumAtoms()
+        modeller.addSolvent(ff, model="tip3p", padding=args.padding_nm * unit.nanometer,
+                            boxShape=args.box_shape, positiveIon="Na+", negativeIon="Cl-",
+                            ionicStrength=args.salt_molar * unit.molar, neutralize=True)
+        top = modeller.topology
 
-    # ---------------- minimization ----------------
-    barostat.setFrequency(0)  # no volume moves during minimization
-    e_before = state_info()
-    t0 = time.time()
-    sim.minimizeEnergy(tolerance=10.0 * unit.kilojoule_per_mole / unit.nanometer, maxIterations=0)
-    e_after = state_info()
-    log["stages"]["minimization"] = {"E_pot_before_kJ_mol": e_before, "E_pot_after_kJ_mol": e_after,
-                                     "wall_s": round(time.time() - t0, 2)}
-    st = sim.context.getState(getPositions=True)
-    with open(os.path.join(args.outdir, "minimized.pdb"), "w") as fh:
-        app.PDBFile.writeFile(top, st.getPositions(), fh, keepIds=True)
-    print(f"[{name}] minimized: {e_before:.1f} -> {e_after:.1f} kJ/mol", flush=True)
+        counts = {}
+        for r in top.residues():
+            counts[r.name] = counts.get(r.name, 0) + 1
+        ss_bonds = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
+                    for a, b in top.bonds() if a.name == "SG" and b.name == "SG"]
+        cys_hg = {r.id: any(a.name == "HG" for a in r.atoms()) for r in top.residues() if r.name == "CYS"}
+        ca_atoms = [a.index for a in top.atoms() if a.element is not None and a.element.symbol == "Ca"]
+        log["topology"] = {
+            "disulfide_bonds_in_input": ss_in, "disulfide_bonds_after_prep": ss_bonds,
+            "cys_has_HG": cys_hg, "calcium_atom_indices": ca_atoms,
+            "solute_atoms_with_H": n_solute_atoms, "total_atoms": top.getNumAtoms(),
+            "residue_counts": counts,
+            "box_vectors_nm": [list(v.value_in_unit(unit.nanometer)) for v in top.getPeriodicBoxVectors()],
+        }
+        if ss_in and not ss_bonds:
+            raise SystemExit("Disulfide present in input but lost during preparation")
+
+        with open(out("solvated_start.pdb"), "w") as fh:
+            app.PDBFile.writeFile(top, modeller.positions, fh, keepIds=True)
+
+        hmass = 3.0 * unit.amu if args.hmr else None
+        kw = dict(nonbondedMethod=app.PME, nonbondedCutoff=1.0 * unit.nanometer,
+                  constraints=app.HBonds, rigidWater=True, ewaldErrorTolerance=0.0005)
+        if hmass is not None:
+            kw["hydrogenMass"] = hmass
+        system = ff.createSystem(top, **kw)
+
+        # heavy-atom positional restraints on solute (protein + Ca), relative to start coords
+        restraint = mm.CustomExternalForce("0.5*k_rest*((x-x0)^2+(y-y0)^2+(z-z0)^2)")
+        restraint.addGlobalParameter("k_rest", args.restraint_k * unit.kilojoule_per_mole / unit.nanometer**2)
+        for p in ("x0", "y0", "z0"):
+            restraint.addPerParticleParameter(p)
+        solvent = {"HOH", "WAT", "NA", "CL", "Na+", "Cl-", "NA+", "CL-"}
+        pos0 = modeller.positions
+        n_rest = 0
+        for a in top.atoms():
+            if a.index >= n_solute_atoms:
+                break
+            if a.residue.name in solvent:
+                continue
+            if a.element is None or a.element.symbol == "H":
+                continue
+            xyz = pos0[a.index].value_in_unit(unit.nanometer)
+            restraint.addParticle(a.index, list(xyz))
+            n_rest += 1
+        system.addForce(restraint)
+        log["topology"]["restrained_heavy_atoms"] = n_rest
+
+        nb = [f for f in system.getForces() if isinstance(f, mm.NonbondedForce)][0]
+        q = sum(nb.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge)
+                for i in range(system.getNumParticles()))
+        log["topology"]["total_charge_e"] = round(q, 4)
+
+        system.addForce(mm.MonteCarloBarostat(1.0 * unit.bar, T, 25))
+        barostat = [f for f in system.getForces() if isinstance(f, mm.MonteCarloBarostat)][0]
+
+        integrator = mm.LangevinMiddleIntegrator(T, 1.0 / unit.picosecond, dt_fs * unit.femtosecond)
+        integrator.setRandomNumberSeed(args.seed)
+        sim = app.Simulation(top, system, integrator, plat, props)
+        sim.context.setPositions(modeller.positions)
+        sim.context.setVelocitiesToTemperature(T, args.seed)
+        log["platform"] = {"requested": args.platform, "used": plat.getName(), "available": avail,
+                           "properties": props}
+        print(f"[{name}] platform={plat.getName()} atoms={top.getNumAtoms()} charge={q:.3f} "
+              f"disulfides={ss_bonds} Ca={len(ca_atoms)} dt={dt_fs} fs", flush=True)
+
+        with open(out("system.xml"), "w") as fh:
+            fh.write(mm.XmlSerializer.serialize(system))
+
+        if args.setup_only:
+            write_json_atomic(out("setup_log.json"), log)
+            print("setup-only: wrote solvated_start.pdb and system.xml")
+            return
+
+        def state_info():
+            st = sim.context.getState(getEnergy=True)
+            return st.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+
+        # ---------------- minimization ----------------
+        barostat.setFrequency(0)  # no volume moves during minimization
+        e_before = state_info()
+        t0 = time.time()
+        sim.minimizeEnergy(tolerance=10.0 * unit.kilojoule_per_mole / unit.nanometer, maxIterations=0)
+        e_after = state_info()
+        log["stages"]["minimization"] = {"E_pot_before_kJ_mol": e_before, "E_pot_after_kJ_mol": e_after,
+                                         "wall_s": round(time.time() - t0, 2)}
+        st = sim.context.getState(getPositions=True)
+        with open(out("minimized.pdb"), "w") as fh:
+            app.PDBFile.writeFile(top, st.getPositions(), fh, keepIds=True)
+        print(f"[{name}] minimized: {e_before:.1f} -> {e_after:.1f} kJ/mol", flush=True)
 
     report_steps = max(1, ps_to_steps(args.report_ps if not args.smoke else 1.0, dt_fs))
 
@@ -210,7 +522,7 @@ def main():
         barostat.setFrequency(25 if barostat_on else 0)
         steps = ps_to_steps(ps, dt_fs)
         sim.reporters = []
-        prefix = os.path.join(args.outdir, stage)
+        prefix = out(stage)
         sim.reporters.append(app.StateDataReporter(
             prefix + "_state.csv", report_steps, step=True, time=True, potentialEnergy=True,
             kineticEnergy=True, temperature=True, volume=True, density=True, speed=True,
@@ -233,52 +545,115 @@ def main():
         sim.saveState(prefix + "_final.xml")
         sim.saveCheckpoint(prefix + "_final.chk")
 
-    if args.resume:
-        chk = os.path.join(args.outdir, "production.chk")
-        sim.loadCheckpoint(chk)
-        print(f"[{name}] resumed from {chk}", flush=True)
-    else:
+    if not args.resume:
         sim.context.setVelocitiesToTemperature(T, args.seed)
         run_stage("nvt_restrained", nvt_ps, True, False)
         run_stage("npt_restrained", npt_eq_ps, True, True)
+        # remove stale production outputs from an earlier attempt in this folder
+        for fn in ("production.xtc", "production_state.csv", "production.chk", "production.chk.prev",
+                   "production_state.xml", "production_state.xml.prev", "DONE",
+                   "production.chk.sha256", "production.chk.prev.sha256", "production_meta.json"):
+            if os.path.exists(out(fn)):
+                os.remove(out(fn))
 
-    # production with checkpointing
+    # ---------------- production with checkpointing ----------------
     sim.context.setParameter("k_rest", 0.0)
     barostat.setFrequency(25)
-    steps = ps_to_steps(prod_ps, dt_fs)
+    target_steps = ps_to_steps(prod_ps, dt_fs)
     chk_steps = max(1, ps_to_steps(args.checkpoint_ps, dt_fs))
-    prefix = os.path.join(args.outdir, "production")
-    append = args.resume
-    sim.reporters = [
-        app.StateDataReporter(prefix + "_state.csv", report_steps, step=True, time=True,
-                              potentialEnergy=True, kineticEnergy=True, temperature=True,
-                              volume=True, density=True, speed=True, separator=",", append=append),
-        app.XTCReporter(prefix + ".xtc", report_steps, append=append),
-        app.CheckpointReporter(prefix + ".chk", chk_steps),
-    ]
+    prefix = out("production")
+    chk_path = prefix + ".chk"
+    state_path = prefix + "_state.xml"
+
+    if args.resume:
+        start_step = int(meta["production_start_step"])
+        report_steps = int(meta["report_steps"])
+        append = os.path.exists(prefix + ".xtc")
+    else:
+        start_step = sim.currentStep
+        append = False
+        write_json_atomic(meta_path, {"production_start_step": start_step, "dt_fs": dt_fs,
+                                      "report_steps": report_steps, "target_steps": target_steps,
+                                      "checkpoint_steps": chk_steps, "system": name,
+                                      "openmm_version": mm.__version__})
+        # checkpoint at the very beginning of production, so an early crash can resume
+        save_checkpoint_atomic(sim, chk_path, state_path)
+
+    if append and not os.path.exists(prefix + ".xtc"):
+        append = False
+    reporters = [AtomicCheckpointReporter(chk_path, chk_steps, state_file=state_path)]
+    csv_append = append and os.path.exists(prefix + "_state.csv")
+    reporters.insert(0, app.StateDataReporter(prefix + "_state.csv", report_steps, step=True, time=True,
+                                              potentialEnergy=True, kineticEnergy=True, temperature=True,
+                                              volume=True, density=True, speed=True, separator=",",
+                                              append=csv_append))
+    if append or not os.path.exists(prefix + ".xtc"):
+        reporters.insert(1, app.XTCReporter(prefix + ".xtc", report_steps, append=append))
+    else:
+        reporters.insert(1, app.XTCReporter(prefix + ".xtc", report_steps, append=False))
+    sim.reporters = reporters
+
+    # save a checkpoint on SIGTERM (e.g. Colab/scheduler preemption) before exiting
+    def _on_term(signum, frame):
+        try:
+            sim.reporters = []
+            save_checkpoint_atomic(sim, chk_path, state_path)
+            print(f"[{name}] signal {signum}: checkpoint saved at step {sim.currentStep}", flush=True)
+        finally:
+            os._exit(128 + signum)
+    for s in (signal.SIGTERM,):
+        try:
+            signal.signal(s, _on_term)
+        except Exception:
+            pass
+
+    done_steps = sim.currentStep - start_step
+    remaining = target_steps - done_steps
+    if remaining < 0:
+        remaining = 0
     t0 = time.time()
-    done = 0
-    while done < steps:
-        chunk = min(chk_steps, steps - done)
+    left = remaining
+    while left > 0:
+        chunk = min(chk_steps, left)
         sim.step(chunk)
-        done += chunk
+        left -= chunk
+        el = time.time() - t0
+        cur_done = sim.currentStep - start_step
+        spd = ((remaining - left) * dt_fs / 1e6) / (el / 86400.0) if el > 0 else 0.0
+        eta_h = (left * dt_fs / 1e6) / spd * 24.0 if spd > 0 else float("nan")
+        print(f"[{name}] progress: {cur_done * dt_fs / 1e6:.3f}/{target_steps * dt_fs / 1e6:.3f} ns "
+              f"({spd:.1f} ns/day this session, ETA {eta_h:.2f} h)", flush=True)
     wall = time.time() - t0
     sim.reporters = []
-    ns_per_day = (steps * dt_fs / 1e6) / (wall / 86400.0) if wall > 0 and steps > 0 else None
-    log["stages"]["production"] = {"ps": prod_ps, "steps": steps, "restrained": False, "barostat": True,
-                                   "wall_s": round(wall, 2),
-                                   "ns_per_day": None if ns_per_day is None else round(ns_per_day, 2)}
-    print(f"[{name}] production: {prod_ps} ps in {wall:.1f} s"
+    ns_per_day = (remaining * dt_fs / 1e6) / (wall / 86400.0) if wall > 0 and remaining > 0 else None
+    prod_entry = {"ps": prod_ps, "steps": target_steps, "restrained": False, "barostat": True,
+                  "wall_s": round(wall, 2),
+                  "ns_per_day": None if ns_per_day is None else round(ns_per_day, 2)}
+    if args.resume:
+        prod_entry["resumed"] = True
+        prod_entry["steps_this_session"] = remaining
+        log.setdefault("stages", {})
+        prev = log["stages"].get("production")
+        if prev:
+            log.setdefault("production_sessions", []).append(prev)
+        log["stages"]["production"] = prod_entry
+    else:
+        log["stages"]["production"] = prod_entry
+    print(f"[{name}] production: {remaining * dt_fs / 1e3:.1f} ps this session in {wall:.1f} s"
           + (f" ({ns_per_day:.2f} ns/day)" if ns_per_day else ""), flush=True)
     sim.saveState(prefix + "_final.xml")
     sim.saveCheckpoint(prefix + "_final.chk")
     st = sim.context.getState(getPositions=True)
-    with open(os.path.join(args.outdir, "production_final.pdb"), "w") as fh:
+    with open(prefix + "_final.pdb", "w") as fh:
         app.PDBFile.writeFile(top, st.getPositions(), fh, keepIds=True)
 
     log["total_wall_s"] = round(time.time() - t_start, 2)
-    with open(os.path.join(args.outdir, "run_log.json"), "w") as fh:
-        json.dump(log, fh, indent=2, default=str)
+    write_json_atomic(out("run_log.json"), log)
+    final_done = sim.currentStep - start_step
+    if final_done >= target_steps:
+        write_json_atomic(done_path, {"system": name, "production_ns": final_done * dt_fs / 1e6,
+                                      "target_ns": target_steps * dt_fs / 1e6,
+                                      "finished": time.strftime("%Y-%m-%d %H:%M:%S")})
     print(f"[{name}] done, total wall {log['total_wall_s']} s", flush=True)
 
 
