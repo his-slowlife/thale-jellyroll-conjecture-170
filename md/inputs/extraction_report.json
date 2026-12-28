@@ -1,0 +1,360 @@
+{
+  "source_zip": "/workspace/conjecture170/folds_2026_12_28_10_42.zip",
+  "source_zip_sha256": "c0b9332a5cde10d3091356ea4ce129b6fa1b34fc7a72100ba14f11594b58d5e6",
+  "sources": {
+    "XS2": {
+      "job": "c170_xs2_p2sock_p1tag_pca",
+      "chosen_sample": 0,
+      "cif_member": "c170_xs2_p2sock_p1tag_pca/fold_c170_xs2_p2sock_p1tag_pca_model_0.cif",
+      "cif_sha256": "f289874aefe13781034cc3979abf3a07a7b377657049e53b123adeeb13613e21",
+      "samples_ranking_score_iptm": [
+        {
+          "sample": 0,
+          "ranking_score": 0.96,
+          "iptm": 0.92
+        },
+        {
+          "sample": 1,
+          "ranking_score": 0.96,
+          "iptm": 0.91
+        },
+        {
+          "sample": 2,
+          "ranking_score": 0.96,
+          "iptm": 0.91
+        },
+        {
+          "sample": 3,
+          "ranking_score": 0.96,
+          "iptm": 0.91
+        },
+        {
+          "sample": 4,
+          "ranking_score": 0.96,
+          "iptm": 0.91
+        }
+      ]
+    },
+    "NAT_P3": {
+      "job": "c170_nat_p3_wt25_pca",
+      "chosen_sample": 0,
+      "cif_member": "c170_nat_p3_wt25_pca/fold_c170_nat_p3_wt25_pca_model_0.cif",
+      "cif_sha256": "eee271c38ab9e9a0798d07c6b22814fbec1289f473fde68dee236ff89237844e",
+      "samples_ranking_score_iptm": [
+        {
+          "sample": 0,
+          "ranking_score": 0.96,
+          "iptm": 0.88
+        },
+        {
+          "sample": 1,
+          "ranking_score": 0.95,
+          "iptm": 0.87
+        },
+        {
+          "sample": 2,
+          "ranking_score": 0.95,
+          "iptm": 0.87
+        },
+        {
+          "sample": 3,
+          "ranking_score": 0.95,
+          "iptm": 0.87
+        },
+        {
+          "sample": 4,
+          "ranking_score": 0.94,
+          "iptm": 0.87
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "p2_apo_pCa.pdb": {
+      "source": "XS2",
+      "socket": "P2",
+      "state": "apo+Ca",
+      "kept_chains": [
+        "A",
+        "C"
+      ],
+      "chains": {
+        "A": {
+          "residues": 202,
+          "range": [
+            1,
+            202
+          ],
+          "atoms": 1558,
+          "first_last": "CYS..THR",
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT"
+        },
+        "C": {
+          "residues": 1,
+          "range": [
+            1,
+            1
+          ],
+          "atoms": 1,
+          "first_last": "CA..CA",
+          "sequence": "CA"
+        }
+      },
+      "total_atoms": 1559,
+      "calcium": [
+        [
+          "C",
+          "CA",
+          "CA",
+          "Ca"
+        ]
+      ],
+      "ssbond_records": [
+        "SSBOND   1 CYS A    1    CYS A   33                         1555  1555   2.04"
+      ],
+      "disulfides_detected": [
+        {
+          "cys1": "A:1",
+          "cys2": "A:33",
+          "SG_SG_A": 2.04
+        }
+      ],
+      "all_cys_chain_A": [
+        1,
+        33,
+        198
+      ],
+      "sha256": "145b49f710bb14a7a1bc971fcc1e928810c36d5f8c4b2e724f52cca6d7659cdd"
+    },
+    "p2_apo_mCa.pdb": {
+      "source": "XS2",
+      "socket": "P2",
+      "state": "apo-Ca",
+      "kept_chains": [
+        "A"
+      ],
+      "chains": {
+        "A": {
+          "residues": 202,
+          "range": [
+            1,
+            202
+          ],
+          "atoms": 1558,
+          "first_last": "CYS..THR",
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT"
+        }
+      },
+      "total_atoms": 1558,
+      "calcium": [],
+      "ssbond_records": [
+        "SSBOND   1 CYS A    1    CYS A   33                         1555  1555   2.04"
+      ],
+      "disulfides_detected": [
+        {
+          "cys1": "A:1",
+          "cys2": "A:33",
+          "SG_SG_A": 2.04
+        }
+      ],
+      "all_cys_chain_A": [
+        1,
+        33,
+        198
+      ],
+      "sha256": "881cfee274c889c68e2b4431ece23ebc31982169c0d91ef3b2a187f65a03686c"
+    },
+    "p3_apo_pCa.pdb": {
+      "source": "NAT_P3",
+      "socket": "P3",
+      "state": "apo+Ca",
+      "kept_chains": [
+        "A",
+        "C"
+      ],
+      "chains": {
+        "A": {
+          "residues": 171,
+          "range": [
+            1,
+            171
+          ],
+          "atoms": 1309,
+          "first_last": "PHE..PRO",
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP"
+        },
+        "C": {
+          "residues": 1,
+          "range": [
+            1,
+            1
+          ],
+          "atoms": 1,
+          "first_last": "CA..CA",
+          "sequence": "CA"
+        }
+      },
+      "total_atoms": 1310,
+      "calcium": [
+        [
+          "C",
+          "CA",
+          "CA",
+          "Ca"
+        ]
+      ],
+      "ssbond_records": [],
+      "disulfides_detected": [],
+      "all_cys_chain_A": [],
+      "sha256": "eb6ba383165c9f8fe762ec2c9a737e1652a6eb3ae90969c555f11e7f9df750dc"
+    },
+    "p3_apo_mCa.pdb": {
+      "source": "NAT_P3",
+      "socket": "P3",
+      "state": "apo-Ca",
+      "kept_chains": [
+        "A"
+      ],
+      "chains": {
+        "A": {
+          "residues": 171,
+          "range": [
+            1,
+            171
+          ],
+          "atoms": 1309,
+          "first_last": "PHE..PRO",
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP"
+        }
+      },
+      "total_atoms": 1309,
+      "calcium": [],
+      "ssbond_records": [],
+      "disulfides_detected": [],
+      "all_cys_chain_A": [],
+      "sha256": "53827e893d9771622aea425691f031ecd162bcdc7b9c8d003d8826aac6f12e62"
+    },
+    "p3_holo_pCa.pdb": {
+      "source": "NAT_P3",
+      "socket": "P3",
+      "state": "holo+Ca",
+      "kept_chains": [
+        "A",
+        "B",
+        "C"
+      ],
+      "chains": {
+        "A": {
+          "residues": 171,
+          "range": [
+            1,
+            171
+          ],
+          "atoms": 1309,
+          "first_last": "PHE..PRO",
+          "sequence": "FTGNFGLRVTIDDTANGFVQDDSPNSETVYRATFKVRNNLTQVNGSAHNFFRARMPGQPIFLAQAVRDFGGNYVVYAVAYNDAGAVAGTFATFLNLNNELTFEWAAASAPGANDGIFRMYKGANLRGEITNLDNDTHAVDTVQMGAFGGVDGTTTGTMDFDDFESFRTMLP"
+        },
+        "B": {
+          "residues": 25,
+          "range": [
+            1,
+            25
+          ],
+          "atoms": 184,
+          "first_last": "LEU..PRO",
+          "sequence": "LVPNDSIFSDGFESGNTSAWSSTSP"
+        },
+        "C": {
+          "residues": 1,
+          "range": [
+            1,
+            1
+          ],
+          "atoms": 1,
+          "first_last": "CA..CA",
+          "sequence": "CA"
+        }
+      },
+      "total_atoms": 1494,
+      "calcium": [
+        [
+          "C",
+          "CA",
+          "CA",
+          "Ca"
+        ]
+      ],
+      "ssbond_records": [],
+      "disulfides_detected": [],
+      "all_cys_chain_A": [],
+      "sha256": "e69ca7f193782b418a9fbe2de33979c43e5ecdd6f7b3420ec7528fa07233c0f9"
+    },
+    "xs2_holo_pCa.pdb": {
+      "source": "XS2",
+      "socket": "P2",
+      "state": "holo+Ca",
+      "kept_chains": [
+        "A",
+        "B",
+        "C"
+      ],
+      "chains": {
+        "A": {
+          "residues": 202,
+          "range": [
+            1,
+            202
+          ],
+          "atoms": 1558,
+          "first_last": "CYS..THR",
+          "sequence": "CTVERWTNSLTEGLDDSNTGYQGSGNRRYGGPCGLRVPVDGSERYVGTDSPNNETTYKARFYVFLDYAGDEDVLIFAAQDQNDEDVIQVWFQPGNDHGDLVLQVYDDGGSAVSLSADGIGGGWHSVQLVWASDDNAEIRFAVNHDDETQDLVTTHDTSGVPLVRTFLGNINGADGGTNAHIDFDDFDSRRDTRPGRLCRGLT"
+        },
+        "B": {
+          "residues": 20,
+          "range": [
+            1,
+            20
+          ],
+          "atoms": 154,
+          "first_last": "ALA..GLU",
+          "sequence": "AQGSGTILDDDNRIFIDGFE"
+        },
+        "C": {
+          "residues": 1,
+          "range": [
+            1,
+            1
+          ],
+          "atoms": 1,
+          "first_last": "CA..CA",
+          "sequence": "CA"
+        }
+      },
+      "total_atoms": 1713,
+      "calcium": [
+        [
+          "C",
+          "CA",
+          "CA",
+          "Ca"
+        ]
+      ],
+      "ssbond_records": [
+        "SSBOND   1 CYS A    1    CYS A   33                         1555  1555   2.04"
+      ],
+      "disulfides_detected": [
+        {
+          "cys1": "A:1",
+          "cys2": "A:33",
+          "SG_SG_A": 2.04
+        }
+      ],
+      "all_cys_chain_A": [
+        1,
+        33,
+        198
+      ],
+      "sha256": "2672483b653bad65e23d42b3ef3800a709731bcbc7018321d308fed9d6ca480f"
+    }
+  }
+}
