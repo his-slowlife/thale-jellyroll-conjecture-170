@@ -1,0 +1,263 @@
+{
+ "c170_nat_p1_wt20_mca": {
+  "best_rank": 0.45,
+  "iptm_ab": 0.28,
+  "pae": 9.02,
+  "ptm": 0.81,
+  "ab_mean": 0.274,
+  "ab_min": 0.25,
+  "ab_max": 0.3
+ },
+ "c170_nat_p2_mat_ms36_mca": {
+  "best_rank": 0.43,
+  "iptm_ab": 0.24,
+  "pae": 6.34,
+  "ptm": 0.82,
+  "ab_mean": 0.224,
+  "ab_min": 0.2,
+  "ab_max": 0.24
+ },
+ "c170_nat_p2_mat_ms36_pca": {
+  "best_rank": 0.51,
+  "iptm_ab": 0.31,
+  "pae": 3.71,
+  "ptm": 0.85,
+  "ab_mean": 0.292,
+  "ab_min": 0.27,
+  "ab_max": 0.31
+ },
+ "c170_nat_p2_wt20_mca": {
+  "best_rank": 0.67,
+  "iptm_ab": 0.57,
+  "pae": 3.63,
+  "ptm": 0.88,
+  "ab_mean": 0.414,
+  "ab_min": 0.25,
+  "ab_max": 0.57
+ },
+ "c170_nat_p2_wt20_pca": {
+  "best_rank": 0.69,
+  "iptm_ab": 0.57,
+  "pae": 2.94,
+  "ptm": 0.9,
+  "ab_mean": 0.444,
+  "ab_min": 0.31,
+  "ab_max": 0.57
+ },
+ "c170_nat_p3_mat_wt25_mca": {
+  "best_rank": 0.97,
+  "iptm_ab": 0.9,
+  "pae": 0.8,
+  "ptm": 0.94,
+  "ab_mean": 0.9,
+  "ab_min": 0.9,
+  "ab_max": 0.9
+ },
+ "c170_nat_p3_mat_wt25_pca": {
+  "best_rank": 0.98,
+  "iptm_ab": 0.91,
+  "pae": 0.79,
+  "ptm": 0.94,
+  "ab_mean": 0.91,
+  "ab_min": 0.91,
+  "ab_max": 0.91
+ },
+ "c170_nat_p3_wt25_mca": {
+  "best_rank": 0.62,
+  "iptm_ab": 0.48,
+  "pae": 5.91,
+  "ptm": 0.81,
+  "ab_mean": 0.416,
+  "ab_min": 0.37,
+  "ab_max": 0.48
+ },
+ "c170_nat_p3_wt25_pca": {
+  "best_rank": 0.96,
+  "iptm_ab": 0.87,
+  "pae": 0.85,
+  "ptm": 0.92,
+  "ab_mean": 0.87,
+  "ab_min": 0.87,
+  "ab_max": 0.87
+ },
+ "c170_p1_if2aa_pca": {
+  "best_rank": 0.59,
+  "iptm_ab": 0.45,
+  "pae": 5.32,
+  "ptm": 0.87,
+  "ab_mean": 0.406,
+  "ab_min": 0.35,
+  "ab_max": 0.45
+ },
+ "c170_p1_rev_pca": {
+  "best_rank": 0.55,
+  "iptm_ab": 0.42,
+  "pae": 5.64,
+  "ptm": 0.86,
+  "ab_mean": 0.342,
+  "ab_min": 0.29,
+  "ab_max": 0.42
+ },
+ "c170_p1_scr1_pca": {
+  "best_rank": 0.49,
+  "iptm_ab": 0.32,
+  "pae": 10.42,
+  "ptm": 0.83,
+  "ab_mean": 0.278,
+  "ab_min": 0.22,
+  "ab_max": 0.32
+ },
+ "c170_p1_scr2_pca": {
+  "best_rank": 0.5,
+  "iptm_ab": 0.33,
+  "pae": 8.68,
+  "ptm": 0.81,
+  "ab_mean": 0.3,
+  "ab_min": 0.26,
+  "ab_max": 0.33
+ },
+ "c170_p1_scr3_pca": {
+  "best_rank": 0.47,
+  "iptm_ab": 0.31,
+  "pae": 8.74,
+  "ptm": 0.81,
+  "ab_mean": 0.274,
+  "ab_min": 0.24,
+  "ab_max": 0.31
+ },
+ "c170_p2_if2aa_pca": {
+  "best_rank": 0.54,
+  "iptm_ab": 0.37,
+  "pae": 6.77,
+  "ptm": 0.88,
+  "ab_mean": 0.34,
+  "ab_min": 0.31,
+  "ab_max": 0.37
+ },
+ "c170_p2_rev_pca": {
+  "best_rank": 0.79,
+  "iptm_ab": 0.7,
+  "pae": 2.39,
+  "ptm": 0.9,
+  "ab_mean": 0.54,
+  "ab_min": 0.35,
+  "ab_max": 0.7
+ },
+ "c170_p2_rev_pca_2": {
+  "best_rank": 0.65,
+  "iptm_ab": 0.51,
+  "pae": 4.15,
+  "ptm": 0.9,
+  "ab_mean": 0.434,
+  "ab_min": 0.34,
+  "ab_max": 0.51
+ },
+ "c170_p2_scr1_pca": {
+  "best_rank": 0.61,
+  "iptm_ab": 0.46,
+  "pae": 4.31,
+  "ptm": 0.89,
+  "ab_mean": 0.4,
+  "ab_min": 0.37,
+  "ab_max": 0.46
+ },
+ "c170_p2_scr2_pca": {
+  "best_rank": 0.59,
+  "iptm_ab": 0.44,
+  "pae": 4.87,
+  "ptm": 0.9,
+  "ab_mean": 0.372,
+  "ab_min": 0.32,
+  "ab_max": 0.44
+ },
+ "c170_p2_scr3_pca": {
+  "best_rank": 0.86,
+  "iptm_ab": 0.79,
+  "pae": 1.06,
+  "ptm": 0.91,
+  "ab_mean": 0.75,
+  "ab_min": 0.71,
+  "ab_max": 0.79
+ },
+ "c170_xm1_p3sock_p1tag_mca": {
+  "best_rank": 0.49,
+  "iptm_ab": 0.35,
+  "pae": 8.57,
+  "ptm": 0.78,
+  "ab_mean": 0.336,
+  "ab_min": 0.32,
+  "ab_max": 0.35
+ },
+ "c170_xm1_p3sock_p1tag_pca": {
+  "best_rank": 0.6,
+  "iptm_ab": 0.48,
+  "pae": 5.2,
+  "ptm": 0.77,
+  "ab_mean": 0.386,
+  "ab_min": 0.31,
+  "ab_max": 0.48
+ },
+ "c170_xm2_p1sock_p3tag_mca": {
+  "best_rank": 0.71,
+  "iptm_ab": 0.61,
+  "pae": 4.89,
+  "ptm": 0.8,
+  "ab_mean": 0.484,
+  "ab_min": 0.41,
+  "ab_max": 0.61
+ },
+ "c170_xm2_p1sock_p3tag_pca": {
+  "best_rank": 0.86,
+  "iptm_ab": 0.8,
+  "pae": 1.45,
+  "ptm": 0.86,
+  "ab_mean": 0.784,
+  "ab_min": 0.77,
+  "ab_max": 0.8
+ },
+ "c170_xm3_p2sock_p3tag_mca": {
+  "best_rank": 0.92,
+  "iptm_ab": 0.86,
+  "pae": 0.95,
+  "ptm": 0.88,
+  "ab_mean": 0.856,
+  "ab_min": 0.85,
+  "ab_max": 0.86
+ },
+ "c170_xm3_p2sock_p3tag_pca": {
+  "best_rank": 0.95,
+  "iptm_ab": 0.89,
+  "pae": 0.83,
+  "ptm": 0.91,
+  "ab_mean": 0.89,
+  "ab_min": 0.89,
+  "ab_max": 0.89
+ },
+ "c170_xs1_p1sock_p2tag_pca": {
+  "best_rank": 0.56,
+  "iptm_ab": 0.43,
+  "pae": 6.44,
+  "ptm": 0.84,
+  "ab_mean": 0.386,
+  "ab_min": 0.34,
+  "ab_max": 0.43
+ },
+ "c170_xs2_p2sock_p1tag_mca": {
+  "best_rank": 0.95,
+  "iptm_ab": 0.9,
+  "pae": 0.81,
+  "ptm": 0.92,
+  "ab_mean": 0.898,
+  "ab_min": 0.89,
+  "ab_max": 0.9
+ },
+ "c170_xs2_p2sock_p1tag_pca": {
+  "best_rank": 0.96,
+  "iptm_ab": 0.92,
+  "pae": 0.78,
+  "ptm": 0.93,
+  "ab_mean": 0.912,
+  "ab_min": 0.91,
+  "ab_max": 0.92
+ }
+}
