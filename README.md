@@ -19,7 +19,7 @@ This is a **non-profit, open-science research project**. Non-commercial restrict
 - `protocol/` — Pre-registered in silico & MD protocol (`in_silico_md_protocol.md`), verified construct library (`constructs.fasta`, `constructs.json`, `constructs_summary.md`), and AlphaFold Server job files (`protocol/alphafold_server/`).
 - `md/` — OpenMM MD pipeline (`run_openmm_md.py`, `analyze_md.py`), inputs for six systems, and the Google Colab notebook (`colab_openmm_100ns.ipynb`); see [`md/README.md`](md/README.md).
 - `docs/structural_biologist_teaser.md` — One-page technical teaser for an external structural biologist.
-- `docs/data_request_draft.md` — Missing-data list from the Step 1–2 audits and an unsent email draft to the Claude Conjectures team.
+- `docs/data_request_draft.md` — Missing-data list from the Step 1–2 audits and the email draft to the Claude Conjectures team.
 - `docs/TZ_thale_health_experiment_170.md` — Specification for adding this experiment as a second study on thale.health.
 
 ## Progress Summary
@@ -42,7 +42,7 @@ This is a **non-profit, open-science research project**. Non-commercial restrict
 
 ### Step 4 — Teaser & Data Request Draft (Complete)
 - Updated the protocol for the project's non-profit open-science status and promoted AlphaFold 3 to a primary Stop-Gate 2 engine.
-- [`docs/data_request_draft.md`](docs/data_request_draft.md) lists five missing data items (scoring matrix and 87 *A. affigens* locus tags; 576 tag-rich genome table and GTDB ↔ NCBI mapping; AlphaFold socket model identities; ESMFold2 pair and mutation lists; RNA-seq and `PXD021036` analysis outputs) and contains an email draft marked **DRAFT — DO NOT SEND WITHOUT EXPLICIT APPROVAL**. Nothing has been sent.
+- [`docs/data_request_draft.md`](docs/data_request_draft.md) lists five missing data items (scoring matrix and 87 *A. affigens* locus tags; 576 tag-rich genome table and GTDB ↔ NCBI mapping; AlphaFold socket model identities; ESMFold2 pair and mutation lists; RNA-seq and `PXD021036` analysis outputs) and keeps the original email draft. A request was sent on 28 Dec 2026; the team replied that additional data could not be shared at this time.
 - [`docs/structural_biologist_teaser.md`](docs/structural_biologist_teaser.md) is a one-page English summary of the hypothesis, the Step 1–2 checks, and the three-gate compute plan.
 
 ### Genomics Audit — Motif Position 5 and Socket Neighborhoods (Complete)
@@ -58,8 +58,8 @@ This is a **non-profit, open-science research project**. Non-commercial restrict
 
 ### Cross-day AF3 Audit (Complete; predictions only)
 [`audit/af3_cross_day/af3_cross_day_report.md`](audit/af3_cross_day/af3_cross_day_report.md), script [`scripts/audit_af3_cross_day.py`](scripts/audit_af3_cross_day.py), combined table [`audit/af3_cross_day/all_jobs_combined.tsv`](audit/af3_cross_day/all_jobs_combined.tsv).
-1. **Tag MSA depth** does not by itself explain the failures: XS2 and DRFE dock with a tag MSA of 1 sequence, while the 30-aa native P1 tag fails with 2,011 sequences (only 5 cover the whole motif). Cutting XM2 and `W20A` change sequence, length and MSA together.
-2. **AF3 `contact_probs`:** the native P1 tag (registered score 0.217), the Day-5 P1 tags, DRFE on P1 and cut XM2 (0.097–0.167) are at or below the P1 reversed and scrambled controls (0.04–0.25), so AF3 shows no hidden registered interface for them. XM2 scores 0.890.
+1. **Tag MSA depth** does not by itself explain the failures: XS2 and DRFE dock with a tag MSA of 1 sequence, while the 30-aa native P1 tag fails with 2,011 sequences (only 5 cover the whole motif). All docking without tag homologs is on the P2 socket; on P1 and P3 only the full P3 tag (115 sequences) docks. Cutting XM2 and `W20A` also reduce its MSA, so those two effects remain confounded.
+2. **AF3 `contact_probs`:** the native P1 tag (registered score 0.217), the Day-5 P1 tags, DRFE on P1 and cut XM2 (0.097–0.167) are within or below the range of the reversed and scrambled controls on the same socket (0.14–0.25), so AF3 shows no hidden registered interface for them. XM2 scores 0.890.
 3. **Register:** all confidently docked complexes, including the cross-socket ones, share one antiparallel register on structurally equivalent edge residues, consistent with AF3 recognising a motif class. Only three sockets and a few independent tag sequences are available, and the native P1 pairs still fail.
 
 ### Day-6 AlphaFold Server Batch (Planned, not run)
