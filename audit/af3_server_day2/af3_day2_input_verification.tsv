@@ -1,0 +1,13 @@
+job	request_name	in_day2_sharp_checks	seed	socket_len	tag_seq	ions	input_files_matching	input_files_differing	models_match_request_5
+c170_nat_p1_wt20_pca	C170_NAT_P1_WT20_pCa	True	22382075	201	AQGSGTILDDDNRIFIDGFE	CAx1	day1_batch02_plus_negatives.json;day2_sharp_checks.json;jobs_all.json;jobs_batch02_natives_cross.json;jobs_seeds_5.json		5/5
+c170_p1_de2kk_pca	C170_P1_DE2KK_pCa	True	1765022961	201	AQGSGTILDDDNRIFIKGFK	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p2_de2kk_pca	C170_P2_DE2KK_pCa	True	994354428	202	MPVQLNVAPDIFHKAFKADQ	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p2_drfe_wp190973958_pca	C170_P2_DRFE_WP190973958_pCa	True	860543474	202	PVQLEVGSPPIFHDRFEADD	CAx1	day2_sharp_checks.json		5/5
+c170_p3_de2kk_pca	C170_P3_DE2KK_pCa	True	602658931	171	LVPNDSIFSKGFKSGNTSAWSSTSP	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_if2aa_pca	C170_P3_IF2AA_pCa	True	1017592220	171	LVPNDSAASDGFESGNTSAWSSTSP	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_rev_pca	C170_P3_REV_pCa	True	1162157564	171	PSTSSWASTNGSEFGDSFISDNPVL	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_scr1_pca	C170_P3_SCR1_pCa	True	1022093461	171	ADPISTDSEVSFGSTNWPSLSNSFG	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_scr2_pca	C170_P3_SCR2_pCa	True	868806979	171	LNPWTFSSGSAVSFGTIDENDSSPS	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_scr3_pca	C170_P3_SCR3_pCa	True	1908809559	171	SGNITSSFSSPLAPNWSTSDGEFVD	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json;jobs_seeds_5.json		5/5
+c170_p3_w20a_pca	C170_P3_W20A_pCa	True	1744898437	171	LVPNDSIFSDGFESGNTSAASSTSP	CAx1	day2_sharp_checks.json;jobs_all.json;jobs_batch03_mutants_pCa.json		5/5
+c170_xs1_p1sock_p2tag_mca	C170_XS1_P1sock_P2tag_mCa	False	1916645022	201	MPVQLNVAPDIFHDAFEADQ	none	day1_batch02_plus_negatives.json;jobs_all.json;jobs_batch02_natives_cross.json;jobs_seeds_5.json		5/5
