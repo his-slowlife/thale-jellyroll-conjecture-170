@@ -1,0 +1,116 @@
+job	sample	socket_type	socket_variant	tag_family	outcome	ipae_core	hb_register_P2frame
+c170_xm2_p1sock_p3tag_pca	0	P1	WT	P3tag	docked	4.84	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m8:A1 m8:A2
+c170_xm2_p1sock_p3tag_pca	1	P1	WT	P3tag	docked	4.85	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m9:A1 m10:A1 m13:Aunmapped20 m14:Bunmapped19
+c170_xm2_p1sock_p3tag_pca	2	P1	WT	P3tag	docked	5.16	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m8:A1
+c170_xm2_p1sock_p3tag_pca	3	P1	WT	P3tag	docked	5.15	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m15:Bunmapped19
+c170_xm2_p1sock_p3tag_pca	4	P1	WT	P3tag	docked	5.31	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m8:A1 m8:A2
+c170_xm2_p1sock_p3tag_mca	0	P1	WT	P3tag	not_docked	10.42	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m9:A1 m11:B1 m18:B11
+c170_xm2_p1sock_p3tag_mca	1	P1	WT	P3tag	not_docked	12.84	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m9:B1 m10:B1 m10:A3 m10:A4 m13:B4 m13:A7 m14:B6 m15:B6 m15:B7 m16:A11 m16:Bunmapped8 m17:B11 m18:B11 m18:A13 m18:A14
+c170_xm2_p1sock_p3tag_mca	2	P1	WT	P3tag	not_docked	14.53	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m9:A19 m15:B47 m16:A47 m18:A45 m18:B45
+c170_xm2_p1sock_p3tag_mca	3	P1	WT	P3tag	not_docked	14.88	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m9:B1 m10:B1 m10:A3 m10:A4 m13:B3 m13:B4 m13:A6 m13:A7 m14:B3 m14:B4 m14:B6 m14:Aunmapped9 m15:B6 m15:B7 m16:A11 m16:Bunmapped8 m16:Aunmapped9 m18:B11 m18:A13
+c170_xm2_p1sock_p3tag_mca	4	P1	WT	P3tag	not_docked	15.55	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m9:B1 m10:B1 m10:A3 m10:A4 m11:A4 m12:B3 m12:B4 m13:B3 m13:B4 m13:A6 m13:A7 m14:B3 m14:B4 m14:B5 m14:B6 m14:Aunmapped9 m15:B47 m15:B6 m15:B7 m16:A11 m16:Bunmapped8 m16:Aunmapped9 m18:B11
+c170_nat_p3_wt25_pca	0	P3	WT	P3tag	docked	2.70	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_pca	1	P3	WT	P3tag	docked	2.59	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_pca	2	P3	WT	P3tag	docked	2.64	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_pca	3	P3	WT	P3tag	docked	2.62	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:B45
+c170_nat_p3_wt25_pca	4	P3	WT	P3tag	docked	2.70	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_mca	0	P3	WT	P3tag	not_docked	15.50	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_mca	1	P3	WT	P3tag	not_docked	17.42	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_mca	2	P3	WT	P3tag	not_docked	17.55	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_mca	3	P3	WT	P3tag	not_docked	17.43	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_wt25_mca	4	P3	WT	P3tag	not_docked	18.81	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_pca	0	P3	MAT	P3tag	docked	1.95	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_pca	1	P3	MAT	P3tag	docked	1.97	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_pca	2	P3	MAT	P3tag	docked	1.98	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_pca	3	P3	MAT	P3tag	docked	1.97	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_pca	4	P3	MAT	P3tag	docked	2.04	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_mca	0	P3	MAT	P3tag	docked	2.16	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_mca	1	P3	MAT	P3tag	docked	2.22	m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_mca	2	P3	MAT	P3tag	docked	2.18	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_mca	3	P3	MAT	P3tag	docked	2.20	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_nat_p3_mat_wt25_mca	4	P3	MAT	P3tag	docked	2.20	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m15:B47 m16:A47 m16:B47 m18:A45 m18:B45
+c170_xs2_p2sock_p1tag_pca	0	P2	WT	P1tag_WT	docked	2.11	m-11:A7 m-10:B5 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_pca	1	P2	WT	P1tag_WT	docked	2.16	m-7:B5 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_pca	2	P2	WT	P1tag_WT	docked	2.32	m-8:B5 m-7:B5 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_pca	3	P2	WT	P1tag_WT	docked	2.17	m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_pca	4	P2	WT	P1tag_WT	docked	2.14	m-10:B4 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_mca	0	P2	WT	P1tag_WT	docked	2.58	m-8:B4 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_mca	1	P2	WT	P1tag_WT	docked	2.61	m-7:B5 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_mca	2	P2	WT	P1tag_WT	docked	2.69	m-8:B5 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_mca	3	P2	WT	P1tag_WT	docked	2.60	m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xs2_p2sock_p1tag_mca	4	P2	WT	P1tag_WT	docked	2.72	m-12:B30 m-12:B31 m-12:B33 m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_xm3_p2sock_p3tag_pca	0	P2	WT	P3tag	docked	2.71	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m10:B4
+c170_xm3_p2sock_p3tag_pca	1	P2	WT	P3tag	docked	2.75	m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2 m10:A5
+c170_xm3_p2sock_p3tag_pca	2	P2	WT	P3tag	docked	3.00	m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2 m17:B196
+c170_xm3_p2sock_p3tag_pca	3	P2	WT	P3tag	docked	2.77	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_xm3_p2sock_p3tag_pca	4	P2	WT	P3tag	docked	2.81	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m13:B5 m14:B5
+c170_xm3_p2sock_p3tag_mca	0	P2	WT	P3tag	docked	3.47	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_xm3_p2sock_p3tag_mca	1	P2	WT	P3tag	docked	3.64	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2 m14:B4 m15:A8
+c170_xm3_p2sock_p3tag_mca	2	P2	WT	P3tag	docked	3.65	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_xm3_p2sock_p3tag_mca	3	P2	WT	P3tag	docked	3.69	m-1:A190 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_xm3_p2sock_p3tag_mca	4	P2	WT	P3tag	docked	3.69	m-1:A190 m1:B188 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2 m14:A31
+c170_p2_drfe_wp190973958_pca	0	P2	WT	P2_DRFE_scaffold	docked	2.46	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_pca	1	P2	WT	P2_DRFE_scaffold	docked	2.47	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_pca	2	P2	WT	P2_DRFE_scaffold	docked	2.49	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_pca	3	P2	WT	P2_DRFE_scaffold	docked	2.52	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_pca	4	P2	WT	P2_DRFE_scaffold	docked	2.59	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_mca	0	P2	WT	P2_DRFE_scaffold	docked	2.85	m-8:A198 m-6:B196 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_mca	1	P2	WT	P2_DRFE_scaffold	docked	3.11	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_mca	2	P2	WT	P2_DRFE_scaffold	docked	2.93	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_mca	3	P2	WT	P2_DRFE_scaffold	docked	2.89	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_wp190973958_mca	4	P2	WT	P2_DRFE_scaffold	docked	3.11	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15a_pca	0	P2	WT	P2_DRFE_scaffold	docked	2.50	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15a_pca	1	P2	WT	P2_DRFE_scaffold	docked	2.61	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15a_pca	2	P2	WT	P2_DRFE_scaffold	docked	2.57	m-7:A193 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15a_pca	3	P2	WT	P2_DRFE_scaffold	docked	2.54	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15a_pca	4	P2	WT	P2_DRFE_scaffold	docked	2.65	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15g_pca	0	P2	WT	P2_DRFE_scaffold	docked	2.68	m-8:A198 m-6:B196 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15g_pca	1	P2	WT	P2_DRFE_scaffold	docked	2.71	m-7:A193 m-5:B193 m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15g_pca	2	P2	WT	P2_DRFE_scaffold	docked	2.74	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15g_pca	3	P2	WT	P2_DRFE_scaffold	docked	2.91	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_drfe_r15g_pca	4	P2	WT	P2_DRFE_scaffold	docked	2.88	m1:B188 m2:A188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15r_pca	0	P2	WT	P2_DAFE_scaffold	docked	3.16	m0:A190 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15r_pca	1	P2	WT	P2_DAFE_scaffold	docked	3.25	m0:A190 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15r_pca	2	P2	WT	P2_DAFE_scaffold	docked	3.33	m0:A190 m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15r_pca	3	P2	WT	P2_DAFE_scaffold	docked	3.39	m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15r_pca	4	P2	WT	P2_DAFE_scaffold	docked	3.38	m2:A188 m2:B188 m4:A186 m4:B186 m6:A2
+c170_p2_dafe_a15g_pca	0	P2	WT	P2_DAFE_scaffold	intermediate	7.14	m0:A190 m2:B188 m6:A2
+c170_p2_dafe_a15g_pca	1	P2	WT	P2_DAFE_scaffold	intermediate	5.48	m0:A190 m2:B188 m6:A2
+c170_p2_dafe_a15g_pca	2	P2	WT	P2_DAFE_scaffold	intermediate	6.98	m0:A190 m2:B188 m6:A2
+c170_p2_dafe_a15g_pca	3	P2	WT	P2_DAFE_scaffold	intermediate	5.60	m0:A190 m2:B188 m3:A188 m6:A2
+c170_p2_dafe_a15g_pca	4	P2	WT	P2_DAFE_scaffold	intermediate	5.64	m0:A190 m2:B188 m3:A188 m5:B186 m6:A2
+c170_nat_p2_wt20_pca	0	P2	WT	P2_DAFE_scaffold	not_docked	8.27	m0:A190 m2:A188 m2:B188 m6:A2
+c170_nat_p2_wt20_pca	1	P2	WT	P2_DAFE_scaffold	not_docked	8.36	m0:A190 m2:A188 m2:B188 m6:A2
+c170_nat_p2_wt20_pca	2	P2	WT	P2_DAFE_scaffold	not_docked	10.33	m0:A190 m2:A188 m2:B188 m6:A2
+c170_nat_p2_wt20_pca	3	P2	WT	P2_DAFE_scaffold	not_docked	14.78	m3:B186
+c170_nat_p2_wt20_pca	4	P2	WT	P2_DAFE_scaffold	not_docked	15.18	m3:B186 m5:B188
+c170_nat_p2_wt20_mca	0	P2	WT	P2_DAFE_scaffold	not_docked	11.06	m2:B188 m6:A2
+c170_nat_p2_wt20_mca	1	P2	WT	P2_DAFE_scaffold	not_docked	9.92	m0:A190 m2:A188 m2:B188 m6:A2
+c170_nat_p2_wt20_mca	2	P2	WT	P2_DAFE_scaffold	not_docked	12.49	m-1:A190 m1:B188 m2:A188 m2:B188 m4:B186 m6:A2
+c170_nat_p2_wt20_mca	3	P2	WT	P2_DAFE_scaffold	not_docked	15.09	m3:B186 m3:A187 m4:B186 m5:B188
+c170_nat_p2_wt20_mca	4	P2	WT	P2_DAFE_scaffold	not_docked	16.29	
+c170_xs1_p1sock_p2tag_pca	0	P1	WT	P2_DAFE_scaffold	not_docked	13.21	m2:A188 m2:B188 m4:B186 m6:A2
+c170_xs1_p1sock_p2tag_pca	1	P1	WT	P2_DAFE_scaffold	not_docked	13.06	m4:B186 m9:A1
+c170_xs1_p1sock_p2tag_pca	2	P1	WT	P2_DAFE_scaffold	not_docked	14.12	m4:B186
+c170_xs1_p1sock_p2tag_pca	3	P1	WT	P2_DAFE_scaffold	not_docked	14.97	m-4:Bunmapped51 m4:B186 m5:A2 m6:B2
+c170_xs1_p1sock_p2tag_pca	4	P1	WT	P2_DAFE_scaffold	not_docked	14.00	m2:A188 m2:B188 m4:B186
+c170_p1jr_drfetag_pca	0	P1	WT	P2_DRFE_scaffold	not_docked	14.43	m2:A188 m2:B188
+c170_p1jr_drfetag_pca	1	P1	WT	P2_DRFE_scaffold	not_docked	21.41	m-8:A190 m-6:B188 m-5:A188 m-5:B188 m-3:B186 m2:A32
+c170_p1jr_drfetag_pca	2	P1	WT	P2_DRFE_scaffold	not_docked	17.69	m-9:B5 m2:A188 m2:B188 m4:A186 m4:B186
+c170_p1jr_drfetag_pca	3	P1	WT	P2_DRFE_scaffold	not_docked	16.44	m1:B2 m5:A188
+c170_p1jr_drfetag_pca	4	P1	WT	P2_DRFE_scaffold	not_docked	20.28	m-8:A191 m-6:A190 m-4:B188 m-3:B188
+c170_xm2_p3tag_cutfe_pca	0	P1	WT	P3tag	not_docked	13.44	m2:A188 m2:B188 m4:B186
+c170_xm2_p3tag_cutfe_pca	1	P1	WT	P3tag	not_docked	15.34	m-2:A189 m6:A2
+c170_xm2_p3tag_cutfe_pca	2	P1	WT	P3tag	not_docked	16.94	m-2:A189 m0:A188 m0:B188 m2:B186 m6:A1
+c170_xm2_p3tag_cutfe_pca	3	P1	WT	P3tag	not_docked	17.03	m-2:A190 m0:A188 m0:B188 m2:B186 m6:A33
+c170_xm2_p3tag_cutfe_pca	4	P1	WT	P3tag	not_docked	18.51	m-1:B186 m4:A32
+c170_nat_p1_wt20_pca	0	P1	WT	P1tag_WT	not_docked	17.62	m1:A188 m1:B188 m3:B186 m7:A32 m7:A33
+c170_nat_p1_wt20_pca	1	P1	WT	P1tag_WT	not_docked	17.61	m-12:B186 m7:B2
+c170_nat_p1_wt20_pca	2	P1	WT	P1tag_WT	not_docked	17.66	m1:A188 m1:B188
+c170_nat_p1_wt20_pca	3	P1	WT	P1tag_WT	not_docked	18.43	m7:A2 m7:B2
+c170_nat_p1_wt20_pca	4	P1	WT	P1tag_WT	not_docked	17.82	m1:A188 m3:B186 m6:A33
+c170_p3_if2aa_pca	0	P3	WT	control_mutant	not_docked	10.19	m2:A188 m2:B188 m4:B186 m15:A47 m15:B47 m17:B45
+c170_p3_if2aa_pca	1	P3	WT	control_mutant	not_docked	10.68	m2:A188 m2:B188 m4:B186 m15:A47 m15:B47
+c170_p3_if2aa_pca	2	P3	WT	control_mutant	not_docked	10.85	m2:A188 m2:B188 m4:B186 m15:A47 m15:B47 m17:B45
+c170_p3_if2aa_pca	3	P3	WT	control_mutant	not_docked	11.29	m2:A188 m2:B188 m4:B186 m15:A47 m15:B47
+c170_p3_if2aa_pca	4	P3	WT	control_mutant	not_docked	14.75	m2:A188 m4:B186 m8:A47 m8:B47 m10:A45 m10:B45 m13:A38 m15:A36 m15:B36 m17:A34 m17:B34

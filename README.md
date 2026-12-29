@@ -6,16 +6,21 @@ Independent verification, proteomics audit, and pre-registered in silico / molec
 
 This is a **non-profit, open-science research project**. Non-commercial restrictions therefore do not limit tool choice: **AlphaFold 3** (local weights or AlphaFold Server, with explicit Ca²⁺ modeling) is a first-class primary co-folding engine alongside **Boltz-2** and **Chai-1**.
 
+> All structural results from AlphaFold Server (Days 1–5 and the cross-day audit) are **predictions**, not experimental observations. AlphaFold Server outputs are governed by the AlphaFold Server Output Terms of Use (non-commercial). Cite *Abramson et al., Nature 2024* (doi:10.1038/s41586-024-07487-w).
+
 ## Repository Structure
 
 - `scripts/download_data.py` & `scripts/audit_step1.py` — Step 1 data download (with SHA-256 manifest) and genomic/structural audit of *Ahniella affigens* (`GCF_003015185.1`), *Thermoanaerobaculia*/GTDB *Multivoradales* (`GCA_028066595.1`), PDB references (`8Q2A`, `3ZYP`, `6SXT`, `2Y3N`), and AlphaFold DB models.
 - `scripts/step2_download_pxd021036.py` & `scripts/step2_pxd021036.py` — Step 2 proteomics audit of `PXD021036` (*Wenzhouxiangella* sp. AB-CW3, `GCF_014725735.1`) testing the exosortase H sorting/cleavage confound.
 - `scripts/step3_select_constructs.py` — Step 3 programmatic selection and verification of 45 model-pair and control constructs (sockets, native tags, whole-domain controls, mutants, reversed/scrambled decoys).
-- `audit/` — Reproducible TSV/JSON/Markdown summaries for Steps 1 and 2.
+- `scripts/audit_af3_day*.py` and `scripts/audit_af3_cross_day.py` — audits of the returned AlphaFold Server jobs (Day 1 to Day 5) and the cross-day audit.
+- `audit/` — Reproducible TSV/JSON/Markdown summaries for Steps 1 and 2, the genomics audit (`audit/genomics/`), the AF3 audits (`audit/af3_server_day1/` … `audit/af3_server_day5/`) and the cross-day audit (`audit/af3_cross_day/`).
 - `data/` — Download manifests and SHA-256 checksums (raw genomes, `.pep.xml`, and structures are excluded from git via `.gitignore`).
-- `protocol/` — Pre-registered in silico & MD protocol (`in_silico_md_protocol.md`) and verified construct library (`constructs.fasta`, `constructs.json`, `constructs_summary.md`).
+- `protocol/` — Pre-registered in silico & MD protocol (`in_silico_md_protocol.md`), verified construct library (`constructs.fasta`, `constructs.json`, `constructs_summary.md`), and AlphaFold Server job files (`protocol/alphafold_server/`).
+- `md/` — OpenMM MD pipeline (`run_openmm_md.py`, `analyze_md.py`), inputs for six systems, and the Google Colab notebook (`colab_openmm_100ns.ipynb`); see [`md/README.md`](md/README.md).
 - `docs/structural_biologist_teaser.md` — One-page technical teaser for an external structural biologist.
 - `docs/data_request_draft.md` — Missing-data list from the Step 1–2 audits and an unsent email draft to the Claude Conjectures team.
+- `docs/TZ_thale_health_experiment_170.md` — Specification for adding this experiment as a second study on thale.health.
 
 ## Progress Summary
 
@@ -39,3 +44,26 @@ This is a **non-profit, open-science research project**. Non-commercial restrict
 - Updated the protocol for the project's non-profit open-science status and promoted AlphaFold 3 to a primary Stop-Gate 2 engine.
 - [`docs/data_request_draft.md`](docs/data_request_draft.md) lists five missing data items (scoring matrix and 87 *A. affigens* locus tags; 576 tag-rich genome table and GTDB ↔ NCBI mapping; AlphaFold socket model identities; ESMFold2 pair and mutation lists; RNA-seq and `PXD021036` analysis outputs) and contains an email draft marked **DRAFT — DO NOT SEND WITHOUT EXPLICIT APPROVAL**. Nothing has been sent.
 - [`docs/structural_biologist_teaser.md`](docs/structural_biologist_teaser.md) is a one-page English summary of the hypothesis, the Step 1–2 checks, and the three-gate compute plan.
+
+### Genomics Audit — Motif Position 5 and Socket Neighborhoods (Complete)
+- [`audit/genomics/genomic_neighborhood_and_pos5_audit.md`](audit/genomics/genomic_neighborhood_and_pos5_audit.md): in *Wenzhouxiangella* sp. AB-CW3 (Pair 2), no protein carries `.F.DGFE` anywhere in the 3,230-protein proteome; among 27 relaxed C-terminal hits, position 5 is R in 23, A in 2, D in 1 and Q in 1. Pair 1 is G/S-dominated and Pair 3 is G-dominated at position 5.
+- All 126 Pair-3 proteins with a relaxed C-terminal hit carry a W after `FE`, versus 1/41 in Pair 1 and 2/27 in Pair 2.
+- Exosortase H occurs once in each genome and is never a socket neighbor; the PEP-CTERM HMM finds no hits. This is consistent with exosortase H serving CTERM proteins, but does not show that tags are never cleaved.
+
+### AlphaFold Server Co-folding, Days 1–5 (Returned; predictions only)
+60 unique returned jobs (Day 1: 29, Day 2: 12, Day-3 swaps plus the Day-4 Pair-1 diagnosis set: 14, Day 5: 5 of 6 planned). The Day-5 job `C170_P1JR_WP106892599_1_pCa` was not returned. Reports: [`audit/af3_server_day1/`](audit/af3_server_day1/), [`audit/af3_server_day2/af3_day2_report.md`](audit/af3_server_day2/af3_day2_report.md), [`audit/af3_server_day3/af3_day3_report.md`](audit/af3_server_day3/af3_day3_report.md), [`audit/af3_server_day5/af3_day5_5samples_audit.md`](audit/af3_server_day5/af3_day5_5samples_audit.md).
+- **Pair 3** docks natively (ipTM 0.87, full Ca²⁺ bridge 5/5). The P3 tag also docks on the P1 socket (XM2, ipTM 0.78) and the P2 socket (XM3). `W20A` collapsed the P3 complex (core ipAE 19.83 Å).
+- **Pair 2:** the native `DAFE` tag is not confidently docked (ipTM 0.44, core ipAE 11.38 Å), but the consensus `DRFE` tag docks (ipTM 0.90, core ipAE 2.51 Å), also without Ca²⁺. The P1 tag docks on the P2 socket (XS2). Position 5 is not decisive on its own: on the `DRFE` scaffold A, R and G all dock (ipTM 0.87–0.90), while on the `DAFE` scaffold A gives 0.44, G 0.73 and R 0.84. So glycine at position 5 is not required.
+- **Pair 1:** the native P1 socket (26–226) does not dock its own tag, three other native P1 tags, or `DRFE` (core ipAE 17.1–20.8 Å), although the same socket docks the P3 tag. The Day-4 suggestion that the P1 edge is occupied was withdrawn: the same edge pairing is present in XM2, where the P3 tag binds. The XM2 tag cut after `FE` does not dock (16.25 Å), but cutting also reduced its tag MSA from 115 sequences to 1. The P1 construct lacks the C-terminal dockerin, which remains an open explanation.
+
+### Cross-day AF3 Audit (Complete; predictions only)
+[`audit/af3_cross_day/af3_cross_day_report.md`](audit/af3_cross_day/af3_cross_day_report.md), script [`scripts/audit_af3_cross_day.py`](scripts/audit_af3_cross_day.py), combined table [`audit/af3_cross_day/all_jobs_combined.tsv`](audit/af3_cross_day/all_jobs_combined.tsv).
+1. **Tag MSA depth** does not by itself explain the failures: XS2 and DRFE dock with a tag MSA of 1 sequence, while the 30-aa native P1 tag fails with 2,011 sequences (only 5 cover the whole motif). Cutting XM2 and `W20A` change sequence, length and MSA together.
+2. **AF3 `contact_probs`:** the native P1 tag (registered score 0.217), the Day-5 P1 tags, DRFE on P1 and cut XM2 (0.097–0.167) are at or below the P1 reversed and scrambled controls (0.04–0.25), so AF3 shows no hidden registered interface for them. XM2 scores 0.890.
+3. **Register:** all confidently docked complexes, including the cross-socket ones, share one antiparallel register on structurally equivalent edge residues, consistent with AF3 recognising a motif class. Only three sockets and a few independent tag sequences are available, and the native P1 pairs still fail.
+
+### Day-6 AlphaFold Server Batch (Planned, not run)
+[`protocol/alphafold_server/day6_batch30.json`](protocol/alphafold_server/day6_batch30.json) contains 30 planned jobs, described in [`day6_batch30_design.md`](protocol/alphafold_server/day6_batch30_design.md): full mature P1 socket with dockerin (7), XM2 tail vs length vs MSA (6), P2 flank epistasis (6), other native P2 tags (3), P3 `W20F`/`W20L` and a second native P3 tag (3), DRFE on the full P1 socket (1), and seed replicates (4). No Day-6 results exist yet.
+
+### Molecular Dynamics (Prepared; production not run)
+The OpenMM pipeline and the Colab notebook are ready and smoke-tested (12 ps per system on CPU, about 7.7–8.0 ns/day). **No production MD has been run**, and GPU speed in Colab has not been measured. See [`md/README.md`](md/README.md).

@@ -1,0 +1,59 @@
+socket_type	tag_family	job	socket_variant	n_ca	outcome	ipae_core_mean	tag_unpaired_msa_seqs	tag_motif_cov_mean	tag_seqs_covering_motif	tag_templates
+P1	P1tag_WT	c170_p1_d211a_wt20_pca	D211A	1	not_docked	15.11	1	1.0	0	4
+P1	P1tag_WT	c170_p1_ntrim_wt20_pca	NTRIM	1	not_docked	16.57	1	1.0	0	4
+P1	P1tag_WT	c170_p1_w31a_wt20_pca	W31A	1	not_docked	17.01	1	1.0	0	4
+P1	P1tag_WT	c170_nat_p1_wt20_pca	WT	1	not_docked	17.83	1	1.0	0	4
+P1	P1tag_WT	c170_nat_p1_wt20_mca	WT	0	not_docked	18.07	1	1.0	0	4
+P1	P1tag_WT	c170_nat_p1_wt30_pca	WT	1	not_docked	20.83	2011	143.9	5	4
+P1	P1tag_WT	c170_p1_ntrim_wt30_pca	NTRIM	1	not_docked	21.15	2011	143.9	5	4
+P2	P2_DAFE_scaffold	c170_p2_dafe_a15r_pca	WT	1	docked	3.30	4	3.6	1	3
+P2	P2_DAFE_scaffold	c170_p2_dafe_a15g_pca	WT	1	intermediate	6.17	5	5.0	4	2
+P2	P2_DAFE_scaffold	c170_nat_p2_wt20_pca	WT	1	not_docked	11.38	1	1.0	0	3
+P2	P2_DAFE_scaffold	c170_nat_p2_wt20_mca	WT	0	not_docked	12.97	1	1.0	0	3
+P2	P2_DAFE_scaffold	c170_nat_p2_mat_ms36_pca	MAT	1	not_docked	16.91	13	4.1	0	4
+P2	P2_DAFE_scaffold	c170_nat_p2_mat_ms36_mca	MAT	0	not_docked	22.25	13	4.1	0	4
+P3	P3tag	c170_nat_p3_mat_wt25_pca	MAT	1	docked	1.98	115	114.9	113	4
+P3	P3tag	c170_nat_p3_mat_wt25_mca	MAT	0	docked	2.19	115	114.9	113	4
+P3	P3tag	c170_nat_p3_wt25_pca	WT	1	docked	2.65	115	114.9	113	4
+P3	P3tag	c170_nat_p3_wt25_mca	WT	0	not_docked	17.34	115	114.9	113	4
+P3	P3tag	c170_p3_w20a_pca	WT	1	not_docked	19.83	20	20.0	19	4
+P1	control_mutant	c170_p1_if2aa_pca	WT	1	not_docked	13.34	1	1.0	0	4
+P1	control_mutant	c170_p1_de2kk_pca	WT	1	not_docked	15.79	4	3.6	0	4
+P1	control_scr_rev	c170_p1_scr2_pca	WT	1	control_no_motif	18.53	1			4
+P1	control_scr_rev	c170_p1_scr3_pca	WT	1	control_no_motif	19.08	11			2
+P1	control_scr_rev	c170_p1_scr1_pca	WT	1	control_no_motif	19.24	1			4
+P1	control_scr_rev	c170_p1_ntrim_rev_pca	NTRIM	1	control_no_motif	19.58	1			4
+P1	control_scr_rev	c170_p1_rev_pca	WT	1	control_no_motif	19.79	1			4
+P2	control_mutant	c170_p2_if2aa_pca	WT	1	not_docked	16.26	2	2.0	1	3
+P2	control_mutant	c170_p2_de2kk_pca	WT	1	not_docked	16.37	1	1.0	0	3
+P2	control_scr_rev	c170_p2_rev_pca	WT	1	control_no_motif	10.65	3			4
+P2	control_scr_rev	c170_p2_scr3_pca	WT	1	control_no_motif	13.28	1			4
+P2	control_scr_rev	c170_p2_rev_pca_2	WT	1	control_no_motif	14.05	3			4
+P2	control_scr_rev	c170_p2_scr2_pca	WT	1	control_no_motif	15.44	4			4
+P2	control_scr_rev	c170_p2_scr1_pca	WT	1	control_no_motif	16.97	1			4
+P3	P1tag_WT	c170_xm1_p3sock_p1tag_pca	WT	1	not_docked	17.29	1	1.0	0	4
+P3	P1tag_WT	c170_xm1_p3sock_p1tag_mca	WT	0	not_docked	17.97	1	1.0	0	4
+P1	P3tag	c170_xm2_p1sock_p3tag_pca	WT	1	docked	5.06	115	114.9	113	4
+P1	P3tag	c170_xm2_p1sock_p3tag_mca	WT	0	not_docked	13.64	115	114.9	113	4
+P1	P3tag	c170_xm2_p3tag_cutfe_pca	WT	1	not_docked	16.25	1	1.0	0	2
+P2	P3tag	c170_xm3_p2sock_p3tag_pca	WT	1	docked	2.81	115	114.9	113	4
+P2	P3tag	c170_xm3_p2sock_p3tag_mca	WT	0	docked	3.63	115	114.9	113	4
+P1	P2_DAFE_scaffold	c170_xs1_p1sock_p2tag_pca	WT	1	not_docked	13.87	1	1.0	0	3
+P1	P2_DAFE_scaffold	c170_xs1_p1sock_p2tag_mca	WT	0	not_docked	16.78	1	1.0	0	3
+P2	P1tag_WT	c170_xs2_p2sock_p1tag_pca	WT	1	docked	2.18	1	1.0	0	4
+P2	P1tag_WT	c170_xs2_p2sock_p1tag_mca	WT	0	docked	2.64	1	1.0	0	4
+P2	P2_DRFE_scaffold	c170_p2_drfe_wp190973958_pca	WT	1	docked	2.51	1	1.0	0	0
+P2	P2_DRFE_scaffold	c170_p2_drfe_r15a_pca	WT	1	docked	2.57	2	2.0	1	0
+P2	P2_DRFE_scaffold	c170_p2_drfe_r15g_pca	WT	1	docked	2.78	1	1.0	0	4
+P2	P2_DRFE_scaffold	c170_p2_drfe_wp190973958_mca	WT	0	docked	2.98	1	1.0	0	0
+P3	control_mutant	c170_p3_if2aa_pca	WT	1	not_docked	11.55	29	25.9	13	4
+P3	control_mutant	c170_p3_de2kk_pca	WT	1	not_docked	19.02	28	28.0	27	4
+P3	control_scr_rev	c170_p3_scr3_pca	WT	1	control_no_motif	18.71	4			4
+P3	control_scr_rev	c170_p3_scr1_pca	WT	1	control_no_motif	18.96	7			4
+P3	control_scr_rev	c170_p3_rev_pca	WT	1	control_no_motif	19.60	3			4
+P3	control_scr_rev	c170_p3_scr2_pca	WT	1	control_no_motif	20.01	5			2
+P1	P2_DRFE_scaffold	c170_xs3_p1ntrim_drfetag_pca	NTRIM	1	not_docked	17.96	1	1.0	0	0
+P1	P2_DRFE_scaffold	c170_p1jr_drfetag_pca	WT	1	not_docked	18.05	1	1.0	0	0
+P1	P1tag_other_native	c170_p1jr_wp106890007_1_pca	WT	1	not_docked	17.11	2	1.7	0	4
+P1	P1tag_other_native	c170_p1jr_wp106891365_1_pca	WT	1	not_docked	19.45	2	1.7	0	4
+P1	P1tag_other_native	c170_p1jr_wp170113253_1_pca	WT	1	not_docked	20.23	2	1.7	0	4
