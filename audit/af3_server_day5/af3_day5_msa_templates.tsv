@@ -1,0 +1,21 @@
+job	day	socket_unpaired_msa_seqs	tag_unpaired_msa_seqs	socket_templates	socket_template_ids	tag_templates	tag_template_ids
+c170_p1jr_drfetag_pca	day5	178	1	4	3pg0,6ype,3qcw,3qcw	0	
+c170_p1jr_wp170113253_1_pca	day5	178	2	4	3pg0,6ype,3qcw,3qcw	4	2kcp,7bwc,2vtu,2lxf
+c170_p1jr_wp106890007_1_pca	day5	178	2	4	3pg0,6ype,3qcw,3qcw	4	6tji,7awy,7awy,7awy
+c170_p1jr_wp106891365_1_pca	day5	178	2	4	3pg0,6ype,3qcw,3qcw	4	4k6l,6fsp,1xq1,5xb8
+c170_xm2_p3tag_cutfe_pca	day5	178	1	4	3pg0,6ype,3qcw,3qcw	2	3ufb,4k6l
+c170_xm2_p1sock_p3tag_pca	day1	178	115	4	3pg0,6ype,3qcw,3qcw	4	6bx3,2xom,3zkg,1crl
+c170_xm2_p1sock_p3tag_mca	day1	178	115	4	3pg0,6ype,3qcw,3qcw	4	6bx3,2xom,3zkg,1crl
+c170_nat_p1_wt20_pca	day2	178	1	4	3pg0,6ype,3qcw,3qcw	4	6sa5,6sa5,3d5y,2hgs
+c170_nat_p1_wt20_mca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	4	6sa5,6sa5,3d5y,2hgs
+c170_xs1_p1sock_p2tag_pca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	3	1jr7,6zu5,5vis
+c170_xs1_p1sock_p2tag_mca	day2	178	1	4	3pg0,6ype,3qcw,3qcw	3	1jr7,6zu5,5vis
+c170_xs3_p1ntrim_drfetag_pca	day3	169	1	4	3pg0,6ype,3qcw,3qcw	0	
+c170_nat_p1_wt30_pca	day3	178	2011	4	3pg0,6ype,3qcw,3qcw	4	2azn,4csg,4dhi,2ify
+c170_p1_rev_pca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	4	1lxy,1lxy,2g3a,6e0k
+c170_p1_scr1_pca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	4	5tzb,5tzb,1itp,1zxh
+c170_p1_scr2_pca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	4	6da1,4wgf,7a0h,4x43
+c170_p1_scr3_pca	day1	178	11	4	3pg0,6ype,3qcw,3qcw	2	5fsb,6s2x
+c170_p1_if2aa_pca	day1	178	1	4	3pg0,6ype,3qcw,3qcw	4	6sa5,6sa5,3s6u,3d61
+c170_p1_de2kk_pca	day2	178	4	4	3pg0,6ype,3qcw,3qcw	4	6sa5,6sa5,2oar,3doa
+c170_p2_drfe_wp190973958_pca	day2	191	1	4	5vta,1y43,7mjr,7mjr	0	

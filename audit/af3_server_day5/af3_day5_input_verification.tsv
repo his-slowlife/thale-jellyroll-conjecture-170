@@ -1,0 +1,7 @@
+job	request_name	in_day5_design	request_matches_design	seed	n_models	socket_len	socket_identical_to_XM2_socket	tag_seq	tag_len	ions	models_match_request	strict_IF_D_FE_start	relaxed_motif_start	motif_ends_at_c_terminus
+c170_p1jr_drfetag_pca	C170_P1JR_DRFEtag_pCa	True	True	691131008	5	201	True	PVQLEVGSPPIFHDRFEADD	20	CAx1	5/5	11	11	False
+c170_p1jr_wp106890007_1_pca	C170_P1JR_WP106890007_1_pCa	True	True	1131476467	5	201	True	DVFVDIDSHRLYALFADGFE	20	CAx1	5/5	not found	14	True
+c170_p1jr_wp106891365_1_pca	C170_P1JR_WP106891365_1_pCa	True	True	1501807649	5	201	True	HTPRVPAVPLPDAVFRDGFE	20	CAx1	5/5	not found	14	True
+c170_p1jr_wp170113253_1_pca	C170_P1JR_WP170113253_1_pCa	True	True	772074877	5	201	True	AETGLGDVRVSSRIFADGFE	20	CAx1	5/5	14	14	True
+c170_xm2_p3tag_cutfe_pca	C170_XM2_P3tag_cutFE_pCa	True	True	1479194094	5	201	True	LVPNDSIFSDGFE	13	CAx1	5/5	7	7	True
+c170_p1jr_wp106892599_1_pca	c170_p1jr_wp106892599_1_pca	True	absent from archive			201		VDTVDLLAPSTASVFGDGFE	20					
