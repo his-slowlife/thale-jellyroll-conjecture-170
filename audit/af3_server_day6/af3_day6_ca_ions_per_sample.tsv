@@ -1,0 +1,271 @@
+job	day	block	sample	ion_index	ion_chain	site	ca_plddt	ligands_socket	ligands_tag
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	0	0	C	dockerin_loop2_WP259-270	98.67	240:S:O:2.25;234:D:OD1:2.27;236:N:OD1:2.32;245:D:OD2:2.36;238:D:OD1:2.38;245:D:OD1:2.48	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	0	1	D	dockerin_loop1_WP227-238	98.36	202:D:OD1:2.21;208:T:O:2.26;204:N:OD1:2.35;213:D:OD1:2.39;206:S:OG:2.49;213:D:OD2:2.55	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	0	2	E	socket_site	97.17	28:Q:O:2.30;186:D:OD1:2.34;31:C:O:2.38;186:D:OD2:2.98	11:G:O:2.38;13:E:OE2:2.47;13:E:OE1:2.98
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	1	0	C	dockerin_loop2_WP259-270	98.77	240:S:O:2.22;234:D:OD1:2.29;236:N:OD1:2.32;245:D:OD2:2.36;238:D:OD1:2.41;245:D:OD1:2.45	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	1	1	D	dockerin_loop1_WP227-238	98.46	202:D:OD1:2.19;208:T:O:2.27;204:N:OD1:2.36;213:D:OD1:2.39;206:S:OG:2.47;213:D:OD2:2.54	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	1	2	E	socket_site	97.37	28:Q:O:2.28;186:D:OD1:2.35;31:C:O:2.38;186:D:OD2:2.95	11:G:O:2.36;13:E:OE2:2.50;13:E:OE1:2.96
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	2	0	C	dockerin_loop2_WP259-270	98.67	240:S:O:2.23;234:D:OD1:2.28;236:N:OD1:2.35;245:D:OD2:2.38;238:D:OD1:2.39;245:D:OD1:2.43	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	2	1	D	dockerin_loop1_WP227-238	98.26	202:D:OD1:2.19;208:T:O:2.24;204:N:OD1:2.37;213:D:OD1:2.39;206:S:OG:2.46;213:D:OD2:2.54	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	2	2	E	socket_site	96.17	28:Q:O:2.34;186:D:OD1:2.39;31:C:O:2.41;186:D:OD2:3.05	11:G:O:2.37;13:E:OE2:2.51;13:E:OE1:3.10
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	3	0	C	dockerin_loop2_WP259-270	98.67	240:S:O:2.23;234:D:OD1:2.27;236:N:OD1:2.33;245:D:OD2:2.34;238:D:OD1:2.37;245:D:OD1:2.47	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	3	1	D	dockerin_loop1_WP227-238	98.26	202:D:OD1:2.17;208:T:O:2.27;204:N:OD1:2.35;213:D:OD1:2.38;206:S:OG:2.51;213:D:OD2:2.54	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	3	2	E	socket_site	96.77	186:D:OD1:2.31;28:Q:O:2.31;31:C:O:2.39;186:D:OD2:2.96	13:E:OE2:2.30;11:G:O:2.40;13:E:OE1:3.01
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	4	0	C	dockerin_loop2_WP259-270	98.77	240:S:O:2.23;234:D:OD1:2.26;236:N:OD1:2.30;245:D:OD2:2.33;238:D:OD1:2.41;245:D:OD1:2.49	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	4	1	D	dockerin_loop1_WP227-238	98.26	202:D:OD1:2.22;208:T:O:2.26;204:N:OD1:2.35;213:D:OD1:2.39;206:S:OG:2.49;213:D:OD2:2.53	
+c170_d6_p1full_xm2_3ca	day6	A_P1_full_dockerin	4	2	E	socket_site	97.17	28:Q:O:2.31;186:D:OD1:2.35;31:C:O:2.38;186:D:OD2:2.99	13:E:OE2:2.32;11:G:O:2.39;13:E:OE1:3.13
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	0	0	C	dockerin_loop2_WP259-270	98.72	240:S:O:2.23;234:D:OD1:2.24;236:N:OD1:2.32;245:D:OD2:2.36;238:D:OD1:2.42;245:D:OD1:2.46	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	0	1	D	dockerin_loop1_WP227-238	97.88	202:D:OD1:2.22;208:T:O:2.26;204:N:OD1:2.34;213:D:OD1:2.37;206:S:OG:2.51;213:D:OD2:2.53	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	0	2	E	socket_site	81.25	186:D:OD1:2.27;28:Q:O:2.28;31:C:O:2.43;186:D:OD2:2.86	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	1	0	C	dockerin_loop2_WP259-270	98.82	240:S:O:2.22;234:D:OD1:2.24;236:N:OD1:2.30;245:D:OD2:2.34;238:D:OD1:2.40;245:D:OD1:2.46	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	1	1	D	dockerin_loop1_WP227-238	97.45	202:D:OD1:2.20;208:T:O:2.26;204:N:OD1:2.33;213:D:OD1:2.35;206:S:OG:2.49;213:D:OD2:2.50	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	1	2	E	socket_site	81.68	28:Q:O:2.26;186:D:OD1:2.27;31:C:O:2.37;186:D:OD2:2.91	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	2	0	C	dockerin_loop2_WP259-270	98.82	240:S:O:2.21;234:D:OD1:2.28;236:N:OD1:2.31;245:D:OD2:2.34;238:D:OD1:2.42;245:D:OD1:2.47	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	2	1	D	dockerin_loop1_WP227-238	97.78	202:D:OD1:2.19;208:T:O:2.25;204:N:OD1:2.34;213:D:OD1:2.37;206:S:OG:2.51;213:D:OD2:2.52	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	2	2	E	socket_site	81.15	28:Q:O:2.30;186:D:OD1:2.32;31:C:O:2.41;186:D:OD2:2.88	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	3	0	C	dockerin_loop2_WP259-270	98.82	240:S:O:2.22;234:D:OD1:2.27;236:N:OD1:2.33;245:D:OD2:2.35;238:D:OD1:2.41;245:D:OD1:2.44	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	3	1	D	dockerin_loop1_WP227-238	97.78	202:D:OD1:2.19;208:T:O:2.25;204:N:OD1:2.34;213:D:OD1:2.36;206:S:OG:2.48;213:D:OD2:2.49	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	3	2	E	socket_site	81.75	28:Q:O:2.25;186:D:OD1:2.26;31:C:O:2.35;186:D:OD2:2.87	2:Q:OE1:2.97
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	4	0	C	dockerin_loop2_WP259-270	98.72	240:S:O:2.23;234:D:OD1:2.25;245:D:OD2:2.33;236:N:OD1:2.34;238:D:OD1:2.37;245:D:OD1:2.44	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	4	1	D	dockerin_loop1_WP227-238	98.08	202:D:OD1:2.16;208:T:O:2.26;204:N:OD1:2.33;213:D:OD1:2.35;206:S:OG:2.49;213:D:OD2:2.51	
+c170_d6_p1full_wt20_3ca	day6	A_P1_full_dockerin	4	2	E	socket_site	82.45	186:D:OD1:2.16;28:Q:O:2.25;31:C:O:2.30;186:D:OD2:2.74	11:D:OD2:1.94
+c170_d6_p1full_xm2_1ca	day6	A_P1_full_dockerin	0	0	C	dockerin_loop2_WP259-270	87.40	234:D:OD1:2.20;240:S:O:2.29;238:D:OD1:2.39;236:N:OD1:2.40;245:D:OD2:2.48;245:D:OD1:2.50	
+c170_d6_p1full_xm2_1ca	day6	A_P1_full_dockerin	1	0	C	dockerin_loop2_WP259-270	84.30	234:D:OD1:2.18;240:S:O:2.31;238:D:OD1:2.39;236:N:OD1:2.41;245:D:OD2:2.48;245:D:OD1:2.52	
+c170_d6_p1full_xm2_1ca	day6	A_P1_full_dockerin	2	0	C	dockerin_loop2_WP259-270	82.40	240:S:O:2.26;234:D:OD1:2.27;238:D:OD1:2.38;236:N:OD1:2.41;245:D:OD2:2.49;245:D:OD1:2.56	
+c170_d6_p1full_xm2_1ca	day6	A_P1_full_dockerin	3	0	C	dockerin_loop2_WP259-270	81.60	234:D:OD1:2.25;240:S:O:2.27;236:N:OD1:2.33;238:D:OD1:2.38;245:D:OD1:2.45;245:D:OD2:2.50	
+c170_d6_p1full_xm2_1ca	day6	A_P1_full_dockerin	4	0	C	dockerin_loop2_WP259-270	81.70	234:D:OD1:2.20;240:S:O:2.30;238:D:OD1:2.36;236:N:OD1:2.37;245:D:OD2:2.48;245:D:OD1:2.50	
+c170_d6_p1full_wt20_1ca	day6	A_P1_full_dockerin	0	0	C	dockerin_loop2_WP259-270	93.90	240:S:O:2.29;234:D:OD1:2.32;236:N:OD1:2.34;245:D:OD2:2.38;238:D:OD1:2.41;245:D:OD1:2.42	
+c170_d6_p1full_wt20_1ca	day6	A_P1_full_dockerin	1	0	C	dockerin_loop1_WP227-238	95.00	202:D:OD1:2.13;208:T:O:2.30;204:N:OD1:2.37;213:D:OD1:2.40;206:S:OG:2.57;213:D:OD2:2.65	
+c170_d6_p1full_wt20_1ca	day6	A_P1_full_dockerin	2	0	C	dockerin_loop1_WP227-238	94.60	202:D:OD1:2.11;208:T:O:2.25;204:N:OD1:2.34;213:D:OD1:2.35;206:S:OG:2.50;213:D:OD2:2.60	
+c170_d6_p1full_wt20_1ca	day6	A_P1_full_dockerin	3	0	C	dockerin_loop1_WP227-238	93.80	202:D:OD1:2.09;208:T:O:2.27;213:D:OD1:2.35;204:N:OD1:2.37;206:S:OG:2.56;213:D:OD2:2.61	
+c170_d6_p1full_wt20_1ca	day6	A_P1_full_dockerin	4	0	C	dockerin_loop2_WP259-270	94.10	240:S:O:2.26;234:D:OD1:2.26;236:N:OD1:2.30;245:D:OD2:2.36;238:D:OD1:2.43;245:D:OD1:2.43	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	0	0	B	dockerin_loop2_WP259-270	97.97	240:S:O:2.22;234:D:OD1:2.28;236:N:OD1:2.29;245:D:OD2:2.38;238:D:OD1:2.40;245:D:OD1:2.48	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	0	1	C	dockerin_loop1_WP227-238	97.47	202:D:OD1:2.17;208:T:O:2.28;204:N:OD1:2.34;213:D:OD1:2.40;206:S:OG:2.43;213:D:OD2:2.53	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	0	2	D	socket_site	88.25	186:D:OD1:2.29;28:Q:O:2.30;31:C:O:2.41;186:D:OD2:3.04	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	1	0	B	dockerin_loop2_WP259-270	97.97	240:S:O:2.22;234:D:OD1:2.28;245:D:OD2:2.32;236:N:OD1:2.34;238:D:OD1:2.38;245:D:OD1:2.47	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	1	1	C	dockerin_loop1_WP227-238	97.37	202:D:OD1:2.20;208:T:O:2.27;204:N:OD1:2.33;213:D:OD1:2.41;206:S:OG:2.46;213:D:OD2:2.53	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	1	2	D	socket_site	88.55	186:D:OD1:2.30;28:Q:O:2.37;31:C:O:2.46;186:D:OD2:3.00	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	2	0	B	dockerin_loop2_WP259-270	97.97	240:S:O:2.23;234:D:OD1:2.30;236:N:OD1:2.31;245:D:OD2:2.38;238:D:OD1:2.39;245:D:OD1:2.50	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	2	1	C	dockerin_loop1_WP227-238	97.37	202:D:OD1:2.19;208:T:O:2.29;204:N:OD1:2.36;213:D:OD1:2.41;206:S:OG:2.45;213:D:OD2:2.54	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	2	2	D	socket_site	88.07	186:D:OD1:2.30;28:Q:O:2.34;31:C:O:2.44;186:D:OD2:3.02	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	3	0	B	dockerin_loop2_WP259-270	97.97	240:S:O:2.22;234:D:OD1:2.27;236:N:OD1:2.33;245:D:OD2:2.35;238:D:OD1:2.40;245:D:OD1:2.47	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	3	1	C	dockerin_loop1_WP227-238	97.47	202:D:OD1:2.20;208:T:O:2.26;204:N:OD1:2.35;213:D:OD1:2.40;206:S:OG:2.46;213:D:OD2:2.53	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	3	2	D	socket_site	88.05	186:D:OD1:2.29;28:Q:O:2.33;31:C:O:2.43;186:D:OD2:3.07	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	4	0	B	dockerin_loop2_WP259-270	97.87	240:S:O:2.22;234:D:OD1:2.28;236:N:OD1:2.32;245:D:OD2:2.36;238:D:OD1:2.38;245:D:OD1:2.50	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	4	1	C	dockerin_loop1_WP227-238	97.37	202:D:OD1:2.20;208:T:O:2.28;204:N:OD1:2.34;213:D:OD1:2.39;206:S:OG:2.46;213:D:OD2:2.54	
+c170_d6_p1full_apo_3ca	day6	A_P1_full_dockerin	4	2	D	socket_site	87.45	186:D:OD1:2.29;28:Q:O:2.38;31:C:O:2.47;186:D:OD2:3.04	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	0	0	C	dockerin_loop2_WP259-270	98.62	240:S:O:2.23;234:D:OD1:2.27;236:N:OD1:2.30;245:D:OD2:2.36;238:D:OD1:2.40;245:D:OD1:2.45	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	0	1	D	dockerin_loop1_WP227-238	96.88	202:D:OD1:2.18;208:T:O:2.26;204:N:OD1:2.34;213:D:OD1:2.36;206:S:OG:2.47;213:D:OD2:2.52	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	0	2	E	alternative_site	82.75	47:P:O:2.16;168:D:O:2.45;45:N:O:2.60;168:D:OD1:2.67	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	1	0	C	dockerin_loop2_WP259-270	98.52	240:S:O:2.21;234:D:OD1:2.29;236:N:OD1:2.33;245:D:OD2:2.37;238:D:OD1:2.39;245:D:OD1:2.47	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	1	1	D	dockerin_loop1_WP227-238	97.18	202:D:OD1:2.20;208:T:O:2.27;204:N:OD1:2.34;213:D:OD1:2.39;206:S:OG:2.47;213:D:OD2:2.53	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	1	2	E	socket_site	78.55	186:D:OD1:2.32;28:Q:O:2.37;31:C:O:2.38;186:D:OD2:3.00	12:D:OD1:2.98;12:D:OD2:3.05
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	2	0	C	dockerin_loop2_WP259-270	98.62	240:S:O:2.21;234:D:OD1:2.26;236:N:OD1:2.27;245:D:OD2:2.34;238:D:OD1:2.37;245:D:OD1:2.45	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	2	1	D	dockerin_loop1_WP227-238	97.28	202:D:OD1:2.19;208:T:O:2.25;204:N:OD1:2.32;213:D:OD1:2.36;206:S:OG:2.46;213:D:OD2:2.48	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	2	2	E	socket_site	79.45	186:D:OD1:2.30;28:Q:O:2.33;31:C:O:2.39;186:D:OD2:2.99	12:D:OD1:2.14
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	3	0	C	dockerin_loop2_WP259-270	98.62	240:S:O:2.20;234:D:OD1:2.30;236:N:OD1:2.32;238:D:OD1:2.38;245:D:OD2:2.39;245:D:OD1:2.48	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	3	1	D	dockerin_loop1_WP227-238	97.28	202:D:OD1:2.16;208:T:O:2.27;204:N:OD1:2.33;213:D:OD1:2.37;206:S:OG:2.47;213:D:OD2:2.54	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	3	2	E	socket_site	78.95	186:D:OD1:2.23;28:Q:O:2.37;31:C:O:2.39;186:D:OD2:2.94	12:D:OD2:2.56;12:D:OD1:2.64
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	4	0	C	dockerin_loop2_WP259-270	98.62	240:S:O:2.20;234:D:OD1:2.27;236:N:OD1:2.29;245:D:OD2:2.36;238:D:OD1:2.39;245:D:OD1:2.47	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	4	1	D	dockerin_loop1_WP227-238	96.78	202:D:OD1:2.19;208:T:O:2.28;204:N:OD1:2.34;213:D:OD1:2.35;206:S:OG:2.51;213:D:OD2:2.53	
+c170_d6_p1full_wt20rev_3ca	day6	A_P1_full_dockerin	4	2	E	socket_site	77.25	186:D:OD1:2.30;28:Q:O:2.32;31:C:O:2.40;186:D:OD2:2.89	4:D:N:2.98
+c170_d6_p1jr_xm2_nexttofe25_pca	day6	B_XM2_tail_MSA	0	0	C	socket_site	76.81	28:Q:O:2.19;31:C:O:2.41;186:D:OD1:2.44;186:D:OD2:2.63	25:E:O:2.22
+c170_d6_p1jr_xm2_nexttofe25_pca	day6	B_XM2_tail_MSA	1	0	C	socket_site	75.61	31:C:O:2.37;28:Q:O:2.42;186:D:OD1:2.46;28:Q:OE1:2.70;186:D:OD2:2.73	25:E:O:2.57
+c170_d6_p1jr_xm2_nexttofe25_pca	day6	B_XM2_tail_MSA	2	0	C	socket_site	75.01	31:C:O:2.34;28:Q:O:2.41;186:D:OD1:2.50;28:Q:OE1:2.59;186:D:OD2:2.69	25:E:O:2.74
+c170_d6_p1jr_xm2_nexttofe25_pca	day6	B_XM2_tail_MSA	3	0	C	socket_site	74.61	28:Q:O:2.27;31:C:O:2.40;186:D:OD1:2.47;186:D:OD2:2.74;28:Q:OE1:2.96	24:F:O:2.84
+c170_d6_p1jr_xm2_nexttofe25_pca	day6	B_XM2_tail_MSA	4	0	C	socket_site	72.01	28:Q:O:2.30;31:C:O:2.38;186:D:OD1:2.45;186:D:OD2:2.75;28:Q:OE1:3.00	
+c170_d6_p1jr_xm2_tailgs_pca	day6	B_XM2_tail_MSA	0	0	C	near_alternative_D44_T46	77.44	46:T:OG1:1.98;44:D:OD2:2.36	9:S:OG:2.79
+c170_d6_p1jr_xm2_tailgs_pca	day6	B_XM2_tail_MSA	1	0	C	near_alternative_D44_T46	68.84	46:T:OG1:1.63;44:D:OD2:2.03;44:D:OD1:2.69	9:S:OG:2.05
+c170_d6_p1jr_xm2_tailgs_pca	day6	B_XM2_tail_MSA	2	0	C	alternative_site	86.64	47:P:O:2.07;45:N:O:2.28;168:D:O:2.56;168:D:OD1:3.04	
+c170_d6_p1jr_xm2_tailgs_pca	day6	B_XM2_tail_MSA	3	0	C	near_alternative_D44_T46	48.24	46:T:O:2.05	
+c170_d6_p1jr_xm2_tailgs_pca	day6	B_XM2_tail_MSA	4	0	C	alternative_site	81.84	47:P:O:2.08;45:N:O:2.47;168:D:O:2.58;168:D:OD1:2.79	
+c170_d6_p1jr_p1wt20_p3tail_pca	day6	B_XM2_tail_MSA	0	0	C	socket_site	81.62	28:Q:O:2.22;31:C:O:2.29;186:D:OD1:2.42;186:D:OD2:2.85;28:Q:OE1:3.14	20:E:OE2:2.34;18:G:O:2.43
+c170_d6_p1jr_p1wt20_p3tail_pca	day6	B_XM2_tail_MSA	1	0	C	socket_site	82.72	28:Q:O:2.24;31:C:O:2.35;186:D:OD1:2.39;186:D:OD2:2.91	20:E:OE2:2.31;18:G:O:2.41
+c170_d6_p1jr_p1wt20_p3tail_pca	day6	B_XM2_tail_MSA	2	0	C	socket_site	81.82	28:Q:O:2.25;31:C:O:2.38;186:D:OD1:2.45;186:D:OD2:2.83	20:E:OE2:2.33;18:G:O:2.51
+c170_d6_p1jr_p1wt20_p3tail_pca	day6	B_XM2_tail_MSA	3	0	C	socket_site	81.12	28:Q:O:2.22;31:C:O:2.39;186:D:OD1:2.40;186:D:OD2:2.83	20:E:OE2:2.19;18:G:O:2.48
+c170_d6_p1jr_p1wt20_p3tail_pca	day6	B_XM2_tail_MSA	4	0	C	socket_site	76.72	31:C:O:2.41;186:D:OD1:2.45;28:Q:O:2.47;186:D:OD2:2.83;28:Q:OE1:2.86	20:E:OE2:2.29;18:G:O:2.51
+c170_d6_p1jr_xm2_tailrev_pca	day6	B_XM2_tail_MSA	0	0	C	alternative_site	85.91	47:P:O:2.21;168:D:O:2.26;45:N:O:2.33;168:D:OD1:2.66	
+c170_d6_p1jr_xm2_tailrev_pca	day6	B_XM2_tail_MSA	1	0	C	alternative_site	84.91	47:P:O:2.20;168:D:O:2.36;45:N:O:2.56;168:D:OD1:2.67	
+c170_d6_p1jr_xm2_tailrev_pca	day6	B_XM2_tail_MSA	2	0	C	alternative_site	83.01	47:P:O:2.14;45:N:O:2.26;168:D:O:2.31;168:D:OD1:2.77	
+c170_d6_p1jr_xm2_tailrev_pca	day6	B_XM2_tail_MSA	3	0	C	alternative_site	80.51	47:P:O:2.24;168:D:O:2.34;45:N:O:2.39;168:D:OD1:2.69	
+c170_d6_p1jr_xm2_tailrev_pca	day6	B_XM2_tail_MSA	4	0	C	alternative_site	81.81	47:P:O:2.17;168:D:O:2.33;45:N:O:2.34;168:D:OD1:2.70	
+c170_d6_p1jr_xm2_tow20_pca	day6	B_XM2_tail_MSA	0	0	C	socket_site	91.99	28:Q:O:2.27;31:C:O:2.30;186:D:OD1:2.42;186:D:OD2:2.85	13:E:OE2:2.34;11:G:O:2.53
+c170_d6_p1jr_xm2_tow20_pca	day6	B_XM2_tail_MSA	1	0	C	socket_site	90.69	28:Q:O:2.26;31:C:O:2.36;186:D:OD1:2.45;186:D:OD2:2.84	13:E:OE2:2.26;11:G:O:2.49
+c170_d6_p1jr_xm2_tow20_pca	day6	B_XM2_tail_MSA	2	0	C	socket_site	90.19	28:Q:O:2.24;31:C:O:2.29;186:D:OD1:2.46;186:D:OD2:2.84	13:E:OE2:2.37;11:G:O:2.49
+c170_d6_p1jr_xm2_tow20_pca	day6	B_XM2_tail_MSA	3	0	C	socket_site	87.59	28:Q:O:2.26;31:C:O:2.32;186:D:OD1:2.43;186:D:OD2:2.88	13:E:OE2:2.46;11:G:O:2.51
+c170_d6_p1jr_xm2_tow20_pca	day6	B_XM2_tail_MSA	4	0	C	socket_site	86.39	31:C:O:2.32;186:D:OD1:2.40;28:Q:O:2.50;28:Q:OE1:2.86;186:D:OD2:2.87	13:E:OE2:2.31;11:G:O:2.52
+c170_d6_p1jr_xm2cutfe_ngs25_pca	day6	B_XM2_tail_MSA	0	0	C	socket_site	93.44	31:C:O:2.38;186:D:OD1:2.41;28:Q:O:2.49;28:Q:OE1:2.76;186:D:OD2:2.81	25:E:O:2.85;24:F:O:2.89
+c170_d6_p1jr_xm2cutfe_ngs25_pca	day6	B_XM2_tail_MSA	1	0	C	socket_site	93.74	186:D:OD1:2.41;31:C:O:2.48;28:Q:O:2.49;186:D:OD2:2.82;28:Q:OE1:2.88	24:F:O:2.89;25:E:O:3.15
+c170_d6_p1jr_xm2cutfe_ngs25_pca	day6	B_XM2_tail_MSA	2	0	C	socket_site	93.44	31:C:O:2.43;186:D:OD1:2.44;28:Q:O:2.45;28:Q:OE1:2.77;186:D:OD2:2.81	25:E:O:2.74;24:F:O:3.09
+c170_d6_p1jr_xm2cutfe_ngs25_pca	day6	B_XM2_tail_MSA	3	0	C	socket_site	93.54	31:C:O:2.40;28:Q:O:2.43;186:D:OD1:2.45;28:Q:OE1:2.67;186:D:OD2:2.75	24:F:O:2.80;25:E:O:3.06
+c170_d6_p1jr_xm2cutfe_ngs25_pca	day6	B_XM2_tail_MSA	4	0	C	socket_site	93.24	31:C:O:2.36;186:D:OD1:2.43;28:Q:O:2.44;186:D:OD2:2.79;28:Q:NE2:2.87	25:E:OXT:2.80;24:F:O:2.96
+c170_d6_p2_dafe_d10p_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	97.90	33:C:O:2.25;30:G:O:2.36;184:D:OD1:2.39;184:D:OD2:2.68	15:A:O:2.47
+c170_d6_p2_dafe_d10p_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	97.90	33:C:O:2.32;30:G:O:2.35;184:D:OD1:2.39;184:D:OD2:2.69	15:A:O:2.42;17:E:OE2:2.95
+c170_d6_p2_dafe_d10p_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	97.90	33:C:O:2.27;30:G:O:2.30;184:D:OD1:2.35;184:D:OD2:2.68	15:A:O:2.44
+c170_d6_p2_dafe_d10p_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	97.60	33:C:O:2.28;30:G:O:2.29;184:D:OD1:2.38;184:D:OD2:2.66	15:A:O:2.47
+c170_d6_p2_dafe_d10p_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	97.40	33:C:O:2.27;30:G:O:2.34;184:D:OD1:2.40;184:D:OD2:2.67	15:A:O:2.50;17:E:OE2:2.89
+c170_d6_p2_dafe_q20d_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	97.46	33:C:O:2.30;184:D:OD1:2.35;30:G:O:2.37;184:D:OD2:2.74	15:A:O:2.45;17:E:OE2:2.63;17:E:OE1:3.18
+c170_d6_p2_dafe_q20d_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	97.66	33:C:O:2.29;30:G:O:2.35;184:D:OD1:2.36;184:D:OD2:2.71	17:E:OE2:2.41;15:A:O:2.54
+c170_d6_p2_dafe_q20d_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	96.86	33:C:O:2.31;184:D:OD1:2.36;30:G:O:2.40;184:D:OD2:2.74	15:A:O:2.45;17:E:OE2:2.46
+c170_d6_p2_dafe_q20d_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	97.36	33:C:O:2.30;30:G:O:2.33;184:D:OD1:2.37;184:D:OD2:2.71	17:E:OE2:2.40;15:A:O:2.41
+c170_d6_p2_dafe_q20d_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	96.86	33:C:O:2.35;184:D:OD1:2.38;30:G:O:2.39;184:D:OD2:2.73	17:E:OE1:2.44;15:A:O:2.51
+c170_d6_p2_drfea_d20q_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	95.81	33:C:O:2.26;30:G:O:2.36;184:D:OD1:2.38;184:D:OD2:2.67	15:A:O:2.52;17:E:OE2:2.58
+c170_d6_p2_drfea_d20q_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	96.21	33:C:O:2.23;30:G:O:2.41;184:D:OD1:2.42;184:D:OD2:2.67	15:A:O:2.45;17:E:OE2:2.47
+c170_d6_p2_drfea_d20q_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	96.21	33:C:O:2.26;184:D:OD1:2.34;30:G:O:2.37;184:D:OD2:2.63	15:A:O:2.48
+c170_d6_p2_drfea_d20q_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	95.61	33:C:O:2.28;30:G:O:2.31;184:D:OD1:2.33;184:D:OD2:2.70	15:A:O:2.53
+c170_d6_p2_drfea_d20q_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	95.81	33:C:O:2.28;184:D:OD1:2.33;30:G:O:2.33;184:D:OD2:2.59	17:E:OE2:2.38;15:A:O:2.59
+c170_d6_p2_drfea_p10d_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	96.59	33:C:O:2.31;30:G:O:2.35;184:D:OD1:2.36;184:D:OD2:2.61	17:E:OE2:2.16;15:A:O:2.64
+c170_d6_p2_drfea_p10d_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	96.79	33:C:O:2.25;30:G:O:2.29;184:D:OD1:2.33;184:D:OD2:2.68	15:A:O:2.43;17:E:OE2:2.57
+c170_d6_p2_drfea_p10d_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	97.09	33:C:O:2.32;30:G:O:2.32;184:D:OD1:2.35;184:D:OD2:2.67	15:A:O:2.41;17:E:OE2:2.61
+c170_d6_p2_drfea_p10d_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	95.89	33:C:O:2.28;184:D:OD1:2.34;30:G:O:2.35;184:D:OD2:2.70	17:E:OE2:2.28;15:A:O:2.49
+c170_d6_p2_drfea_p10d_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	95.89	33:C:O:2.23;30:G:O:2.30;184:D:OD1:2.37;184:D:OD2:2.64	15:A:O:2.41;17:E:OE2:2.63
+c170_d6_p2_dafe_n9swap_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	96.91	33:C:O:2.19;30:G:O:2.36;184:D:OD1:2.40;184:D:OD2:2.73	15:A:O:2.50;17:E:OE2:2.68
+c170_d6_p2_dafe_n9swap_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	96.81	33:C:O:2.23;184:D:OD1:2.34;30:G:O:2.39;184:D:OD2:2.69	15:A:O:2.39;17:E:OE2:2.51
+c170_d6_p2_dafe_n9swap_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	96.91	33:C:O:2.25;184:D:OD1:2.35;30:G:O:2.36;184:D:OD2:2.65	15:A:O:2.51;17:E:OE2:2.69
+c170_d6_p2_dafe_n9swap_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	97.31	33:C:O:2.26;184:D:OD1:2.35;30:G:O:2.37;184:D:OD2:2.68	15:A:O:2.49
+c170_d6_p2_dafe_n9swap_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	96.21	33:C:O:2.27;30:G:O:2.31;184:D:OD1:2.43;184:D:OD2:2.68	15:A:O:2.45;17:E:OE2:2.83
+c170_d6_p2_drfea_n9swap_pca	day6	C_P2_flank_epistasis	0	0	C	socket_site	97.15	33:C:O:2.29;30:G:O:2.36;184:D:OD1:2.39;184:D:OD2:2.71	15:A:O:2.52;17:E:OE1:2.65
+c170_d6_p2_drfea_n9swap_pca	day6	C_P2_flank_epistasis	1	0	C	socket_site	97.15	33:C:O:2.30;30:G:O:2.32;184:D:OD1:2.38;184:D:OD2:2.67	17:E:OE2:2.44;15:A:O:2.48
+c170_d6_p2_drfea_n9swap_pca	day6	C_P2_flank_epistasis	2	0	C	socket_site	97.75	33:C:O:2.26;30:G:O:2.32;184:D:OD1:2.39;184:D:OD2:2.69	17:E:OE2:2.47;15:A:O:2.50
+c170_d6_p2_drfea_n9swap_pca	day6	C_P2_flank_epistasis	3	0	C	socket_site	96.95	33:C:O:2.33;30:G:O:2.35;184:D:OD1:2.36;184:D:OD2:2.69	15:A:O:2.52;17:E:OE2:2.52
+c170_d6_p2_drfea_n9swap_pca	day6	C_P2_flank_epistasis	4	0	C	socket_site	96.55	33:C:O:2.26;30:G:O:2.31;184:D:OD1:2.37;184:D:OD2:2.64	15:A:O:2.47;17:E:OE2:2.54
+c170_d6_p2_wp_190976567_pca	day6	D_P2_native_diversity	0	0	C	socket_site	95.59	33:C:O:2.27;30:G:O:2.30;184:D:OD1:2.30;184:D:OD2:2.63	13:R:O:2.43;15:E:OE1:2.82
+c170_d6_p2_wp_190976567_pca	day6	D_P2_native_diversity	1	0	C	socket_site	94.69	33:C:O:2.29;184:D:OD1:2.38;30:G:O:2.42;184:D:OD2:2.69	13:R:O:2.64;15:E:OE1:3.10
+c170_d6_p2_wp_190976567_pca	day6	D_P2_native_diversity	2	0	C	socket_site	95.09	33:C:O:2.25;30:G:O:2.31;184:D:OD1:2.39;184:D:OD2:2.69	13:R:O:2.53;15:E:OE1:2.88
+c170_d6_p2_wp_190976567_pca	day6	D_P2_native_diversity	3	0	C	socket_site	94.39	33:C:O:2.27;30:G:O:2.36;184:D:OD1:2.41;184:D:OD2:2.63	15:E:OE1:2.62;13:R:O:2.63
+c170_d6_p2_wp_190976567_pca	day6	D_P2_native_diversity	4	0	C	socket_site	94.29	33:C:O:2.24;30:G:O:2.29;184:D:OD1:2.29;184:D:OD2:2.62	13:R:O:2.66
+c170_d6_p2_wp_190974593_pca	day6	D_P2_native_diversity	0	0	C	socket_site	80.37	33:C:O:2.16;184:D:OD1:2.31;30:G:O:2.34;184:D:OD2:2.63	
+c170_d6_p2_wp_190974593_pca	day6	D_P2_native_diversity	1	0	C	socket_site	76.67	33:C:O:2.21;30:G:O:2.24;184:D:OD1:2.25;184:D:OD2:2.51	6:S:OG:2.52
+c170_d6_p2_wp_190974593_pca	day6	D_P2_native_diversity	2	0	C	socket_site	75.47	30:G:O:2.28;184:D:OD1:2.28;33:C:O:2.30;184:D:OD2:2.57	6:S:OG:2.86;6:S:O:3.12
+c170_d6_p2_wp_190974593_pca	day6	D_P2_native_diversity	3	0	C	other	62.97	192:T:OG1:2.93	
+c170_d6_p2_wp_190974593_pca	day6	D_P2_native_diversity	4	0	C	socket_site	74.57	33:C:O:2.24;184:D:OD1:2.32;30:G:O:2.42;184:D:OD2:2.60	6:S:OG:2.70
+c170_d6_p2_wp_190976833_pca	day6	D_P2_native_diversity	0	0	C	socket_site	96.04	33:C:O:2.16;30:G:O:2.33;184:D:OD1:2.40;184:D:OD2:2.65	14:R:O:2.42;16:E:OE2:2.89
+c170_d6_p2_wp_190976833_pca	day6	D_P2_native_diversity	1	0	C	socket_site	96.24	33:C:O:2.27;30:G:O:2.34;184:D:OD1:2.41;184:D:OD2:2.64	14:R:O:2.42;16:E:OE2:2.80
+c170_d6_p2_wp_190976833_pca	day6	D_P2_native_diversity	2	0	C	socket_site	96.24	33:C:O:2.18;30:G:O:2.25;184:D:OD1:2.41;184:D:OD2:2.70	14:R:O:2.47;16:E:OE2:2.63
+c170_d6_p2_wp_190976833_pca	day6	D_P2_native_diversity	3	0	C	socket_site	96.24	33:C:O:2.28;30:G:O:2.32;184:D:OD1:2.38;184:D:OD2:2.69	14:R:O:2.39;16:E:OE2:2.75
+c170_d6_p2_wp_190976833_pca	day6	D_P2_native_diversity	4	0	C	socket_site	95.94	33:C:O:2.23;30:G:O:2.29;184:D:OD1:2.38;184:D:OD2:2.64	14:R:O:2.40;16:E:OE2:2.77
+c170_d6_p3_w20f_pca	day6	E_P3_W20	0	0	C	socket_site	49.30	2:T:O:2.12;5:F:O:2.26;161:D:OD1:2.43;161:D:OD2:2.48	
+c170_d6_p3_w20f_pca	day6	E_P3_W20	1	0	C	other	76.00	133:D:OD1:2.18;135:D:OD1:2.23;82:D:OD2:2.26	
+c170_d6_p3_w20f_pca	day6	E_P3_W20	2	0	C	other	75.30	133:D:OD1:2.14;135:D:OD1:2.20;82:D:OD2:2.28	
+c170_d6_p3_w20f_pca	day6	E_P3_W20	3	0	C	other	75.30	133:D:OD1:2.14;82:D:OD2:2.21;135:D:OD1:2.22	
+c170_d6_p3_w20f_pca	day6	E_P3_W20	4	0	C	other	77.20	133:D:OD1:2.11;135:D:OD1:2.20;82:D:OD2:2.26	
+c170_d6_p3_w20l_pca	day6	E_P3_W20	0	0	C	socket_site	73.72	161:D:OD2:2.30;2:T:O:2.30;5:F:O:2.32;161:D:OD1:2.54	13:E:OE2:1.95
+c170_d6_p3_w20l_pca	day6	E_P3_W20	1	0	C	socket_site	74.22	161:D:OD2:2.29;2:T:O:2.30;5:F:O:2.33;161:D:OD1:2.47	13:E:OE2:1.89
+c170_d6_p3_w20l_pca	day6	E_P3_W20	2	0	C	socket_site	75.72	161:D:OD2:2.29;2:T:O:2.33;5:F:O:2.35;161:D:OD1:2.50	13:E:OE2:2.00
+c170_d6_p3_w20l_pca	day6	E_P3_W20	3	0	C	socket_site	74.02	2:T:O:2.28;161:D:OD2:2.30;5:F:O:2.34;161:D:OD1:2.50	13:E:OE2:1.88
+c170_d6_p3_w20l_pca	day6	E_P3_W20	4	0	C	socket_site	68.02	5:F:O:2.28;2:T:O:2.33;161:D:OD1:2.46;161:D:OD2:2.46	13:E:OE2:2.01
+c170_d6_p3_mda8020153_wt25_pca	day6	E_P3_W20	0	0	C	socket_site	95.77	2:T:O:2.31;5:F:O:2.32;161:D:OD2:2.52;161:D:OD1:2.58	13:E:OE2:2.23;11:G:O:2.45
+c170_d6_p3_mda8020153_wt25_pca	day6	E_P3_W20	1	0	C	socket_site	95.37	2:T:O:2.32;5:F:O:2.34;161:D:OD2:2.49;161:D:OD1:2.56	13:E:OE2:2.26;11:G:O:2.40
+c170_d6_p3_mda8020153_wt25_pca	day6	E_P3_W20	2	0	C	socket_site	95.57	2:T:O:2.28;5:F:O:2.32;161:D:OD2:2.51;161:D:OD1:2.64	13:E:OE2:2.28;11:G:O:2.41
+c170_d6_p3_mda8020153_wt25_pca	day6	E_P3_W20	3	0	C	socket_site	95.37	5:F:O:2.32;2:T:O:2.32;161:D:OD2:2.47;161:D:OD1:2.56	13:E:OE2:2.22;11:G:O:2.42
+c170_d6_p3_mda8020153_wt25_pca	day6	E_P3_W20	4	0	C	socket_site	94.87	2:T:O:2.30;5:F:O:2.31;161:D:OD2:2.48;161:D:OD1:2.64	13:E:OE2:2.30;11:G:O:2.39
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	0	0	C	dockerin_loop2_WP259-270	98.43	240:S:O:2.23;234:D:OD1:2.28;236:N:OD1:2.33;245:D:OD2:2.39;238:D:OD1:2.40;245:D:OD1:2.46	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	0	1	D	dockerin_loop1_WP227-238	97.48	202:D:OD1:2.21;208:T:O:2.26;204:N:OD1:2.36;213:D:OD1:2.39;206:S:OG:2.51;213:D:OD2:2.54	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	0	2	E	socket_site	84.07	28:Q:O:2.27;31:C:O:2.32;186:D:OD1:2.36;186:D:OD2:2.94	15:R:O:2.63;17:E:OE2:2.99
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	1	0	C	dockerin_loop2_WP259-270	98.53	240:S:O:2.22;234:D:OD1:2.27;236:N:OD1:2.32;245:D:OD2:2.37;238:D:OD1:2.38;245:D:OD1:2.48	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	1	1	D	dockerin_loop1_WP227-238	96.38	202:D:OD1:2.20;208:T:O:2.26;204:N:OD1:2.34;213:D:OD1:2.39;206:S:OG:2.51;213:D:OD2:2.53	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	1	2	E	socket_site	82.17	28:Q:O:2.28;186:D:OD1:2.30;31:C:O:2.42;186:D:OD2:2.92	17:E:OE2:2.52
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	2	0	C	dockerin_loop2_WP259-270	98.53	240:S:O:2.22;234:D:OD1:2.28;236:N:OD1:2.30;245:D:OD2:2.32;238:D:OD1:2.37;245:D:OD1:2.48	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	2	1	D	dockerin_loop1_WP227-238	96.78	202:D:OD1:2.22;208:T:O:2.26;204:N:OD1:2.35;213:D:OD1:2.38;206:S:OG:2.45;213:D:OD2:2.50	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	2	2	E	socket_site	82.37	28:Q:O:2.22;31:C:O:2.28;186:D:OD1:2.32;186:D:OD2:2.83	17:E:OE2:2.56;15:R:O:2.71
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	3	0	C	dockerin_loop2_WP259-270	98.33	240:S:O:2.20;234:D:OD1:2.28;236:N:OD1:2.32;245:D:OD2:2.35;238:D:OD1:2.39;245:D:OD1:2.47	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	3	1	D	dockerin_loop1_WP227-238	97.58	202:D:OD1:2.20;208:T:O:2.26;204:N:OD1:2.36;213:D:OD1:2.39;206:S:OG:2.48;213:D:OD2:2.48	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	3	2	E	socket_site	81.67	28:Q:O:2.31;186:D:OD1:2.34;31:C:O:2.42;186:D:OD2:3.01	17:E:OE2:3.11
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	4	0	C	dockerin_loop2_WP259-270	98.43	240:S:O:2.22;234:D:OD1:2.28;236:N:OD1:2.29;245:D:OD2:2.38;238:D:OD1:2.42;245:D:OD1:2.48	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	4	1	D	dockerin_loop1_WP227-238	96.28	202:D:OD1:2.20;208:T:O:2.25;204:N:OD1:2.37;213:D:OD1:2.37;206:S:OG:2.48;213:D:OD2:2.50	
+c170_d6_p1full_drfe_3ca	day6	F_P1_full_DRFE	4	2	E	socket_site	80.27	28:Q:O:2.20;186:D:OD1:2.23;31:C:O:2.32;186:D:OD2:2.77	5:E:OE2:1.89
+c170_d6_p1full_apo_1ca	day6	A_P1_full_dockerin	0	0	B	dockerin_loop2_WP259-270	81.00	240:S:O:2.27;234:D:OD1:2.29;236:N:OD1:2.30;238:D:OD1:2.38;245:D:OD2:2.41;245:D:OD1:2.44	
+c170_d6_p1full_apo_1ca	day6	A_P1_full_dockerin	1	0	B	dockerin_loop2_WP259-270	80.90	240:S:O:2.26;234:D:OD1:2.28;236:N:OD1:2.29;238:D:OD1:2.41;245:D:OD2:2.43;245:D:OD1:2.49	
+c170_d6_p1full_apo_1ca	day6	A_P1_full_dockerin	2	0	B	dockerin_loop2_WP259-270	81.10	240:S:O:2.24;234:D:OD1:2.26;238:D:OD1:2.32;245:D:OD2:2.35;236:N:OD1:2.37;245:D:OD1:2.38	
+c170_d6_p1full_apo_1ca	day6	A_P1_full_dockerin	3	0	B	dockerin_loop1_WP227-238	81.00	202:D:OD1:2.13;208:T:O:2.23;213:D:OD1:2.40;204:N:OD1:2.43;206:S:OG:2.46;213:D:OD2:2.61	
+c170_d6_p1full_apo_1ca	day6	A_P1_full_dockerin	4	0	B	dockerin_loop1_WP227-238	80.50	202:D:OD1:2.15;208:T:O:2.29;204:N:OD1:2.37;213:D:OD1:2.46;206:S:OG:2.57;213:D:OD2:2.60	
+c170_d6_p2_dafe_a15g_seed170601	day6	G_seed_replicates	0	0	C	socket_site	92.90	184:D:OD1:2.22;33:C:O:2.29;30:G:O:2.44;184:D:OD2:2.74	17:E:OE2:2.56
+c170_d6_p2_dafe_a15g_seed170601	day6	G_seed_replicates	1	0	C	socket_site	92.50	30:G:O:2.17;184:D:OD1:2.20;33:C:O:2.23;184:D:OD2:2.63	17:E:OE2:2.20
+c170_d6_p2_dafe_a15g_seed170601	day6	G_seed_replicates	2	0	C	socket_site	91.30	33:C:O:2.26;184:D:OD1:2.27;30:G:O:2.34;184:D:OD2:2.76	17:E:OE2:2.44
+c170_d6_p2_dafe_a15g_seed170601	day6	G_seed_replicates	3	0	C	socket_site	93.60	184:D:OD1:2.18;33:C:O:2.28;30:G:O:2.50;184:D:OD2:2.72	17:E:OE2:2.39
+c170_d6_p2_dafe_a15g_seed170601	day6	G_seed_replicates	4	0	C	socket_site	93.30	184:D:OD1:2.19;30:G:O:2.30;33:C:O:2.35;184:D:OD2:2.68	17:E:OE2:2.02
+c170_d6_p2_dafe_a15g_seed170602	day6	G_seed_replicates	0	0	C	socket_site	92.70	184:D:OD1:2.22;33:C:O:2.33;30:G:O:2.41;184:D:OD2:2.84	17:E:OE2:2.60
+c170_d6_p2_dafe_a15g_seed170602	day6	G_seed_replicates	1	0	C	socket_site	91.80	184:D:OD1:2.20;33:C:O:2.30;30:G:O:2.45;184:D:OD2:2.86	17:E:OE2:2.60;17:E:OE1:3.12
+c170_d6_p2_dafe_a15g_seed170602	day6	G_seed_replicates	2	0	C	socket_site	92.90	184:D:OD1:2.24;33:C:O:2.32;30:G:O:2.48;184:D:OD2:2.77	17:E:OE2:2.58
+c170_d6_p2_dafe_a15g_seed170602	day6	G_seed_replicates	3	0	C	socket_site	91.70	184:D:OD1:2.26;33:C:O:2.34;30:G:O:2.48;184:D:OD2:2.89	17:E:OE2:2.93
+c170_d6_p2_dafe_a15g_seed170602	day6	G_seed_replicates	4	0	C	socket_site	91.80	184:D:OD1:2.23;33:C:O:2.34;30:G:O:2.57;184:D:OD2:2.79;185:D:OD1:3.07	17:E:OE2:2.73
+c170_d6_p3_w20a_seed170603	day6	G_seed_replicates	0	0	C	other	78.83	133:D:OD1:2.11;82:D:OD2:2.14;135:D:OD1:2.16	
+c170_d6_p3_w20a_seed170603	day6	G_seed_replicates	1	0	C	other	74.93	24:P:O:2.07;22:D:O:2.21;140:D:O:2.84	
+c170_d6_p3_w20a_seed170603	day6	G_seed_replicates	2	0	C	socket_site	64.33	2:T:O:1.94;5:F:O:2.17;161:D:OD2:2.39;161:D:OD1:2.40	
+c170_d6_p3_w20a_seed170603	day6	G_seed_replicates	3	0	C	other	79.63	133:D:OD1:2.16;82:D:OD2:2.19;135:D:OD1:2.20	
+c170_d6_p3_w20a_seed170603	day6	G_seed_replicates	4	0	C	other	55.13	23:S:OG:2.12;21:D:OD2:2.47	10:D:OD2:2.15;10:D:OD1:2.74;10:D:O:2.86
+c170_d6_p2_nat_dafe_seed170604	day6	G_seed_replicates	0	0	C	socket_site	97.61	33:C:O:2.21;30:G:O:2.40;184:D:OD1:2.40;184:D:OD2:2.77	15:A:O:2.42;17:E:OE2:2.64
+c170_d6_p2_nat_dafe_seed170604	day6	G_seed_replicates	1	0	C	socket_site	97.81	33:C:O:2.29;30:G:O:2.35;184:D:OD1:2.41;184:D:OD2:2.69	15:A:O:2.45;17:E:OE2:2.61
+c170_d6_p2_nat_dafe_seed170604	day6	G_seed_replicates	2	0	C	socket_site	97.61	33:C:O:2.25;30:G:O:2.34;184:D:OD1:2.35;184:D:OD2:2.66	15:A:O:2.55;17:E:OE2:2.64
+c170_d6_p2_nat_dafe_seed170604	day6	G_seed_replicates	3	0	C	socket_site	97.71	33:C:O:2.27;30:G:O:2.33;184:D:OD1:2.37;184:D:OD2:2.68	15:A:O:2.44;17:E:OE1:2.46
+c170_d6_p2_nat_dafe_seed170604	day6	G_seed_replicates	4	0	C	socket_site	97.51	33:C:O:2.27;30:G:O:2.34;184:D:OD1:2.38;184:D:OD2:2.74	15:A:O:2.43;17:E:OE2:2.69
+c170_xm2_p1sock_p3tag_pca	day1	ref_day1	0	0	C	socket_site	89.81	28:Q:O:2.23;31:C:O:2.35;186:D:OD1:2.39;186:D:OD2:2.82	13:E:OE2:2.17;11:G:O:2.61
+c170_xm2_p1sock_p3tag_pca	day1	ref_day1	1	0	C	socket_site	90.11	28:Q:O:2.26;31:C:O:2.36;186:D:OD1:2.41;186:D:OD2:2.83	13:E:OE2:2.30;11:G:O:2.60
+c170_xm2_p1sock_p3tag_pca	day1	ref_day1	2	0	C	socket_site	89.11	28:Q:O:2.25;31:C:O:2.34;186:D:OD1:2.39;186:D:OD2:2.80	13:E:OE2:2.20;11:G:O:2.61
+c170_xm2_p1sock_p3tag_pca	day1	ref_day1	3	0	C	socket_site	88.11	28:Q:O:2.27;31:C:O:2.39;186:D:OD1:2.45;186:D:OD2:2.81	13:E:OE2:2.31;11:G:O:2.62
+c170_xm2_p1sock_p3tag_pca	day1	ref_day1	4	0	C	socket_site	88.11	28:Q:O:2.29;31:C:O:2.34;186:D:OD1:2.44;186:D:OD2:2.76	13:E:OE2:2.24;11:G:O:2.65
+c170_nat_p1_wt20_pca	day2	ref_day2	0	0	C	socket_site	62.53	28:Q:O:2.29;31:C:O:2.41;186:D:OD1:2.43;186:D:OD2:2.65;28:Q:OE1:2.77	19:F:O:2.13
+c170_nat_p1_wt20_pca	day2	ref_day2	1	0	C	socket_site	57.23	31:C:O:2.30;186:D:OD1:2.35;28:Q:O:2.47;186:D:OD2:2.73	
+c170_nat_p1_wt20_pca	day2	ref_day2	2	0	C	socket_site	57.43	28:Q:O:2.34;31:C:O:2.36;186:D:OD1:2.39;186:D:OD2:2.67;28:Q:OE1:2.75	19:F:O:2.80;20:E:O:2.92
+c170_nat_p1_wt20_pca	day2	ref_day2	3	0	C	alternative_site	73.03	47:P:O:2.05;45:N:O:2.50;168:D:O:2.70;168:D:OD1:2.73	
+c170_nat_p1_wt20_pca	day2	ref_day2	4	0	C	socket_site	55.13	186:D:OD1:2.44;28:Q:O:2.44;31:C:O:2.52;186:D:OD2:2.68;28:Q:OE1:2.96	19:F:O:2.72
+c170_p1_rev_pca	day1	ref_day1	0	0	C	socket_site	70.69	28:Q:O:2.23;186:D:OD1:2.35;31:C:O:2.39;186:D:OD2:2.76;28:Q:OE1:2.88	
+c170_p1_rev_pca	day1	ref_day1	1	0	C	socket_site	62.29	186:D:OD1:2.39;31:C:O:2.41;28:Q:O:2.45;186:D:OD2:2.76	11:D:O:2.86
+c170_p1_rev_pca	day1	ref_day1	2	0	C	socket_site	67.49	28:Q:O:2.28;186:D:OD1:2.36;31:C:O:2.41;186:D:OD2:2.64;28:Q:OE1:2.86	12:D:O:2.87
+c170_p1_rev_pca	day1	ref_day1	3	0	C	near_alternative_D44_T46	63.39	46:T:OG1:2.30;44:D:OD2:3.00	11:D:OD2:2.13;9:N:ND2:2.78;9:N:OD1:2.94
+c170_p1_rev_pca	day1	ref_day1	4	0	C	socket_site	71.39	28:Q:O:2.34;31:C:O:2.36;186:D:OD1:2.38;186:D:OD2:2.73;28:Q:OE1:2.81	4:D:OD2:2.74
+c170_p1jr_drfetag_pca	day5	ref_day5	0	0	C	socket_site	70.65	186:D:OD1:2.35;31:C:O:2.37;28:Q:O:2.45;186:D:OD2:2.74;28:Q:OE1:3.17	17:E:OE2:2.36
+c170_p1jr_drfetag_pca	day5	ref_day5	1	0	C	near_alternative_D44_T46	62.55	46:T:OG1:2.18;44:D:OD2:2.20;190:S:OG:2.96	
+c170_p1jr_drfetag_pca	day5	ref_day5	2	0	C	socket_site	59.25	31:C:O:2.29;186:D:OD1:2.37;28:Q:O:2.40;186:D:OD2:2.64;28:Q:NE2:2.99	
+c170_p1jr_drfetag_pca	day5	ref_day5	3	0	C	near_alternative_D44_T46	43.45	44:D:OD2:2.48;44:D:OD1:2.70;46:T:OG1:2.95	14:D:OD1:2.48
+c170_p1jr_drfetag_pca	day5	ref_day5	4	0	C	near_alternative_D44_T46	59.85	46:T:OG1:1.89;44:D:OD2:2.02;44:D:OD1:3.03	6:V:O:2.04
+c170_xm2_p3tag_cutfe_pca	day5	ref_day5	0	0	C	socket_site	81.70	31:C:O:2.33;28:Q:O:2.34;186:D:OD1:2.36;186:D:OD2:2.67;28:Q:NE2:3.15	13:E:OE2:2.29
+c170_xm2_p3tag_cutfe_pca	day5	ref_day5	1	0	C	socket_site	74.00	186:D:OD1:2.29;31:C:O:2.40;28:Q:O:2.45;186:D:OD2:2.75	10:D:OD2:2.64
+c170_xm2_p3tag_cutfe_pca	day5	ref_day5	2	0	C	socket_site	76.30	186:D:OD1:2.29;28:Q:O:2.37;31:C:O:2.38;186:D:OD2:2.65;28:Q:NE2:3.15	10:D:OD1:2.19;10:D:OD2:3.09
+c170_xm2_p3tag_cutfe_pca	day5	ref_day5	3	0	C	alternative_site	84.00	47:P:O:2.20;45:N:O:2.40;168:D:O:2.65;168:D:OD1:2.80	
+c170_xm2_p3tag_cutfe_pca	day5	ref_day5	4	0	C	socket_site	73.90	28:Q:O:2.05;31:C:O:2.41;186:D:OD1:2.44;186:D:OD2:2.55	8:F:O:1.63
+c170_nat_p2_wt20_pca	day1	ref_day1	0	0	C	socket_site	90.51	184:D:OD1:2.25;33:C:O:2.32;30:G:O:2.47;184:D:OD2:2.80	17:E:OE1:2.59
+c170_nat_p2_wt20_pca	day1	ref_day1	1	0	C	socket_site	91.41	184:D:OD1:2.23;30:G:O:2.30;33:C:O:2.34;184:D:OD2:2.66	17:E:OE2:2.56
+c170_nat_p2_wt20_pca	day1	ref_day1	2	0	C	socket_site	88.61	184:D:OD1:2.27;33:C:O:2.28;30:G:O:2.46;184:D:OD2:2.69	17:E:OE2:2.63
+c170_nat_p2_wt20_pca	day1	ref_day1	3	0	C	socket_site	84.61	184:D:OD1:2.26;33:C:O:2.31;30:G:O:2.36;184:D:OD2:2.61	
+c170_nat_p2_wt20_pca	day1	ref_day1	4	0	C	socket_site	85.31	33:C:O:2.25;30:G:O:2.25;184:D:OD1:2.27;184:D:OD2:2.57	
+c170_p2_dafe_a15g_pca	day3	ref_day3	0	0	C	socket_site	93.90	184:D:OD1:2.21;30:G:O:2.34;33:C:O:2.38;184:D:OD2:2.72	17:E:OE2:2.54
+c170_p2_dafe_a15g_pca	day3	ref_day3	1	0	C	socket_site	94.30	184:D:OD1:2.19;30:G:O:2.28;33:C:O:2.32;184:D:OD2:2.80	17:E:OE2:2.11
+c170_p2_dafe_a15g_pca	day3	ref_day3	2	0	C	socket_site	92.50	184:D:OD1:2.29;33:C:O:2.38;30:G:O:2.55;184:D:OD2:2.83	17:E:OE2:2.79
+c170_p2_dafe_a15g_pca	day3	ref_day3	3	0	C	socket_site	93.10	184:D:OD1:2.25;33:C:O:2.33;30:G:O:2.52;184:D:OD2:2.84	17:E:OE2:2.83
+c170_p2_dafe_a15g_pca	day3	ref_day3	4	0	C	socket_site	94.00	184:D:OD1:2.22;30:G:O:2.35;33:C:O:2.39;184:D:OD2:2.77;185:D:OD1:3.14	17:E:OE2:2.66
+c170_p2_dafe_a15r_pca	day3	ref_day3	0	0	C	socket_site	95.42	33:C:O:2.21;30:G:O:2.24;184:D:OD1:2.31;184:D:OD2:2.67	15:R:O:2.55
+c170_p2_dafe_a15r_pca	day3	ref_day3	1	0	C	socket_site	95.42	33:C:O:2.26;184:D:OD1:2.29;30:G:O:2.29;184:D:OD2:2.68	15:R:O:2.63
+c170_p2_dafe_a15r_pca	day3	ref_day3	2	0	C	socket_site	95.42	33:C:O:2.19;30:G:O:2.24;184:D:OD1:2.25;184:D:OD2:2.61	15:R:O:2.55
+c170_p2_dafe_a15r_pca	day3	ref_day3	3	0	C	socket_site	95.02	33:C:O:2.16;30:G:O:2.19;184:D:OD1:2.30;184:D:OD2:2.65	15:R:O:2.55
+c170_p2_dafe_a15r_pca	day3	ref_day3	4	0	C	socket_site	95.12	33:C:O:2.22;30:G:O:2.25;184:D:OD1:2.29;184:D:OD2:2.62	15:R:O:2.62
+c170_p2_drfe_r15a_pca	day3	ref_day3	0	0	C	socket_site	96.47	33:C:O:2.22;30:G:O:2.31;184:D:OD1:2.34;184:D:OD2:2.66	15:A:O:2.51
+c170_p2_drfe_r15a_pca	day3	ref_day3	1	0	C	socket_site	95.27	30:G:O:2.32;33:C:O:2.32;184:D:OD1:2.34;184:D:OD2:2.65	17:E:OE2:2.20;15:A:O:2.50
+c170_p2_drfe_r15a_pca	day3	ref_day3	2	0	C	socket_site	96.37	33:C:O:2.28;30:G:O:2.35;184:D:OD1:2.37;184:D:OD2:2.70	15:A:O:2.43;17:E:OE2:2.63
+c170_p2_drfe_r15a_pca	day3	ref_day3	3	0	C	socket_site	96.07	33:C:O:2.26;30:G:O:2.30;184:D:OD1:2.39;184:D:OD2:2.70	15:A:O:2.49
+c170_p2_drfe_r15a_pca	day3	ref_day3	4	0	C	socket_site	96.47	33:C:O:2.26;30:G:O:2.32;184:D:OD1:2.39;184:D:OD2:2.68	15:A:O:2.47;17:E:OE2:2.59
+c170_p2_drfe_wp190973958_pca	day2	ref_day2	0	0	C	socket_site	95.85	33:C:O:2.32;30:G:O:2.38;184:D:OD1:2.42;184:D:OD2:2.75	15:R:O:2.47;17:E:OE2:2.95
+c170_p2_drfe_wp190973958_pca	day2	ref_day2	1	0	C	socket_site	95.95	30:G:O:2.26;33:C:O:2.30;184:D:OD1:2.40;184:D:OD2:2.73	15:R:O:2.50;17:E:OE2:2.94
+c170_p2_drfe_wp190973958_pca	day2	ref_day2	2	0	C	socket_site	96.65	33:C:O:2.29;30:G:O:2.33;184:D:OD1:2.40;184:D:OD2:2.77	15:R:O:2.49
+c170_p2_drfe_wp190973958_pca	day2	ref_day2	3	0	C	socket_site	96.55	33:C:O:2.26;30:G:O:2.29;184:D:OD1:2.40;184:D:OD2:2.73	15:R:O:2.54;17:E:OE2:2.84
+c170_p2_drfe_wp190973958_pca	day2	ref_day2	4	0	C	socket_site	96.05	33:C:O:2.32;30:G:O:2.32;184:D:OD1:2.38;184:D:OD2:2.73	15:R:O:2.46;17:E:OE1:2.64
+c170_p2_scr3_pca	day1	ref_day1	0	0	C	socket_site	92.01	184:D:OD1:2.20;30:G:O:2.29;33:C:O:2.32;184:D:OD2:2.55;185:D:OD1:3.00	8:D:OD2:2.74;8:D:OD1:2.75
+c170_p2_scr3_pca	day1	ref_day1	1	0	C	socket_site	92.01	184:D:OD1:2.16;33:C:O:2.28;30:G:O:2.31;184:D:OD2:2.54;185:D:OD1:3.01	8:D:OD1:2.70;8:D:OD2:2.99
+c170_p2_scr3_pca	day1	ref_day1	2	0	C	socket_site	92.31	184:D:OD1:2.25;33:C:O:2.25;30:G:O:2.56;184:D:OD2:2.60;185:D:OD1:3.09	8:D:OD1:2.68;8:D:OD2:2.75
+c170_p2_scr3_pca	day1	ref_day1	3	0	C	socket_site	91.21	184:D:OD1:2.17;33:C:O:2.22;30:G:O:2.47;184:D:OD2:2.53;185:D:OD1:3.12	8:D:OD2:2.46;8:D:OD1:2.75
+c170_p2_scr3_pca	day1	ref_day1	4	0	C	socket_site	91.41	184:D:OD1:2.17;30:G:O:2.28;33:C:O:2.30;184:D:OD2:2.60	8:D:OD2:2.47;8:D:OD1:2.70
+c170_nat_p3_wt25_pca	day1	ref_day1	0	0	C	socket_site	96.01	2:T:O:2.35;5:F:O:2.35;161:D:OD2:2.56;161:D:OD1:2.60	13:E:OE2:2.36;11:G:O:2.45
+c170_nat_p3_wt25_pca	day1	ref_day1	1	0	C	socket_site	97.01	5:F:O:2.27;2:T:O:2.34;161:D:OD2:2.49;161:D:OD1:2.58	13:E:OE2:2.26;11:G:O:2.39
+c170_nat_p3_wt25_pca	day1	ref_day1	2	0	C	socket_site	96.91	5:F:O:2.30;2:T:O:2.34;161:D:OD2:2.54;161:D:OD1:2.57	13:E:OE2:2.26;11:G:O:2.46
+c170_nat_p3_wt25_pca	day1	ref_day1	3	0	C	socket_site	96.91	5:F:O:2.28;2:T:O:2.32;161:D:OD2:2.50;161:D:OD1:2.61	13:E:OE2:2.25;11:G:O:2.43
+c170_nat_p3_wt25_pca	day1	ref_day1	4	0	C	socket_site	96.81	5:F:O:2.27;2:T:O:2.33;161:D:OD2:2.51;161:D:OD1:2.57	13:E:OE2:2.30;11:G:O:2.41
+c170_p3_w20a_pca	day2	ref_day2	0	0	C	other	77.63	133:D:OD1:2.14;82:D:OD2:2.24;135:D:OD1:2.25	
+c170_p3_w20a_pca	day2	ref_day2	1	0	C	socket_site	57.53	5:F:O:2.09;161:D:OD1:2.29;2:T:O:2.30;161:D:OD2:2.66	13:E:OE2:2.49;13:E:OE1:2.68
+c170_p3_w20a_pca	day2	ref_day2	2	0	C	other	78.93	133:D:OD1:2.12;135:D:OD1:2.19;82:D:OD2:2.22	
+c170_p3_w20a_pca	day2	ref_day2	3	0	C	other	78.83	82:D:OD2:2.12;133:D:OD1:2.12;135:D:OD1:2.20	
+c170_p3_w20a_pca	day2	ref_day2	4	0	C	other	78.83	133:D:OD1:2.12;82:D:OD2:2.19;135:D:OD1:2.22	
+c170_p3_if2aa_pca	day2	ref_day2	0	0	C	socket_site	86.63	2:T:O:2.22;5:F:O:2.31;161:D:OD2:2.36;161:D:OD1:2.53	13:E:OE2:2.23
+c170_p3_if2aa_pca	day2	ref_day2	1	0	C	socket_site	86.33	2:T:O:2.28;5:F:O:2.33;161:D:OD2:2.44;161:D:OD1:2.52	13:E:OE2:2.24
+c170_p3_if2aa_pca	day2	ref_day2	2	0	C	socket_site	85.53	2:T:O:2.30;161:D:OD2:2.34;5:F:O:2.37;161:D:OD1:2.57	13:E:OE2:2.23
+c170_p3_if2aa_pca	day2	ref_day2	3	0	C	socket_site	85.73	2:T:O:2.28;5:F:O:2.30;161:D:OD2:2.38;161:D:OD1:2.59	13:E:OE2:2.39
+c170_p3_if2aa_pca	day2	ref_day2	4	0	C	socket_site	79.43	2:T:O:2.30;5:F:O:2.38;161:D:OD1:2.40;161:D:OD2:2.63	10:D:OD2:2.75
