@@ -1,0 +1,11 @@
+content	n_seeds	n_new_seeds	iptm_seed_mean	iptm_seed_min	iptm_seed_max	iptm_between_seed_range	iptm_between_seed_sd	iptm_day7_only_range	iptm_within_seed_max_range	ipae_core_seed_min	ipae_core_seed_max	ipae_core_between_seed_range	motif_rmsd_seed_max	full_bridge_min	full_bridge_max	clash_pairs_lt2_max	verdicts	seed_stable	what
+DRFE	7	6	0.900	0.898	0.902	0.004	0.002	0.004	0.010	2.491	2.605	0.114	0.360	2	4	3	docks	True	pair-2 socket + consensus DRFE paralog tag, the headline positive (Day 2)
+DAFE_A15R	5	4	0.874	0.838	0.894	0.056	0.023	0.026	0.020	2.540	3.304	0.764	1.325	0	0	0	docks	True	native DAFE tag with Arg at motif position 5, basis of the Day-3 A<G<R ordering
+XM2	4	3	0.788	0.784	0.798	0.014	0.007	0.014	0.030	4.654	5.061	0.407	0.163	5	5	5	docks	True	pair-1 socket + pair-3 tag, the positive control of every pair-1 comparison
+NAT_P3	4	3	0.870	0.870	0.870	0.000	0.000	0.000	0.000	2.585	2.653	0.068	0.202	5	5	0	docks	True	native pair 3, the only native pair that passes Stop-Gate 2
+P1_P3TAIL	4	3	0.748	0.726	0.756	0.030	0.014	0.028	0.040	5.444	6.387	0.942	1.557	5	5	91	docks,partial	True	pair-1 socket + native pair-1 tag carrying the pair-3 tail, the single P1 rescue
+NAT_DAFE	5	3	0.700	0.400	0.892	0.492	0.255	0.492	0.260	2.550	12.148	9.598	8.105	0	5	2	docks,partial	False	native pair 2 (MS-observed DAFE tag), the job that split 0.44/0.89 on Day 6
+DRFE_R15A	3	2	0.889	0.886	0.892	0.006	0.003	0.006	0.010	2.575	2.644	0.069	0.458	3	4	1	docks	True	DRFE scaffold with Ala at motif position 5
+WP976567	3	2	0.873	0.866	0.878	0.012	0.006	0.010	0.010	2.906	3.130	0.224	0.552	4	5	0	docks	True	native Wenzhouxiangella R-tag WP_190976567.1 that docked on Day 6
+WP976833	3	2	0.796	0.724	0.890	0.166	0.085	0.050	0.040	2.619	5.436	2.817	2.136	0	5	0	docks	False	native Wenzhouxiangella R-tag WP_190976833.1 that docked on Day 6
+W20L	3	2	0.281	0.200	0.440	0.240	0.137	0.004	0.140	13.968	21.262	7.294	12.382	0	0	2	fails	False	pair-3 tag with the landmark Trp mutated to Leu, called partial on Day 6
