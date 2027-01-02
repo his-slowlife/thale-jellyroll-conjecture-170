@@ -38,7 +38,7 @@ Chain C is the Ca²⁺ ion. P2 chain A also has a free Cys198, which stays proto
 
 - Force field: `amber14-all.xml` (ff14SB) + `amber14/tip3pfb.xml` (TIP3P-FB water; Ca²⁺, Na⁺, Cl⁻ parameters).
 - Hydrogens added with Modeller at pH 7.0.
-- Solvent: `addSolvent` with 1.0 nm padding and a rhombic dodecahedron. The system is neutralised, then NaCl is added to 0.15 M. The final charge is 0.000 e in every system checked. The draw is seeded, and the closest non-bonded pair in the solvated box is measured: below `--min-contact-nm` (default 0.10 nm) the box is redrawn, up to `--solvate-attempts` times (default 3).
+- Solvent: `addSolvent` with 1.0 nm padding and a rhombic dodecahedron. The system is neutralised, then NaCl is added to 0.15 M. The final charge is 0.000 e in every system checked. The draw is seeded, and the solvated box is checked twice: the closest non-bonded heavy-atom pair inside the cell, and the closest one across the periodic boundary under the minimum-image convention, which the cell alone does not show but which PME feels in full. Below `--min-contact-nm` (default 0.12 nm) the box is redrawn, up to `--solvate-attempts` times (default 3), and then once more as a cube, which avoids triclinic wrapping altogether. Hydrogens are left out of this check on purpose: a freshly tiled water box holds hydrogen contacts down to about 0.135 nm that cost almost nothing, because TIP3P hydrogens carry no Lennard-Jones radius, while a box that runs has its closest heavy-atom pair at about 0.23 nm in the cell and 0.18 nm across the boundary.
 - Nonbonded: PME, 1.0 nm cutoff, HBonds constraints, rigid water.
 - Integrator: LangevinMiddle, 300 K, friction 1/ps, 2 fs timestep. With `--hmr`, hydrogen mass is 3 amu and the timestep is 4 fs.
 - Barostat: MonteCarloBarostat, 1 bar, 300 K, every 25 steps. It is switched off during minimisation and NVT.
@@ -52,6 +52,7 @@ Chain C is the Ca²⁺ ion. P2 chain A also has a free Cys198, which stays proto
 - Output: XTC every 10 ps, a state CSV, checkpoints every 1 ns (`production.chk`), `run_log.json` with the platform, topology checks, energies and ns/day per stage. `--resume` continues production from the checkpoint.
 - Platform: `--platform auto` picks CUDA, then OpenCL, then CPU. CUDA/OpenCL use mixed precision.
 - Seed: 170, for velocities and for water and ion placement, so a rerun with the same inputs and flags builds the same box.
+- The solvated energy, the largest force and the atoms carrying it are printed and logged before minimisation, so a system that starts far from a sane energy names its own cause. A healthy box here is about -6 kJ/mol per atom with a largest force of 10⁵ kJ/mol/nm on a water oxygen, falling to -19 kJ/mol per atom and 3·10³ kJ/mol/nm after minimisation.
 - If a stage raises (`Particle coordinate is NaN` and the like), the run writes `crash_report.json` with the stage, step, energy and the twenty largest forces, and `crash.pdb` with the coordinates at that moment, so the cause can be found from the files alone. `setup_log.json` is written before minimisation and again after it, so it survives a crash.
 
 ## Analysis metrics (`analyze_md.py`)

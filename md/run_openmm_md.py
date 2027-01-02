@@ -248,12 +248,33 @@ def expected_frames(step, start_step, report_steps):
     return max(0, step // report_steps - start_step // report_steps)
 
 
-def closest_nonbonded_pair(topology, positions, cutoff_nm=0.12):
-    """Smallest distance between two atoms that are not bonded to each other or to a common
+def fmt_atoms(entries, limit=5):
+    """One-line description of atoms from describe_pair or largest_forces. The residue id is the
+    one in the topology, which runs past the atom count for added solvent, so the atom index is
+    given as well."""
+    return ", ".join("%s %s%s:%s (#%d)" % (e["residue"], e["chain"], e["resid"], e["atom"],
+                                           e["atom_index"])
+                     for e in (entries or [])[:limit])
+
+
+def lj_atom_indices(topology):
+    """Heavy atoms. A freshly tiled water box routinely holds hydrogen contacts down to about
+    0.135 nm, in the cell and across the boundary, which minimisation clears and which cost
+    little: TIP3P hydrogens carry no Lennard-Jones radius at all. Measured on boxes that run,
+    the closest heavy-atom pair is 0.23 nm inside the cell and 0.18 nm across the boundary, so
+    a heavy-atom contact is the signal worth acting on."""
+    import numpy as _np
+    return _np.array([a.index for a in topology.atoms()
+                      if a.element is not None and a.element.symbol != "H"])
+
+
+def closest_nonbonded_pair(topology, positions, cutoff_nm=0.2):
+    """Smallest distance between two Lennard-Jones atoms that are not bonded to each other or to a common
     neighbour, found on a grid. Used to catch an overlap left by a bad solvation draw, which
     would otherwise only show up as a huge starting energy and then NaN."""
     import numpy as _np
     xyz = _np.array(positions.value_in_unit(unit.nanometer))
+    keep = set(int(i) for i in lj_atom_indices(topology))
     nbr = {}
     for a, b in topology.bonds():
         nbr.setdefault(a.index, set()).add(b.index)
@@ -262,7 +283,8 @@ def closest_nonbonded_pair(topology, positions, cutoff_nm=0.12):
     keys = _np.floor(xyz / cell).astype(int)
     grid = {}
     for i, k in enumerate(map(tuple, keys)):
-        grid.setdefault(k, []).append(i)
+        if i in keep:
+            grid.setdefault(k, []).append(i)
     best, best_pair = float("inf"), None
     offsets = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)]
     for k, idx in grid.items():
@@ -286,6 +308,61 @@ def closest_nonbonded_pair(topology, positions, cutoff_nm=0.12):
                 if j in ni or (set(ni) & set(nj)):
                     continue
                 best, best_pair = float(d[j_pos]), (i, j)
+                break
+    return best, best_pair
+
+
+def closest_pair_across_boundary(topology, positions, box_vectors, cutoff_nm=0.2):
+    """Smallest minimum-image distance between two non-bonded atoms that are near opposite faces
+    of the periodic box. closest_nonbonded_pair only sees the unit cell, so a water or ion whose
+    periodic image overlaps the solute is invisible to it while PME feels it in full."""
+    import numpy as _np
+    xyz = _np.array(positions.value_in_unit(unit.nanometer))
+    box = _np.array([v.value_in_unit(unit.nanometer) for v in box_vectors])  # rows a, b, c
+    inv = _np.linalg.inv(box.T)
+    frac = xyz @ inv.T
+    frac -= _np.floor(frac)                      # wrap into the cell
+    wrapped = frac @ box
+    lengths = _np.linalg.norm(box, axis=1)
+    shell = _np.zeros(len(xyz), dtype=bool)
+    for k in range(3):
+        margin = min(0.45, 3.0 * cutoff_nm) / lengths[k]
+        shell |= (frac[:, k] < margin) | (frac[:, k] > 1.0 - margin)
+    lj = _np.zeros(len(xyz), dtype=bool)
+    lj[lj_atom_indices(topology)] = True
+    idx = _np.where(shell & lj)[0]
+    if idx.size < 2:
+        return float("inf"), None
+    nbr = {}
+    for a_, b_ in topology.bonds():
+        nbr.setdefault(a_.index, set()).add(b_.index)
+        nbr.setdefault(b_.index, set()).add(a_.index)
+
+    def min_image(d):
+        for k in (2, 1, 0):
+            d = d - _np.outer(_np.round(d[:, k] / box[k][k]), box[k])
+        return d
+
+    best, best_pair = float("inf"), None
+    pts = wrapped[idx]
+    for start in range(0, idx.size, 256):
+        chunk = idx[start:start + 256]
+        for n, i in enumerate(chunk):
+            d = min_image(pts - wrapped[i])
+            dist = _np.linalg.norm(d, axis=1)
+            dist[idx == i] = _np.inf
+            order = _np.argsort(dist)
+            for j_pos in order[:16]:
+                j = int(idx[j_pos])
+                if dist[j_pos] >= best:
+                    break
+                ni, nj = nbr.get(int(i), set()), nbr.get(j, set())
+                if j in ni or (ni & nj):
+                    continue
+                # only report a contact that the unit cell itself does not show
+                if _np.linalg.norm(xyz[int(i)] - xyz[j]) - dist[j_pos] < 1e-6:
+                    continue
+                best, best_pair = float(dist[j_pos]), (int(i), j)
                 break
     return best, best_pair
 
@@ -342,8 +419,7 @@ def dump_crash(sim, out, name, stage, exc, log):
           + (" and crash.pdb" if "coordinates" in info else ""), flush=True)
     if info.get("largest_forces"):
         print(f"[{name}] largest force {info['max_force_kJ_per_mol_nm']:.3g} kJ/mol/nm on "
-              + ", ".join("%s %s%s:%s" % (w["residue"], w["chain"], w["resid"], w["atom"])
-                          for w in info["largest_forces"][:5]), flush=True)
+              + fmt_atoms(info["largest_forces"]), flush=True)
 
 
 def main():
@@ -374,8 +450,9 @@ def main():
     ap.add_argument("--setup-only", action="store_true", help="build solvated system and exit")
     ap.add_argument("--solvate-attempts", type=int, default=3,
                     help="redraw the water box this many times if it leaves an overlap")
-    ap.add_argument("--min-contact-nm", type=float, default=0.10,
-                    help="smallest acceptable distance between two non-bonded atoms after solvation")
+    ap.add_argument("--min-contact-nm", type=float, default=0.12,
+                    help="smallest acceptable distance between two non-bonded heavy atoms "
+                         "after solvation, in the cell and across the periodic boundary")
     ap.add_argument("--warmup-ps", type=float, default=10.0,
                     help="restrained warm-up before NVT: small timestep, temperature ramp")
     ap.add_argument("--warmup-dt-fs", type=float, default=0.5)
@@ -526,7 +603,12 @@ def main():
         # can be detected and redrawn instead of reaching NaN in the first picoseconds.
         solvation = []
         modeller = None
-        for attempt in range(max(1, args.solvate_attempts)):
+        shapes = [args.box_shape] * max(1, args.solvate_attempts)
+        if args.box_shape != "cube":
+            # A rhombic dodecahedron is cheaper but wraps triclinically; a cube is the fallback
+            # when every draw of the requested shape leaves a contact that PME would feel.
+            shapes.append("cube")
+        for attempt, shape in enumerate(shapes):
             random.seed(args.seed + 1009 * attempt)
             modeller = app.Modeller(pdb.topology, pdb.positions)
             ss_in = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
@@ -534,19 +616,30 @@ def main():
             modeller.addHydrogens(ff, pH=7.0)
             n_solute_atoms = modeller.topology.getNumAtoms()
             modeller.addSolvent(ff, model="tip3p", padding=args.padding_nm * unit.nanometer,
-                                boxShape=args.box_shape, positiveIon="Na+", negativeIon="Cl-",
+                                boxShape=shape, positiveIon="Na+", negativeIon="Cl-",
                                 ionicStrength=args.salt_molar * unit.molar, neutralize=True)
             d_min, pair = closest_nonbonded_pair(modeller.topology, modeller.positions)
+            d_per, pair_per = closest_pair_across_boundary(
+                modeller.topology, modeller.positions,
+                modeller.topology.getPeriodicBoxVectors())
             solvation.append({"attempt": attempt, "seed": args.seed + 1009 * attempt,
-                              "atoms": modeller.topology.getNumAtoms(),
+                              "box_shape": shape, "atoms": modeller.topology.getNumAtoms(),
                               "closest_nonbonded_nm": round(d_min, 4),
-                              "closest_pair": describe_pair(modeller.topology, pair)})
-            print(f"[{name}] solvation attempt {attempt}: {modeller.topology.getNumAtoms()} atoms, "
-                  f"closest non-bonded pair {d_min:.3f} nm", flush=True)
-            if d_min >= args.min_contact_nm:
+                              "closest_pair": describe_pair(modeller.topology, pair),
+                              "closest_across_boundary_nm": (None if d_per == float("inf")
+                                                             else round(d_per, 4)),
+                              "closest_pair_across_boundary": describe_pair(modeller.topology,
+                                                                            pair_per)})
+            print(f"[{name}] solvation attempt {attempt} ({shape}): "
+                  f"{modeller.topology.getNumAtoms()} atoms, closest non-bonded pair "
+                  f"{d_min:.3f} nm, closest across the boundary "
+                  + ("none" if d_per == float("inf") else f"{d_per:.3f} nm"), flush=True)
+            if min(d_min, d_per) >= args.min_contact_nm:
                 break
-            print(f"[{name}] that is below --min-contact-nm {args.min_contact_nm}; redrawing",
-                  flush=True)
+            which = describe_pair(modeller.topology, pair if d_min <= d_per else pair_per)
+            print(f"[{name}] that is below --min-contact-nm {args.min_contact_nm} "
+                  + ("(inside the cell)" if d_min <= d_per else "(across the periodic boundary)")
+                  + ": " + fmt_atoms(which, 2) + "; redrawing", flush=True)
         log["solvation_attempts"] = solvation
         top = modeller.topology
 
@@ -625,10 +718,14 @@ def main():
 
         n_atoms = top.getNumAtoms()
         e_start = state_info()
-        _, f_start = largest_forces(sim, 1)
+        worst_start, f_start = largest_forces(sim)
         log["topology"]["E_pot_solvated_kJ_mol"] = e_start
         log["topology"]["E_pot_solvated_per_atom"] = e_start / n_atoms
         log["topology"]["max_force_solvated_kJ_per_mol_nm"] = f_start
+        log["topology"]["largest_forces_solvated"] = worst_start[:10]
+        print(f"[{name}] solvated: {e_start:.1f} kJ/mol ({e_start / n_atoms:.2f} per atom), "
+              f"max force {f_start:.3g} kJ/mol/nm on " + fmt_atoms(worst_start, 3),
+              flush=True)
         # written before anything can blow up, so a crash still leaves the setup on disk
         write_json_atomic(out("setup_log.json"), log)
         if args.setup_only:
@@ -658,10 +755,8 @@ def main():
               f"({e_after / n_atoms:.2f} per atom), max force {f_after:.3g} kJ/mol/nm", flush=True)
         if f_after > args.max_force_after_min:
             write_json_atomic(out("run_log.json"), log)
-            print(f"[{name}] worst atoms after minimisation: "
-                  + ", ".join("%s %s%s:%s (%.3g)" % (w["residue"], w["chain"], w["resid"],
-                                                     w["atom"], w["force_kJ_per_mol_nm"])
-                              for w in worst[:5]), flush=True)
+            print(f"[{name}] worst atoms after minimisation: " + fmt_atoms(worst),
+                  flush=True)
             raise SystemExit(
                 f"[{name}] minimisation left a force of {f_after:.3g} kJ/mol/nm, above the "
                 f"--max-force-after-min limit of {args.max_force_after_min:.3g}. Dynamics would "
