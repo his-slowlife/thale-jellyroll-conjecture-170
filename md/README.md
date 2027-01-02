@@ -11,7 +11,7 @@ Everything below was built and smoke-tested on 2026-12-28. **No production MD ha
 | `prepare_inputs.py` | Extracts the 6 starting PDBs from `folds_2026_12_28_10_42.zip` (needs `gemmi`) |
 | `inputs/*.pdb` | Starting structures, heavy atoms only, with SSBOND records |
 | `inputs/extraction_report.json` | Provenance: source zip sha256, per-sample ranking scores, atom counts, disulfides, output sha256 |
-| `run_openmm_md.py` | Minimisation → restrained NVT → restrained NPT → unrestrained NPT production |
+| `run_openmm_md.py` | Minimisation → restrained warm-up → restrained NVT → restrained NPT → unrestrained NPT production |
 | `analyze_md.py` | Trajectory metrics (RMSD/RMSF, cleft, Ca²⁺ ligands, disulphide, holo H-bonds, W20 burial) |
 | `smoke/*.pdb|xtc|json|csv` | Smoke-test outputs (4 systems) |
 | `requirements.txt` | Python dependencies |
@@ -38,19 +38,21 @@ Chain C is the Ca²⁺ ion. P2 chain A also has a free Cys198, which stays proto
 
 - Force field: `amber14-all.xml` (ff14SB) + `amber14/tip3pfb.xml` (TIP3P-FB water; Ca²⁺, Na⁺, Cl⁻ parameters).
 - Hydrogens added with Modeller at pH 7.0.
-- Solvent: `addSolvent` with 1.0 nm padding and a rhombic dodecahedron. The system is neutralised, then NaCl is added to 0.15 M. The final charge is 0.000 e in every system checked.
+- Solvent: `addSolvent` with 1.0 nm padding and a rhombic dodecahedron. The system is neutralised, then NaCl is added to 0.15 M. The final charge is 0.000 e in every system checked. The draw is seeded, and the closest non-bonded pair in the solvated box is measured: below `--min-contact-nm` (default 0.10 nm) the box is redrawn, up to `--solvate-attempts` times (default 3).
 - Nonbonded: PME, 1.0 nm cutoff, HBonds constraints, rigid water.
 - Integrator: LangevinMiddle, 300 K, friction 1/ps, 2 fs timestep. With `--hmr`, hydrogen mass is 3 amu and the timestep is 4 fs.
 - Barostat: MonteCarloBarostat, 1 bar, 300 K, every 25 steps. It is switched off during minimisation and NVT.
 - Restraints: harmonic positional restraints, 500 kJ/mol/nm², on all solute heavy atoms (protein + Ca²⁺), applied during NVT and NPT equilibration and released for production.
 - Stages:
-  1. Minimisation, tolerance 10 kJ/mol/nm.
-  2. NVT, 100 ps, restrained.
-  3. NPT, 200 ps, restrained.
-  4. NPT production, `--ns` (default 100), unrestrained.
+  1. Minimisation, tolerance 10 kJ/mol/nm. The largest force afterwards is logged, and a structure above `--max-force-after-min` (default 10⁶ kJ/mol/nm) is refused with the offending atoms named, rather than being carried into dynamics that would reach NaN.
+  2. Warm-up, 10 ps, restrained, 0.5 fs timestep, temperature ramped from 50 K to 300 K in ten steps (`--warmup-ps 0` skips it).
+  3. NVT, 100 ps, restrained.
+  4. NPT, 200 ps, restrained.
+  5. NPT production, `--ns` (default 100), unrestrained.
 - Output: XTC every 10 ps, a state CSV, checkpoints every 1 ns (`production.chk`), `run_log.json` with the platform, topology checks, energies and ns/day per stage. `--resume` continues production from the checkpoint.
 - Platform: `--platform auto` picks CUDA, then OpenCL, then CPU. CUDA/OpenCL use mixed precision.
-- Seed: 170 (velocities). Water and ion placement by `addSolvent` is not seeded, so solvated boxes differ slightly between runs.
+- Seed: 170, for velocities and for water and ion placement, so a rerun with the same inputs and flags builds the same box.
+- If a stage raises (`Particle coordinate is NaN` and the like), the run writes `crash_report.json` with the stage, step, energy and the twenty largest forces, and `crash.pdb` with the coordinates at that moment, so the cause can be found from the files alone. `setup_log.json` is written before minimisation and again after it, so it survives a crash.
 
 ## Analysis metrics (`analyze_md.py`)
 

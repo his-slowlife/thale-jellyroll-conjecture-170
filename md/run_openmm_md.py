@@ -32,7 +32,7 @@ Examples
   python run_openmm_md.py --system p2_apo_pCa --outdir runs/p2_apo_pCa --smoke
   python run_openmm_md.py --system xs2_holo_pCa --outdir runs/xs2 --ns 100 --hmr
 """
-import argparse, csv, json, os, shutil, signal, sys, time, platform as pyplatform
+import argparse, csv, json, os, random, shutil, signal, sys, time, platform as pyplatform
 import numpy as np
 
 import openmm as mm
@@ -248,6 +248,104 @@ def expected_frames(step, start_step, report_steps):
     return max(0, step // report_steps - start_step // report_steps)
 
 
+def closest_nonbonded_pair(topology, positions, cutoff_nm=0.12):
+    """Smallest distance between two atoms that are not bonded to each other or to a common
+    neighbour, found on a grid. Used to catch an overlap left by a bad solvation draw, which
+    would otherwise only show up as a huge starting energy and then NaN."""
+    import numpy as _np
+    xyz = _np.array(positions.value_in_unit(unit.nanometer))
+    nbr = {}
+    for a, b in topology.bonds():
+        nbr.setdefault(a.index, set()).add(b.index)
+        nbr.setdefault(b.index, set()).add(a.index)
+    cell = max(cutoff_nm, 0.05)
+    keys = _np.floor(xyz / cell).astype(int)
+    grid = {}
+    for i, k in enumerate(map(tuple, keys)):
+        grid.setdefault(k, []).append(i)
+    best, best_pair = float("inf"), None
+    offsets = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)]
+    for k, idx in grid.items():
+        cand = []
+        for o in offsets:
+            cand.extend(grid.get((k[0] + o[0], k[1] + o[1], k[2] + o[2]), ()))
+        if not cand:
+            continue
+        cand = _np.array(cand)
+        for i in idx:
+            others = cand[cand != i]
+            if others.size == 0:
+                continue
+            d = _np.linalg.norm(xyz[others] - xyz[i], axis=1)
+            order = _np.argsort(d)
+            for j_pos in order:
+                j = int(others[j_pos])
+                if d[j_pos] >= best:
+                    break
+                ni, nj = nbr.get(i, ()), nbr.get(j, ())
+                if j in ni or (set(ni) & set(nj)):
+                    continue
+                best, best_pair = float(d[j_pos]), (i, j)
+                break
+    return best, best_pair
+
+
+def describe_pair(topology, pair):
+    if not pair:
+        return None
+    atoms = list(topology.atoms())
+    return [{"atom_index": int(i), "chain": atoms[i].residue.chain.id,
+             "residue": atoms[i].residue.name, "resid": atoms[i].residue.id,
+             "atom": atoms[i].name} for i in pair]
+
+
+def largest_forces(sim, n=20):
+    """The n atoms with the largest force, as (index, chain, resname, resid, atom, |F|)."""
+    st = sim.context.getState(getForces=True)
+    f = st.getForces(asNumpy=True).value_in_unit(
+        unit.kilojoule_per_mole / unit.nanometer)
+    import numpy as _np
+    mag = _np.sqrt((f ** 2).sum(axis=1))
+    atoms = list(sim.topology.atoms())
+    order = _np.argsort(mag)[::-1][:n]
+    out = []
+    for i in order:
+        a = atoms[int(i)]
+        out.append({"atom_index": int(i), "chain": a.residue.chain.id,
+                    "residue": a.residue.name, "resid": a.residue.id, "atom": a.name,
+                    "force_kJ_per_mol_nm": float(mag[int(i)])})
+    return out, float(mag.max())
+
+
+def dump_crash(sim, out, name, stage, exc, log):
+    """Leave enough on disk to diagnose a blow-up: coordinates and the worst forces."""
+    info = {"stage": stage, "error": repr(exc), "step": int(sim.currentStep)}
+    try:
+        st = sim.context.getState(getPositions=True, getEnergy=True)
+        info["E_pot_kJ_mol"] = st.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+        with open(out("crash.pdb"), "w") as fh:
+            app.PDBFile.writeFile(sim.topology, st.getPositions(), fh, keepIds=True)
+        info["coordinates"] = "crash.pdb"
+    except Exception as e:
+        info["positions_error"] = repr(e)
+    try:
+        worst, fmax = largest_forces(sim)
+        info["max_force_kJ_per_mol_nm"] = fmax
+        info["largest_forces"] = worst
+    except Exception as e:
+        info["forces_error"] = repr(e)
+    log["crash"] = info
+    write_json_atomic(out("crash_report.json"), info)
+    write_json_atomic(out("run_log.json"), log)
+    print(f"[{name}] {stage} failed: {exc}", flush=True)
+    print(f"[{name}] wrote crash_report.json"
+          + (" and crash.pdb" if "coordinates" in info else ""), flush=True)
+    if info.get("largest_forces"):
+        print(f"[{name}] largest force {info['max_force_kJ_per_mol_nm']:.3g} kJ/mol/nm on "
+              + ", ".join("%s %s%s:%s" % (w["residue"], w["chain"], w["resid"], w["atom"])
+                          for w in info["largest_forces"][:5]), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = ap.add_mutually_exclusive_group(required=True)
@@ -274,6 +372,16 @@ def main():
     ap.add_argument("--resume", action="store_true",
                     help="resume production from outdir checkpoint (exit code 3 if production never started)")
     ap.add_argument("--setup-only", action="store_true", help="build solvated system and exit")
+    ap.add_argument("--solvate-attempts", type=int, default=3,
+                    help="redraw the water box this many times if it leaves an overlap")
+    ap.add_argument("--min-contact-nm", type=float, default=0.10,
+                    help="smallest acceptable distance between two non-bonded atoms after solvation")
+    ap.add_argument("--warmup-ps", type=float, default=10.0,
+                    help="restrained warm-up before NVT: small timestep, temperature ramp")
+    ap.add_argument("--warmup-dt-fs", type=float, default=0.5)
+    ap.add_argument("--warmup-t0", type=float, default=50.0, help="warm-up start temperature, K")
+    ap.add_argument("--max-force-after-min", type=float, default=1.0e6,
+                    help="kJ/mol/nm; above this the minimised structure is refused")
     args = ap.parse_args()
 
     pdb_path = args.pdb or os.path.join(HERE, "inputs", f"{args.system}.pdb")
@@ -413,14 +521,33 @@ def main():
         # ======================= fresh setup =======================
         pdb = app.PDBFile(pdb_path)
         ff = app.ForceField("amber14-all.xml", "amber14/tip3pfb.xml")
-        modeller = app.Modeller(pdb.topology, pdb.positions)
-        ss_in = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
-                 for a, b in modeller.topology.bonds() if a.name == "SG" and b.name == "SG"]
-        modeller.addHydrogens(ff, pH=7.0)
-        n_solute_atoms = modeller.topology.getNumAtoms()
-        modeller.addSolvent(ff, model="tip3p", padding=args.padding_nm * unit.nanometer,
-                            boxShape=args.box_shape, positiveIon="Na+", negativeIon="Cl-",
-                            ionicStrength=args.salt_molar * unit.molar, neutralize=True)
+        # Modeller.addSolvent draws on the global random state, so the box is seeded here: the
+        # setup is then reproducible, and an unlucky draw that buries a water inside the solute
+        # can be detected and redrawn instead of reaching NaN in the first picoseconds.
+        solvation = []
+        modeller = None
+        for attempt in range(max(1, args.solvate_attempts)):
+            random.seed(args.seed + 1009 * attempt)
+            modeller = app.Modeller(pdb.topology, pdb.positions)
+            ss_in = [(a.residue.chain.id, a.residue.id, b.residue.chain.id, b.residue.id)
+                     for a, b in modeller.topology.bonds() if a.name == "SG" and b.name == "SG"]
+            modeller.addHydrogens(ff, pH=7.0)
+            n_solute_atoms = modeller.topology.getNumAtoms()
+            modeller.addSolvent(ff, model="tip3p", padding=args.padding_nm * unit.nanometer,
+                                boxShape=args.box_shape, positiveIon="Na+", negativeIon="Cl-",
+                                ionicStrength=args.salt_molar * unit.molar, neutralize=True)
+            d_min, pair = closest_nonbonded_pair(modeller.topology, modeller.positions)
+            solvation.append({"attempt": attempt, "seed": args.seed + 1009 * attempt,
+                              "atoms": modeller.topology.getNumAtoms(),
+                              "closest_nonbonded_nm": round(d_min, 4),
+                              "closest_pair": describe_pair(modeller.topology, pair)})
+            print(f"[{name}] solvation attempt {attempt}: {modeller.topology.getNumAtoms()} atoms, "
+                  f"closest non-bonded pair {d_min:.3f} nm", flush=True)
+            if d_min >= args.min_contact_nm:
+                break
+            print(f"[{name}] that is below --min-contact-nm {args.min_contact_nm}; redrawing",
+                  flush=True)
+        log["solvation_attempts"] = solvation
         top = modeller.topology
 
         counts = {}
@@ -492,51 +619,106 @@ def main():
         with open(out("system.xml"), "w") as fh:
             fh.write(mm.XmlSerializer.serialize(system))
 
-        if args.setup_only:
-            write_json_atomic(out("setup_log.json"), log)
-            print("setup-only: wrote solvated_start.pdb and system.xml")
-            return
-
         def state_info():
             st = sim.context.getState(getEnergy=True)
             return st.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
 
+        n_atoms = top.getNumAtoms()
+        e_start = state_info()
+        _, f_start = largest_forces(sim, 1)
+        log["topology"]["E_pot_solvated_kJ_mol"] = e_start
+        log["topology"]["E_pot_solvated_per_atom"] = e_start / n_atoms
+        log["topology"]["max_force_solvated_kJ_per_mol_nm"] = f_start
+        # written before anything can blow up, so a crash still leaves the setup on disk
+        write_json_atomic(out("setup_log.json"), log)
+        if args.setup_only:
+            print("setup-only: wrote solvated_start.pdb, system.xml and setup_log.json")
+            print(f"[{name}] solvated E = {e_start:.1f} kJ/mol ({e_start / n_atoms:.1f} per atom), "
+                  f"max force {f_start:.3g} kJ/mol/nm")
+            return
+
         # ---------------- minimization ----------------
         barostat.setFrequency(0)  # no volume moves during minimization
-        e_before = state_info()
+        e_before = e_start
         t0 = time.time()
         sim.minimizeEnergy(tolerance=10.0 * unit.kilojoule_per_mole / unit.nanometer, maxIterations=0)
         e_after = state_info()
+        worst, f_after = largest_forces(sim)
         log["stages"]["minimization"] = {"E_pot_before_kJ_mol": e_before, "E_pot_after_kJ_mol": e_after,
+                                         "E_pot_after_per_atom": e_after / n_atoms,
+                                         "max_force_before_kJ_per_mol_nm": f_start,
+                                         "max_force_after_kJ_per_mol_nm": f_after,
+                                         "largest_forces_after": worst[:5],
                                          "wall_s": round(time.time() - t0, 2)}
+        write_json_atomic(out("setup_log.json"), log)
         st = sim.context.getState(getPositions=True)
         with open(out("minimized.pdb"), "w") as fh:
             app.PDBFile.writeFile(top, st.getPositions(), fh, keepIds=True)
-        print(f"[{name}] minimized: {e_before:.1f} -> {e_after:.1f} kJ/mol", flush=True)
+        print(f"[{name}] minimized: {e_before:.1f} -> {e_after:.1f} kJ/mol "
+              f"({e_after / n_atoms:.2f} per atom), max force {f_after:.3g} kJ/mol/nm", flush=True)
+        if f_after > args.max_force_after_min:
+            write_json_atomic(out("run_log.json"), log)
+            print(f"[{name}] worst atoms after minimisation: "
+                  + ", ".join("%s %s%s:%s (%.3g)" % (w["residue"], w["chain"], w["resid"],
+                                                     w["atom"], w["force_kJ_per_mol_nm"])
+                              for w in worst[:5]), flush=True)
+            raise SystemExit(
+                f"[{name}] minimisation left a force of {f_after:.3g} kJ/mol/nm, above the "
+                f"--max-force-after-min limit of {args.max_force_after_min:.3g}. Dynamics would "
+                f"reach NaN within a few steps. See setup_log.json and minimized.pdb for the atoms "
+                f"involved; the usual causes are an overlap left by solvation or a stretched bond "
+                f"in the input structure.")
 
     report_steps = max(1, ps_to_steps(args.report_ps if not args.smoke else 1.0, dt_fs))
 
-    def run_stage(stage, ps, restrained, barostat_on, traj=True):
+    def run_stage(stage, ps, restrained, barostat_on, traj=True, dt=None, ramp_from=None):
+        """One equilibration stage. dt overrides the timestep; ramp_from heats from that
+        temperature up to the target over the stage, in ten steps."""
+        stage_dt = dt or dt_fs
+        integrator.setStepSize(stage_dt * unit.femtosecond)
         restraint_k = args.restraint_k if restrained else 0.0
         sim.context.setParameter("k_rest", restraint_k)
         barostat.setFrequency(25 if barostat_on else 0)
-        steps = ps_to_steps(ps, dt_fs)
+        steps = ps_to_steps(ps, stage_dt)
+        stage_report = max(1, ps_to_steps(args.report_ps if not args.smoke else 1.0, stage_dt))
         sim.reporters = []
         prefix = out(stage)
         sim.reporters.append(app.StateDataReporter(
-            prefix + "_state.csv", report_steps, step=True, time=True, potentialEnergy=True,
+            prefix + "_state.csv", stage_report, step=True, time=True, potentialEnergy=True,
             kineticEnergy=True, temperature=True, volume=True, density=True, speed=True,
             separator=","))
         if traj:
-            sim.reporters.append(app.XTCReporter(prefix + ".xtc", report_steps))
+            sim.reporters.append(app.XTCReporter(prefix + ".xtc", stage_report))
         t0 = time.time()
-        if steps > 0:
-            sim.step(steps)
+        try:
+            if steps > 0 and ramp_from is not None:
+                t_lo = ramp_from * unit.kelvin
+                integrator.setTemperature(t_lo)
+                sim.context.setVelocitiesToTemperature(t_lo, args.seed)
+                n_chunks = 10
+                for i in range(n_chunks):
+                    frac = (i + 1) / n_chunks
+                    integrator.setTemperature(
+                        (ramp_from + frac * (args.temperature - ramp_from)) * unit.kelvin)
+                    chunk = steps // n_chunks if i < n_chunks - 1 else steps - (steps // n_chunks) * (n_chunks - 1)
+                    if chunk > 0:
+                        sim.step(chunk)
+            elif steps > 0:
+                sim.step(steps)
+        except Exception as exc:
+            sim.reporters = []
+            integrator.setStepSize(dt_fs * unit.femtosecond)
+            integrator.setTemperature(T)
+            dump_crash(sim, out, name, stage, exc, log)
+            raise
+        integrator.setStepSize(dt_fs * unit.femtosecond)
+        integrator.setTemperature(T)
         wall = time.time() - t0
         sim.reporters = []
-        ns_per_day = (steps * dt_fs / 1e6) / (wall / 86400.0) if wall > 0 and steps > 0 else None
+        ns_per_day = (steps * stage_dt / 1e6) / (wall / 86400.0) if wall > 0 and steps > 0 else None
         st = sim.context.getState(getEnergy=True)
-        log["stages"][stage] = {"ps": ps, "steps": steps, "restrained": restrained,
+        log["stages"][stage] = {"ps": ps, "steps": steps, "timestep_fs": stage_dt,
+                                "ramp_from_K": ramp_from, "restrained": restrained,
                                 "barostat": barostat_on, "wall_s": round(wall, 2),
                                 "ns_per_day": None if ns_per_day is None else round(ns_per_day, 2),
                                 "E_pot_end_kJ_mol": st.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)}
@@ -546,6 +728,13 @@ def main():
         sim.saveCheckpoint(prefix + "_final.chk")
 
     if not args.resume:
+        # Gentle start: a short restrained run at a small timestep with the temperature ramped
+        # up from warmup_t0. A minimised solvated box can still hold enough local strain to
+        # reach NaN within a few steps at the full timestep and temperature.
+        warm_ps = min(args.warmup_ps, 1.0) if args.smoke else args.warmup_ps
+        if warm_ps > 0:
+            run_stage("warmup", warm_ps, True, False, traj=False,
+                      dt=min(args.warmup_dt_fs, dt_fs), ramp_from=args.warmup_t0)
         sim.context.setVelocitiesToTemperature(T, args.seed)
         run_stage("nvt_restrained", nvt_ps, True, False)
         run_stage("npt_restrained", npt_eq_ps, True, True)
@@ -615,7 +804,12 @@ def main():
     left = remaining
     while left > 0:
         chunk = min(chk_steps, left)
-        sim.step(chunk)
+        try:
+            sim.step(chunk)
+        except Exception as exc:
+            sim.reporters = []
+            dump_crash(sim, out, name, "production", exc, log)
+            raise
         left -= chunk
         el = time.time() - t0
         cur_done = sim.currentStep - start_step
