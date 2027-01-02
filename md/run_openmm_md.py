@@ -704,8 +704,17 @@ def main():
         sim = app.Simulation(top, system, integrator, plat, props)
         sim.context.setPositions(modeller.positions)
         sim.context.setVelocitiesToTemperature(T, args.seed)
+        device = ""
+        try:
+            if "DeviceName" in plat.getPropertyNames():
+                device = plat.getPropertyValue(sim.context, "DeviceName")
+        except Exception:
+            device = ""
         log["platform"] = {"requested": args.platform, "used": plat.getName(), "available": avail,
-                           "properties": props}
+                           "properties": props, "device": device}
+        print(f"[{name}] openmm {mm.version.version} platform={plat.getName()}"
+              + (f" device={device}" if device else "")
+              + f" precision={props.get('Precision', 'default')}", flush=True)
         print(f"[{name}] platform={plat.getName()} atoms={top.getNumAtoms()} charge={q:.3f} "
               f"disulfides={ss_bonds} Ca={len(ca_atoms)} dt={dt_fs} fs", flush=True)
 
